@@ -39,11 +39,11 @@ export default function MemorialAppBanner({
             <img
               src="/images/memorial-logo.png"
               alt="Memorial"
-              width={20}
-              height={20}
-              style={{ width: 20, height: 20 }}
+              width={28}
+              height={28}
+              style={{ width: 28, height: 28 }}
               decoding="async"
-              className="h-5 w-5 object-contain"
+              className="h-7 w-7 object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -91,11 +91,11 @@ export default function MemorialAppBanner({
             <img
               src="/images/memorial-logo.png"
               alt="Logotipo Memorial"
-              width={32}
-              height={32}
-              style={{ width: 32, height: 32 }}
+              width={36}
+              height={36}
+              style={{ width: 36, height: 36 }}
               decoding="async"
-              className="h-6 w-6 sm:h-8 sm:w-8 object-contain"
+              className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}

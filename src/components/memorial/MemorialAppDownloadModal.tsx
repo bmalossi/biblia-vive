@@ -168,11 +168,11 @@ export default function MemorialAppDownloadModal({
             <img
               src="/images/memorial-logo.png"
               alt="Memorial Bíblia Vive"
-              width={32}
-              height={32}
-              style={{ width: 32, height: 32 }}
+              width={44}
+              height={44}
+              style={{ width: 44, height: 44 }}
               decoding="async"
-              className="h-8 w-8 object-contain"
+              className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
               onError={(e) => {
                 // Se a imagem falhar, mostra ícone de fallback elegante
                 e.currentTarget.style.display = "none";
