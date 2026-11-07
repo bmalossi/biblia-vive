@@ -79,28 +79,28 @@ export default function MemorialAppBanner({
     <section
       aria-label="Convite para o Aplicativo Memorial"
       className={cn(
-        "rounded-xl border border-border/80 bg-app-surface p-6 sm:p-8 text-app-text my-8 transition-colors hover:border-gold/30",
+        "rounded-xl border border-border/80 bg-app-surface p-4 sm:p-6 md:p-8 text-app-text my-8 transition-colors hover:border-gold/30",
         className
       )}
     >
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex items-start gap-4 sm:gap-5 max-w-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+        <div className="flex items-start gap-3.5 sm:gap-5 max-w-xl">
           {/* Logotipo oficial das pedras memoriais */}
-          <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-gold/25 bg-gold/5 shrink-0 mt-0.5">
+          <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-gold/25 bg-gold/5 shrink-0 mt-0.5">
             <img
               src="/images/memorial-logo.png"
               alt="Logotipo Memorial"
               width={28}
               height={28}
               decoding="async"
-              className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+              className="h-6 w-6 sm:h-8 sm:w-8 object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
             />
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2 sm:space-y-2.5">
             <span className="font-mono text-micro uppercase tracking-[0.2em] text-gold font-medium">
               NOVO · APLICATIVO MEMORIAL
             </span>
@@ -123,17 +123,17 @@ export default function MemorialAppBanner({
           </div>
         </div>
 
-        <div className="shrink-0 flex flex-col items-start md:items-end gap-2 w-full sm:w-auto">
+        <div className="shrink-0 flex flex-col items-stretch sm:items-start md:items-end gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={onOpenDownloadModal}
-            className="btn-puffed inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-xs sm:text-sm font-semibold text-primary-foreground hover:bg-gold/90 transition-all active:scale-[0.98] cursor-pointer w-full sm:w-auto"
+            className="btn-puffed inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold text-primary-foreground hover:bg-gold/90 transition-all active:scale-[0.98] cursor-pointer w-full sm:w-auto text-center"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 shrink-0" />
             <span>Conhecer e Baixar o App</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
-          <span className="text-xs text-app-text-muted self-center md:self-end">
+          <span className="text-xs text-app-text-muted text-center md:text-right">
             Gratuito · Android &amp; Web
           </span>
         </div>

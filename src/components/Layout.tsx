@@ -95,15 +95,15 @@ export default function Layout({
             <div>
               <h4 className="text-app-text font-medium mb-4 uppercase tracking-wider text-xs">Acesso</h4>
               <ul className="space-y-3">
-                <li><Link to="/artigos" className="text-sm text-app-text-muted hover:text-gold transition-colors">Artigos</Link></li>
-                <li><Link to="/sobre" className="text-sm text-app-text-muted hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
-                <li><Link to="/apoiar" className="text-sm text-app-text-muted hover:text-gold transition-colors">Apoiar o Projeto 💙</Link></li>
+                <li><Link to="/artigos" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Artigos</Link></li>
+                <li><Link to="/sobre" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
+                <li><Link to="/apoiar" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Apoiar o Projeto 💙</Link></li>
                 {memorialAppConfig.enabled && (
                   <li>
                     <button
                       type="button"
                       onClick={() => setIsDownloadModalOpen(true)}
-                      className="text-sm text-app-text-muted hover:text-gold transition-colors text-left"
+                      className="inline-block p-0 bg-transparent border-0 text-sm leading-normal text-app-text-muted hover:text-gold transition-colors cursor-pointer"
                     >
                       App Memorial (Mobile)
                     </button>

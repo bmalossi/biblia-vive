@@ -131,7 +131,7 @@ export default function MemorialAppDownloadModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       {/* Backdrop suave */}
       <div
@@ -144,7 +144,7 @@ export default function MemorialAppDownloadModal({
       <div
         ref={modalContainerRef}
         tabIndex={-1}
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl md:rounded-3xl border border-border/80 bg-app-surface p-6 sm:p-8 md:p-9 shadow-2xl text-app-text animate-in zoom-in-95 duration-200 z-10 my-auto focus:outline-none"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl md:rounded-3xl border border-border/80 bg-app-surface p-5 sm:p-8 md:p-9 shadow-2xl text-app-text animate-in zoom-in-95 duration-200 z-10 my-auto focus:outline-none"
       >
         {/* Iluminação ambiente dourada difusa de fundo */}
         <div
