@@ -157,7 +157,7 @@ export default function MemorialAppDownloadModal({
           type="button"
           onClick={onClose}
           aria-label="Fechar modal"
-          className="absolute right-4 top-4 p-2 rounded-full text-app-text-muted hover:text-app-text hover:bg-app-raised/80 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
+          className="absolute right-4 top-4 p-2 rounded-full text-app-text-muted hover:text-app-text hover:bg-app-raised transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
         >
           <X className="h-5 w-5" />
         </button>
@@ -170,6 +170,7 @@ export default function MemorialAppDownloadModal({
               alt="Memorial Bíblia Vive"
               width={32}
               height={32}
+              style={{ width: 32, height: 32 }}
               decoding="async"
               className="h-8 w-8 object-contain"
               onError={(e) => {
@@ -239,7 +240,7 @@ export default function MemorialAppDownloadModal({
                   download={!isExternalApk ? "memorial-biblia-vive.apk" : undefined}
                   target={isExternalApk ? "_blank" : undefined}
                   rel={isExternalApk ? "noopener noreferrer" : undefined}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md border border-border bg-app-surface text-app-text-muted hover:text-app-text text-xs transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md border border-border bg-app-surface text-app-text-muted hover:text-app-text hover:bg-app-raised text-xs transition-colors"
                 >
                   <Download className="h-4 w-4" />
                   <span>Baixar APK (Android)</span>
@@ -278,7 +279,7 @@ export default function MemorialAppDownloadModal({
                 aria-expanded={showInstructions}
                 aria-controls="android-apk-instructions"
                 onClick={() => setShowInstructions((prev) => !prev)}
-                className="w-full flex items-center justify-between p-3.5 text-left text-xs font-medium text-app-text hover:bg-app-raised/80 transition-colors"
+                className="w-full flex items-center justify-between p-3.5 text-left text-xs font-medium text-app-text hover:bg-app-raised transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-gold shrink-0" />

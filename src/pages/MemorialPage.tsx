@@ -196,7 +196,7 @@ export default function MemorialPage() {
                         <button
                             type="button"
                             onClick={() => setAuthOpen(true)}
-                            className="w-full py-3 px-6 rounded-2xl bg-gold text-black font-semibold text-sm hover:bg-gold/90 transition-colors shadow-xs"
+                            className="btn-puffed w-full py-3 px-6 rounded-2xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-gold/90 transition-colors shadow-xs"
                         >
                             Criar conta gratuitamente
                         </button>
@@ -214,7 +214,7 @@ export default function MemorialPage() {
                                 <button
                                     type="button"
                                     onClick={() => setDownloadModalOpen(true)}
-                                    className="w-full py-2.5 px-4 rounded-2xl border border-gold/30 bg-gold/5 text-gold text-xs font-medium hover:bg-gold/10 transition-colors"
+                                    className="w-full py-2.5 px-4 rounded-2xl border border-gold/30 bg-app-surface text-gold text-xs font-medium hover:bg-app-raised transition-colors"
                                 >
                                     Baixar o Aplicativo Memorial (Android)
                                 </button>

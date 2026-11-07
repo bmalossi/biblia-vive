@@ -87,6 +87,23 @@ All colors MUST be HSL.
     --gold-bg: 42 80% 89%;
     --border: 210 15% 85%;
     --reading-panel-bg: 0 0% 100%;
+
+    --background: var(--bg);
+    --foreground: var(--text);
+    --card: var(--bg-raised);
+    --card-foreground: var(--text);
+    --popover: var(--bg-surface);
+    --popover-foreground: var(--text);
+    --primary: var(--gold);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--bg-surface);
+    --secondary-foreground: var(--text);
+    --muted: var(--bg-raised);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--gold-bg);
+    --accent-foreground: var(--text);
+    --ring: var(--gold);
+    --input: var(--bg-raised);
   }
 
   [data-theme="dark"],

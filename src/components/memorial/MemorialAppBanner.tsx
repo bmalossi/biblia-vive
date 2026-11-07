@@ -41,6 +41,7 @@ export default function MemorialAppBanner({
               alt="Memorial"
               width={20}
               height={20}
+              style={{ width: 20, height: 20 }}
               decoding="async"
               className="h-5 w-5 object-contain"
               onError={(e) => {
@@ -65,7 +66,7 @@ export default function MemorialAppBanner({
         <button
           type="button"
           onClick={onOpenDownloadModal}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-border bg-app-raised/80 hover:bg-app-raised hover:border-gold/40 hover:text-gold py-2 px-3 text-xs font-medium text-app-text transition-all active:scale-[0.98] cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-border bg-app-surface hover:bg-app-raised hover:border-gold/40 hover:text-gold py-2 px-3 text-xs font-medium text-app-text transition-all active:scale-[0.98] cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Baixar App</span>
@@ -90,8 +91,9 @@ export default function MemorialAppBanner({
             <img
               src="/images/memorial-logo.png"
               alt="Logotipo Memorial"
-              width={28}
-              height={28}
+              width={32}
+              height={32}
+              style={{ width: 32, height: 32 }}
               decoding="async"
               className="h-6 w-6 sm:h-8 sm:w-8 object-contain"
               onError={(e) => {
