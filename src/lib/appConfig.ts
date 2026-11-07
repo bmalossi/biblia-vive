@@ -138,9 +138,11 @@ export const DEFAULT_MEMORIAL_APP_CONFIG: MemorialAppConfig = {
 
 let cachedMemorialAppConfig: MemorialAppConfig | null = null;
 let lastMemorialAppFetchedAt = 0;
+let inFlightMemorialAppPromise: Promise<MemorialAppConfig> | null = null;
 
 /**
  * Carrega os parâmetros de distribuição do App Memorial (URL do APK, versão, exibição de banners).
+ * Possui cache em memória (TTL 15s) e deduplicação de requisições concorrentes em voo.
  */
 export async function getMemorialAppConfig(forceRefresh = false): Promise<MemorialAppConfig> {
   const now = Date.now();
@@ -148,44 +150,55 @@ export async function getMemorialAppConfig(forceRefresh = false): Promise<Memori
     return cachedMemorialAppConfig;
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('app_config')
-      .select('key, value')
-      .in('key', [
-        'memorial_app_enabled',
-        'memorial_app_apk_url',
-        'memorial_app_version',
-      ]);
-
-    if (error || !data) {
-      console.warn('[appConfig] Falha ao consultar memorial_app em app_config, usando padrão:', error?.message);
-      return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
-    }
-
-    const map = new Map<string, unknown>(data.map((row) => [row.key, row.value]));
-
-    const config: MemorialAppConfig = {
-      enabled: map.has('memorial_app_enabled')
-        ? Boolean(map.get('memorial_app_enabled'))
-        : DEFAULT_MEMORIAL_APP_CONFIG.enabled,
-      apkUrl:
-        typeof map.get('memorial_app_apk_url') === 'string' && Boolean(map.get('memorial_app_apk_url'))
-          ? (map.get('memorial_app_apk_url') as string)
-          : DEFAULT_MEMORIAL_APP_CONFIG.apkUrl,
-      version:
-        typeof map.get('memorial_app_version') === 'string' && Boolean(map.get('memorial_app_version'))
-          ? (map.get('memorial_app_version') as string)
-          : DEFAULT_MEMORIAL_APP_CONFIG.version,
-    };
-
-    cachedMemorialAppConfig = config;
-    lastMemorialAppFetchedAt = now;
-    return config;
-  } catch (err) {
-    console.warn('[appConfig] Erro inesperado ao carregar memorial_app_config:', err);
-    return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
+  if (!forceRefresh && inFlightMemorialAppPromise) {
+    return inFlightMemorialAppPromise;
   }
+
+  const fetchPromise = (async () => {
+    try {
+      const { data, error } = await supabase
+        .from('app_config')
+        .select('key, value')
+        .in('key', [
+          'memorial_app_enabled',
+          'memorial_app_apk_url',
+          'memorial_app_version',
+        ]);
+
+      if (error || !data) {
+        console.warn('[appConfig] Falha ao consultar memorial_app em app_config, usando padrão:', error?.message);
+        return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
+      }
+
+      const map = new Map<string, unknown>(data.map((row) => [row.key, row.value]));
+
+      const config: MemorialAppConfig = {
+        enabled: map.has('memorial_app_enabled')
+          ? Boolean(map.get('memorial_app_enabled'))
+          : DEFAULT_MEMORIAL_APP_CONFIG.enabled,
+        apkUrl:
+          typeof map.get('memorial_app_apk_url') === 'string' && Boolean(map.get('memorial_app_apk_url'))
+            ? (map.get('memorial_app_apk_url') as string)
+            : DEFAULT_MEMORIAL_APP_CONFIG.apkUrl,
+        version:
+          typeof map.get('memorial_app_version') === 'string' && Boolean(map.get('memorial_app_version'))
+            ? (map.get('memorial_app_version') as string)
+            : DEFAULT_MEMORIAL_APP_CONFIG.version,
+      };
+
+      cachedMemorialAppConfig = config;
+      lastMemorialAppFetchedAt = Date.now();
+      return config;
+    } catch (err) {
+      console.warn('[appConfig] Erro inesperado ao carregar memorial_app_config:', err);
+      return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
+    } finally {
+      inFlightMemorialAppPromise = null;
+    }
+  })();
+
+  inFlightMemorialAppPromise = fetchPromise;
+  return fetchPromise;
 }
 
 /**

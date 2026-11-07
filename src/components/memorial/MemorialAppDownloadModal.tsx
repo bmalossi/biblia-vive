@@ -6,7 +6,8 @@
 // vocabulário canônico (sem a palavra "altar"), dual-tone nobre e acessibilidade.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   X,
   Download,
@@ -37,6 +38,8 @@ export default function MemorialAppDownloadModal({
 }: MemorialAppDownloadModalProps) {
   const [detectedPlatform, setDetectedPlatform] = useState<"android" | "ios" | "desktop">("desktop");
   const [showInstructions, setShowInstructions] = useState(false);
+  const modalContainerRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (forcedPlatform) {
@@ -54,17 +57,67 @@ export default function MemorialAppDownloadModal({
     }
   }, [forcedPlatform]);
 
-  // Bloqueio de scroll do body e escuta de tecla ESC
+  // Focus trap acessível e bloqueio de scroll
   useEffect(() => {
     if (!isOpen) return;
+
+    previouslyFocusedElementRef.current = document.activeElement as HTMLElement | null;
+
+    // Foco inicial no primeiro elemento interagível do modal
+    const timer = setTimeout(() => {
+      if (!modalContainerRef.current) return;
+      const focusableSelectors =
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const focusable = modalContainerRef.current.querySelectorAll<HTMLElement>(focusableSelectors);
+      if (focusable.length > 0) {
+        focusable[0].focus();
+      }
+    }, 50);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        if (!modalContainerRef.current) return;
+        const focusableSelectors =
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        const focusable = Array.from(
+          modalContainerRef.current.querySelectorAll<HTMLElement>(focusableSelectors)
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     };
+
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
+
     return () => {
+      clearTimeout(timer);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
+      if (previouslyFocusedElementRef.current && typeof previouslyFocusedElementRef.current.focus === "function") {
+        previouslyFocusedElementRef.current.focus();
+      }
     };
   }, [isOpen, onClose]);
 
@@ -88,7 +141,11 @@ export default function MemorialAppDownloadModal({
       />
 
       {/* Caixa do Modal */}
-      <div className="relative w-full max-w-xl overflow-hidden rounded-2xl md:rounded-3xl border border-border/80 bg-app-surface p-6 sm:p-8 md:p-9 shadow-2xl text-app-text animate-in zoom-in-95 duration-200 z-10 my-auto">
+      <div
+        ref={modalContainerRef}
+        tabIndex={-1}
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl md:rounded-3xl border border-border/80 bg-app-surface p-6 sm:p-8 md:p-9 shadow-2xl text-app-text animate-in zoom-in-95 duration-200 z-10 my-auto focus:outline-none"
+      >
         {/* Iluminação ambiente dourada difusa de fundo */}
         <div
           aria-hidden="true"
@@ -169,13 +226,14 @@ export default function MemorialAppDownloadModal({
                 Enquanto isso, você pode continuar registrando e revisitando todos os seus marcos de fé pelo navegador web no Meu Memorial.
               </p>
               <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                <a
-                  href="/memorial"
+                <Link
+                  to="/memorial"
+                  onClick={onClose}
                   className="btn-puffed w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-primary text-primary-foreground font-semibold text-xs hover:bg-gold/90 transition-colors shadow-xs"
                 >
                   <BookOpen className="h-4 w-4" />
                   <span>Usar o Meu Memorial Web</span>
-                </a>
+                </Link>
                 <a
                   href={apkUrl}
                   download={!isExternalApk ? "memorial-biblia-vive.apk" : undefined}
@@ -216,6 +274,9 @@ export default function MemorialAppDownloadModal({
             <div className="rounded-xl border border-border/70 bg-app-surface/60 overflow-hidden">
               <button
                 type="button"
+                id="android-apk-instructions-trigger"
+                aria-expanded={showInstructions}
+                aria-controls="android-apk-instructions"
                 onClick={() => setShowInstructions((prev) => !prev)}
                 className="w-full flex items-center justify-between p-3.5 text-left text-xs font-medium text-app-text hover:bg-app-raised/80 transition-colors"
               >
@@ -231,7 +292,12 @@ export default function MemorialAppDownloadModal({
               </button>
 
               {showInstructions && (
-                <div className="p-4 pt-1 border-t border-border/50 text-xs leading-relaxed text-app-text-muted space-y-2 bg-app-raised/30">
+                <div
+                  id="android-apk-instructions"
+                  role="region"
+                  aria-labelledby="android-apk-instructions-trigger"
+                  className="p-4 pt-1 border-t border-border/50 text-xs leading-relaxed text-app-text-muted space-y-2 bg-app-raised/30"
+                >
                   <p>
                     <strong className="text-app-text">1. Baixe o arquivo:</strong> Toque no botão acima para transferir o arquivo oficial <code className="text-gold font-mono text-micro">memorial-biblia-vive.apk</code>.
                   </p>

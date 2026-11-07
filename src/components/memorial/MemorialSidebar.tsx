@@ -12,6 +12,7 @@ export interface MemorialSidebarProps {
   onNewEntry: () => void;
   onOpenEntry: (entry: MemorialEntry) => void;
   onOpenDownloadModal?: () => void;
+  enabled?: boolean;
   className?: string;
 }
 
@@ -21,6 +22,7 @@ export default function MemorialSidebar({
   onNewEntry,
   onOpenEntry,
   onOpenDownloadModal,
+  enabled = true,
   className,
 }: MemorialSidebarProps) {
   // Seleciona de forma inteligente uma memória do passado para recordar
@@ -64,7 +66,7 @@ export default function MemorialSidebar({
               Marcos de fé
             </h3>
           </div>
-          <p className="font-mono text-[0.62rem] uppercase tracking-wider text-app-text-muted pl-9">
+          <p className="font-mono text-micro uppercase tracking-wider text-app-text-muted pl-9">
             RESUMO DA SUA JORNADA
           </p>
         </div>
@@ -92,7 +94,7 @@ export default function MemorialSidebar({
               Para recordar...
             </h3>
           </div>
-          <span className="font-mono text-[0.62rem] uppercase tracking-wider text-app-text-muted">
+          <span className="font-mono text-micro uppercase tracking-wider text-app-text-muted">
             ECO DO MEMORIAL
           </span>
         </div>
@@ -106,12 +108,12 @@ export default function MemorialSidebar({
             <div className="p-3.5 rounded-xl bg-app-raised border border-border space-y-2">
               <div className="flex items-center gap-2">
                 {catInfo && (
-                  <span className="px-2 py-0.5 rounded-full bg-app-surface border border-border text-[0.62rem] font-mono uppercase tracking-wider text-gold">
+                  <span className="px-2 py-0.5 rounded-full bg-app-surface border border-border text-micro font-mono uppercase tracking-wider text-gold">
                     {catInfo.label}
                   </span>
                 )}
                 {hasBibleReference(echoMemory) && (
-                  <span className="text-[0.68rem] font-sans text-app-text-muted">
+                  <span className="text-xs font-sans text-app-text-muted">
                     {formatBibleReference(echoMemory)}
                   </span>
                 )}
@@ -150,16 +152,16 @@ export default function MemorialSidebar({
       <div className="rounded-2xl border border-border/80 bg-app-surface p-5 sm:p-6 space-y-2.5 shadow-lg">
         <div className="flex items-center gap-2 text-gold/80">
           <Quote className="w-4 h-4 rotate-180" />
-          <span className="font-mono text-[0.62rem] uppercase tracking-wider text-app-text-muted">
+          <span className="font-mono text-micro uppercase tracking-wider text-app-text-muted">
             PALAVRA DE FIRMEZA
           </span>
         </div>
 
-        <blockquote className="font-serif italic text-xs sm:text-[0.82rem] text-app-text leading-relaxed pl-2 border-l border-gold/40">
+        <blockquote className="font-serif italic text-xs text-app-text leading-relaxed pl-2 border-l border-gold/40">
           “Porque Ele não é Deus de mortos, mas de vivos.”
         </blockquote>
 
-        <p className="font-mono text-[0.68rem] text-app-text-muted pl-2">
+        <p className="font-mono text-micro text-app-text-muted pl-2">
           — Mateus 22:32
         </p>
       </div>
@@ -174,7 +176,7 @@ export default function MemorialSidebar({
             <h4 className="font-serif text-sm font-medium text-app-text leading-snug">
               Registre uma nova memória
             </h4>
-            <p className="font-sans text-[0.72rem] text-app-text-muted">
+            <p className="font-sans text-xs text-app-text-muted">
               Guarde o que Deus está fazendo na sua vida.
             </p>
           </div>
@@ -191,9 +193,10 @@ export default function MemorialSidebar({
       </div>
 
       {/* Widget 5: Card de download do App Memorial */}
-      {onOpenDownloadModal && (
+      {onOpenDownloadModal && enabled && (
         <MemorialAppBanner
           variant="sidebar"
+          enabled={enabled}
           onOpenDownloadModal={onOpenDownloadModal}
         />
       )}

@@ -209,15 +209,17 @@ export default function MemorialPage() {
                                 Já possui uma conta? <span className="underline font-medium">Entrar</span>
                             </button>
                         </div>
-                        <div className="pt-2">
-                            <button
-                                type="button"
-                                onClick={() => setDownloadModalOpen(true)}
-                                className="w-full py-2.5 px-4 rounded-2xl border border-gold/30 bg-gold/5 text-gold text-xs font-medium hover:bg-gold/10 transition-colors"
-                            >
-                                Baixar o Aplicativo Memorial (Android)
-                            </button>
-                        </div>
+                        {memorialAppConfig.enabled && (
+                            <div className="pt-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setDownloadModalOpen(true)}
+                                    className="w-full py-2.5 px-4 rounded-2xl border border-gold/30 bg-gold/5 text-gold text-xs font-medium hover:bg-gold/10 transition-colors"
+                                >
+                                    Baixar o Aplicativo Memorial (Android)
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     <MemorialAppDownloadModal
@@ -370,7 +372,8 @@ export default function MemorialPage() {
                                 setIsEditModalOpen(true);
                             }}
                             onOpenEntry={(entry) => setExpandedNote(entry)}
-                            onOpenDownloadModal={() => setDownloadModalOpen(true)}
+                            onOpenDownloadModal={memorialAppConfig.enabled ? () => setDownloadModalOpen(true) : undefined}
+                            enabled={memorialAppConfig.enabled}
                         />
                     </div>
                 </div>

@@ -98,15 +98,17 @@ export default function Layout({
                 <li><Link to="/artigos" className="text-sm text-app-text-muted hover:text-gold transition-colors">Artigos</Link></li>
                 <li><Link to="/sobre" className="text-sm text-app-text-muted hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
                 <li><Link to="/apoiar" className="text-sm text-app-text-muted hover:text-gold transition-colors">Apoiar o Projeto 💙</Link></li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setIsDownloadModalOpen(true)}
-                    className="text-sm text-app-text-muted hover:text-gold transition-colors text-left"
-                  >
-                    App Memorial (Mobile)
-                  </button>
-                </li>
+                {memorialAppConfig.enabled && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => setIsDownloadModalOpen(true)}
+                      className="text-sm text-app-text-muted hover:text-gold transition-colors text-left"
+                    >
+                      App Memorial (Mobile)
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
             <div>
