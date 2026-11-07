@@ -155,6 +155,23 @@ registerRoute(
   })
 );
 
+// ─── 6.5. Runtime Cache: Non-Precached On-Demand Assets (Lazy Chunks) ─────────
+// Chunks carregados sob demanda (Admin, Sermão, PDF, etc.) entram no cache
+// apenas quando o usuário realmente navega até a funcionalidade, sem inflar o precache inicial.
+registerRoute(
+  ({ url }) => url.pathname.startsWith("/assets/"),
+  new StaleWhileRevalidate({
+    cacheName: "bv-lazy-assets-v1",
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 60,
+        maxAgeSeconds: 30 * 24 * 60 * 60, // 30 dias
+        purgeOnQuotaError: true,
+      }),
+    ],
+  })
+);
+
 // ─── 7. SPA Navigation: Retorna index.html precacheado ───────────────────────
 // Qualquer URL de documento (/, /nvi/gn/1, /acf/gn, etc.) recebe o index.html
 // do precache. O React Router assume o roteamento no cliente.

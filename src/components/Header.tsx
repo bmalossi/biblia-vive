@@ -26,7 +26,6 @@ import {
   BookOpen,
   ChevronDown,
   Clock3,
-  Crown,
   HelpCircle,
   Loader2,
   LogIn,
@@ -79,27 +78,13 @@ const saveHistoryItem = (term: string) => {
   localStorage.setItem(HISTORY_KEY, JSON.stringify(unique));
 };
 
-// ─── Star icon (reused for PRO) ───────────────────────────────────────────────
-
-const StarIcon = ({ className }: { className?: string }) => (
-  <svg
-    aria-hidden="true"
-    className={className}
-    fill="currentColor"
-    viewBox="0 0 24 24"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5L12 2Z" />
-  </svg>
-);
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, signOut, isPending } = useAuth();
-  const { isPro, isTemplo, loading: proLoading } = useSubscription();
+  const { isTemplo } = useSubscription();
   const userRole = (user?.app_metadata as any)?.role;
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -300,27 +285,9 @@ export default function Header() {
         ) : (
           <span className="font-semibold text-app-text select-none">{avatarInitial}</span>
         )}
-        {/* PRO dot badge */}
-        {isPro && !proLoading && (
-          <span
-            aria-label="Plano PRO ativo"
-            className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-gold border-2 border-app-bg"
-          />
-        )}
       </span>
     );
   };
-
-  /** PRO badge pill (desktop inline) */
-  const ProBadge = () => (
-    <div
-      aria-label="Plano PRO ativo"
-      className="flex items-center gap-1.5 px-3 py-1 bg-gold/10 border border-gold/40 rounded-full select-none cursor-default"
-    >
-      <Crown className="w-3.5 h-3.5 text-gold" />
-      <span className="text-xs font-semibold text-gold tracking-wider">PRO</span>
-    </div>
-  );
 
   /** Search dropdown suggestions (shared for desktop and mobile panel) */
   const SearchSuggestions = () => (
@@ -531,12 +498,6 @@ export default function Header() {
         </Link>
 
         <div className="flex flex-shrink-0 items-center gap-2">
-
-          {/* PRO badge — visible from md: */}
-          {!proLoading && isPro && (
-            <ProBadge />
-          )}
-
           <Link
             to="/apoiar"
             className="hidden md:inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-transparent px-2.5 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-primary-foreground hover:border-gold flex-shrink-0"
@@ -696,30 +657,18 @@ export default function Header() {
                 </div>
               </div>
 
-              {/* ── PRO CTA or status (top of drawer) ── */}
-              {!proLoading && (
-                <div className="px-4 pt-4 pb-2">
-                  {isPro ? (
-                    <div className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-gold/15 to-gold/5 border border-gold/25 px-3 py-2.5">
-                      <StarIcon className="h-4 w-4 text-gold flex-shrink-0" />
-                      <div>
-                        <p className="text-xs font-semibold text-gold">Você é PRO ✦</p>
-                        <p className="text-xs text-app-text-muted">Obrigado por apoiar!</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <SheetClose asChild>
-                      <Link
-                        to="/apoiar"
-                        className="w-full flex items-center justify-center gap-2 rounded-lg border border-gold/30 bg-gold/5 px-4 py-2 text-sm font-medium text-gold opacity-90 shadow-sm transition-all hover:bg-gold/10 hover:opacity-100"
-                      >
-                        <Heart className="h-4 w-4" />
-                        Apoiar o Projeto
-                      </Link>
-                    </SheetClose>
-                  )}
-                </div>
-              )}
+              {/* ── Link Apoiar (top of drawer) ── */}
+              <div className="px-4 pt-4 pb-2">
+                <SheetClose asChild>
+                  <Link
+                    to="/apoiar"
+                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-gold/30 bg-gold/5 px-4 py-2 text-sm font-medium text-gold opacity-90 shadow-sm transition-all hover:bg-gold/10 hover:opacity-100"
+                  >
+                    <Heart className="h-4 w-4" />
+                    Apoiar o Projeto
+                  </Link>
+                </SheetClose>
+              </div>
 
               {/* ── Nav links ── */}
               <div className="px-3 py-2 border-t border-border">
@@ -817,11 +766,6 @@ export default function Header() {
                         <p className="text-sm font-medium text-app-text truncate">{displayName}</p>
                         <p className="text-xs text-app-text-muted truncate">{user.email}</p>
                       </div>
-                      {isPro && !proLoading && (
-                        <span className="ml-auto flex-shrink-0 flex items-center gap-0.5 rounded-full bg-gold/15 border border-gold/25 px-2 py-0.5 text-micro font-bold text-gold tracking-widest">
-                          <StarIcon className="h-2.5 w-2.5" /> PRO
-                        </span>
-                      )}
                     </div>
 
                     <NavLink

@@ -14,6 +14,25 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+# Bloqueio de Scrapers Agressivos que drenam requisições CDN de 1.189 capítulos bíblicos
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
 # Regra geral para todos os outros crawlers
 User-agent: *
 Allow: /

@@ -125,14 +125,26 @@ export default defineConfig(({ mode }) => ({
       injectRegister: "script",   // injeta /registerSW.js explicitamente no HTML (sem duplicar registro manual)
       manifest: false, // Utiliza public/manifest.json existente
       injectManifest: {
-        // Precacheia o App Shell: index.html, assets/*.js e assets/*.css
-        // As 9.512 páginas HTML de capítulos não entram (ficam fora dos globPatterns)
+        // Precacheia estritamente o App Shell crítico (Entry, Stylesheet, Icons, Layout e Leitor)
+        // Evita precachear os 76 chunks (Admin, SermonStudio, jspdf, html2canvas) que devem ser carregados sob demanda
         globPatterns: [
           "index.html",
-          "assets/**/*.{js,css}",
-          "*.{ico,png,svg,webp}",
+          "assets/index-*.{js,css}",
+          "assets/vendor-*.js",
+          "assets/Layout-*.js",
+          "assets/Header-*.js",
+          "assets/HomePage-*.js",
+          "assets/ReadingPage-*.js",
+          "assets/BookPage-*.js",
         ],
-        globIgnores: ["**/node_modules/**"],
+        globIgnores: [
+          "**/node_modules/**",
+          "**/Admin*.*",
+          "**/Sermon*.*",
+          "**/jspdf*.*",
+          "**/html2canvas*.*",
+          "**/purify*.*",
+        ],
         additionalManifestEntries: essentialPublicEntries,
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
       },
