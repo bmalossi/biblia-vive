@@ -166,13 +166,12 @@ export default function MemorialAppDownloadModal({
         <div className="flex flex-col items-center text-center space-y-3">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/25 bg-gold/5 shadow-inner">
             <img
-              src="/images/memorial-logo.png"
+              src="/images/memorial-logo.png?v=4"
               alt="Memorial Bíblia Vive"
-              width={44}
-              height={44}
-              style={{ width: 44, height: 44 }}
+              width={30}
+              height={38}
               decoding="async"
-              className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
+              className="w-auto h-9 sm:h-10 max-h-10 max-w-[32px] object-contain"
               onError={(e) => {
                 // Se a imagem falhar, mostra ícone de fallback elegante
                 e.currentTarget.style.display = "none";

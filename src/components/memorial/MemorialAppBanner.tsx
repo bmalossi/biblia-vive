@@ -37,13 +37,12 @@ export default function MemorialAppBanner({
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/25 bg-gold/5 shrink-0">
             <img
-              src="/images/memorial-logo.png"
+              src="/images/memorial-logo.png?v=4"
               alt="Memorial"
-              width={28}
-              height={28}
-              style={{ width: 28, height: 28 }}
+              width={20}
+              height={25}
               decoding="async"
-              className="h-7 w-7 object-contain"
+              className="w-auto h-5 sm:h-6 max-h-6 max-w-[20px] object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -89,13 +88,12 @@ export default function MemorialAppBanner({
           {/* Logotipo oficial das pedras memoriais */}
           <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-gold/25 bg-gold/5 shrink-0 mt-0.5">
             <img
-              src="/images/memorial-logo.png"
+              src="/images/memorial-logo.png?v=4"
               alt="Logotipo Memorial"
-              width={36}
-              height={36}
-              style={{ width: 36, height: 36 }}
+              width={24}
+              height={30}
               decoding="async"
-              className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
+              className="w-auto h-6 sm:h-7 md:h-8 max-h-8 max-w-[24px] sm:max-w-[26px] object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
