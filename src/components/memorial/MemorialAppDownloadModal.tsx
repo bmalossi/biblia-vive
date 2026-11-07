@@ -184,15 +184,17 @@ export default function MemorialAppDownloadModal({
             MEMORIAL · APLICATIVO MÓVEL
           </p>
 
-          <h2
-            id="modal-title"
-            className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-app-text leading-snug max-w-md"
-          >
-            Antigamente, erguiam-se pedras para não esquecer.
-            <span className="block text-gold">
+          <div className="space-y-1 sm:space-y-1.5 max-w-md">
+            <h2
+              id="modal-title"
+              className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-app-text leading-snug text-balance"
+            >
+              Antigamente, erguiam-se pedras para não esquecer.
+            </h2>
+            <p className="font-serif text-sm sm:text-base text-gold leading-relaxed">
               Hoje, você pode guardar cada marco de fé nas mãos.
-            </span>
-          </h2>
+            </p>
+          </div>
         </div>
 
         {/* Corpo Pastoral da Chamada */}

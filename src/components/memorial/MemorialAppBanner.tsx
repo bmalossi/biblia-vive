@@ -102,17 +102,19 @@ export default function MemorialAppBanner({
             />
           </div>
 
-          <div className="space-y-2 sm:space-y-2.5">
+          <div className="space-y-2.5 sm:space-y-3">
             <span className="font-mono text-micro uppercase tracking-[0.2em] text-gold font-medium">
               NOVO · APLICATIVO MEMORIAL
             </span>
 
-            <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-app-text leading-snug">
-              Antigamente, erguiam-se pedras para não esquecer.
-              <span className="block text-gold">
+            <div className="space-y-1">
+              <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-app-text leading-snug text-balance">
+                Antigamente, erguiam-se pedras para não esquecer.
+              </h3>
+              <p className="font-serif text-sm sm:text-base text-gold font-normal leading-relaxed">
                 Hoje, você pode guardar cada marco de fé nas mãos.
-              </span>
-            </h3>
+              </p>
+            </div>
 
             <p className="font-sans text-xs sm:text-sm text-app-text-muted leading-relaxed">
               Preserve suas orações, aprendizados e respostas no momento exato em que acontecem.
