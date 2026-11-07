@@ -71,4 +71,42 @@ describe('Memorial App Config in appConfig.ts', () => {
       { key: 'memorial_app_version', value: '1.2.0' },
     ]);
   });
+
+  it('deduplicates in-flight calls so only a single supabase query is executed for concurrent callers', async () => {
+    let resolveQuery: (val: any) => void;
+    const queryPromise = new Promise((resolve) => {
+      resolveQuery = resolve;
+    });
+
+    const inMock = vi.fn().mockReturnValue(queryPromise);
+    const selectMock = vi.fn().mockReturnValue({ in: inMock });
+    const fromMock = vi.fn().mockReturnValue({ select: selectMock });
+    (supabase.from as any) = fromMock;
+
+    // Dispara 4 chamadas concorrentes simultâneas (como ocorre no carregamento da página por Layout, HomePage, etc.)
+    const call1 = getMemorialAppConfig(true); // inicia a requisição
+    const call2 = getMemorialAppConfig();     // deve compartilhar a promessa em voo
+    const call3 = getMemorialAppConfig();     // deve compartilhar a promessa em voo
+    const call4 = getMemorialAppConfig();     // deve compartilhar a promessa em voo
+
+    // Conclui a resposta do Supabase
+    resolveQuery!({
+      data: [
+        { key: 'memorial_app_enabled', value: true },
+        { key: 'memorial_app_apk_url', value: '/downloads/custom.apk' },
+        { key: 'memorial_app_version', value: '2.0.0' },
+      ],
+      error: null,
+    });
+
+    const [res1, res2, res3, res4] = await Promise.all([call1, call2, call3, call4]);
+
+    expect(res1.version).toBe('2.0.0');
+    expect(res2.version).toBe('2.0.0');
+    expect(res3.version).toBe('2.0.0');
+    expect(res4.version).toBe('2.0.0');
+
+    // Comprova a otimização: uma única consulta executada na tabela app_config
+    expect(fromMock).toHaveBeenCalledTimes(1);
+  });
 });

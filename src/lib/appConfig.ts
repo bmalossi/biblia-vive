@@ -146,11 +146,14 @@ let inFlightMemorialAppPromise: Promise<MemorialAppConfig> | null = null;
  */
 export async function getMemorialAppConfig(forceRefresh = false): Promise<MemorialAppConfig> {
   const now = Date.now();
-  if (!forceRefresh && cachedMemorialAppConfig && now - lastMemorialAppFetchedAt < CACHE_TTL_MS) {
+  if (forceRefresh) {
+    cachedMemorialAppConfig = null;
+    lastMemorialAppFetchedAt = 0;
+  } else if (cachedMemorialAppConfig && now - lastMemorialAppFetchedAt < CACHE_TTL_MS) {
     return cachedMemorialAppConfig;
   }
 
-  if (!forceRefresh && inFlightMemorialAppPromise) {
+  if (inFlightMemorialAppPromise) {
     return inFlightMemorialAppPromise;
   }
 
@@ -231,6 +234,7 @@ export async function updateMemorialAppConfig(
     if (cachedMemorialAppConfig) {
       cachedMemorialAppConfig = { ...cachedMemorialAppConfig, ...updates };
     }
+    inFlightMemorialAppPromise = null;
     lastMemorialAppFetchedAt = Date.now();
 
     return { success: true };
