@@ -3,9 +3,11 @@ import NotificationSoftAsk from "@/components/NotificationSoftAsk";
 import HarpaPlayerBar from "@/components/HarpaPlayerBar";
 import { getVersion } from "@/lib/themes";
 import { Link, useLocation } from "react-router-dom";
-import { ReactNode } from "react";
+import { ReactNode, useState, useEffect } from "react";
 import { Home, Search, Bookmark } from "lucide-react";
 import { cn } from "@/lib/utils";
+import MemorialAppDownloadModal from "@/components/memorial/MemorialAppDownloadModal";
+import { getMemorialAppConfig, DEFAULT_MEMORIAL_APP_CONFIG, type MemorialAppConfig } from "@/lib/appConfig";
 
 interface LayoutProps {
   children: ReactNode;
@@ -34,6 +36,15 @@ export default function Layout({
 }: LayoutProps) {
   const location = useLocation();
   const version = getVersion();
+  const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+  const [memorialAppConfig, setMemorialAppConfig] = useState<MemorialAppConfig>(DEFAULT_MEMORIAL_APP_CONFIG);
+
+  useEffect(() => {
+    const handleOpen = () => setIsDownloadModalOpen(true);
+    window.addEventListener("bv-open-memorial-download", handleOpen);
+    getMemorialAppConfig().then(setMemorialAppConfig);
+    return () => window.removeEventListener("bv-open-memorial-download", handleOpen);
+  }, []);
 
   return (
     <div className={cn("min-h-screen bg-app-bg text-app-text", className)}>
@@ -87,6 +98,15 @@ export default function Layout({
                 <li><Link to="/artigos" className="text-sm text-app-text-muted hover:text-gold transition-colors">Artigos</Link></li>
                 <li><Link to="/sobre" className="text-sm text-app-text-muted hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
                 <li><Link to="/apoiar" className="text-sm text-app-text-muted hover:text-gold transition-colors">Apoiar o Projeto 💙</Link></li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setIsDownloadModalOpen(true)}
+                    className="text-sm text-app-text-muted hover:text-gold transition-colors text-left"
+                  >
+                    App Memorial (Mobile)
+                  </button>
+                </li>
               </ul>
             </div>
             <div>
@@ -137,6 +157,14 @@ export default function Layout({
 
       <HarpaPlayerBar />
       <NotificationSoftAsk />
+
+      {/* Modal Global de Apresentação e Download do App Memorial */}
+      <MemorialAppDownloadModal
+        isOpen={isDownloadModalOpen}
+        onClose={() => setIsDownloadModalOpen(false)}
+        version={memorialAppConfig.version}
+        apkUrl={memorialAppConfig.apkUrl}
+      />
     </div>
   );
 }

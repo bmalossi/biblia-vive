@@ -119,3 +119,110 @@ export async function updateScriptureThreadConfig(
     return { success: false, error: message };
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONFIGURAÇÃO DO APLICATIVO MÓVEL MEMORIAL (DISTRIBUIÇÃO & APK)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface MemorialAppConfig {
+  enabled: boolean;
+  apkUrl: string;
+  version: string;
+}
+
+export const DEFAULT_MEMORIAL_APP_CONFIG: MemorialAppConfig = {
+  enabled: true,
+  apkUrl: '/downloads/memorial.apk',
+  version: '1.0.0',
+};
+
+let cachedMemorialAppConfig: MemorialAppConfig | null = null;
+let lastMemorialAppFetchedAt = 0;
+
+/**
+ * Carrega os parâmetros de distribuição do App Memorial (URL do APK, versão, exibição de banners).
+ */
+export async function getMemorialAppConfig(forceRefresh = false): Promise<MemorialAppConfig> {
+  const now = Date.now();
+  if (!forceRefresh && cachedMemorialAppConfig && now - lastMemorialAppFetchedAt < CACHE_TTL_MS) {
+    return cachedMemorialAppConfig;
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('app_config')
+      .select('key, value')
+      .in('key', [
+        'memorial_app_enabled',
+        'memorial_app_apk_url',
+        'memorial_app_version',
+      ]);
+
+    if (error || !data) {
+      console.warn('[appConfig] Falha ao consultar memorial_app em app_config, usando padrão:', error?.message);
+      return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
+    }
+
+    const map = new Map<string, unknown>(data.map((row) => [row.key, row.value]));
+
+    const config: MemorialAppConfig = {
+      enabled: map.has('memorial_app_enabled')
+        ? Boolean(map.get('memorial_app_enabled'))
+        : DEFAULT_MEMORIAL_APP_CONFIG.enabled,
+      apkUrl:
+        typeof map.get('memorial_app_apk_url') === 'string' && Boolean(map.get('memorial_app_apk_url'))
+          ? (map.get('memorial_app_apk_url') as string)
+          : DEFAULT_MEMORIAL_APP_CONFIG.apkUrl,
+      version:
+        typeof map.get('memorial_app_version') === 'string' && Boolean(map.get('memorial_app_version'))
+          ? (map.get('memorial_app_version') as string)
+          : DEFAULT_MEMORIAL_APP_CONFIG.version,
+    };
+
+    cachedMemorialAppConfig = config;
+    lastMemorialAppFetchedAt = now;
+    return config;
+  } catch (err) {
+    console.warn('[appConfig] Erro inesperado ao carregar memorial_app_config:', err);
+    return cachedMemorialAppConfig ?? DEFAULT_MEMORIAL_APP_CONFIG;
+  }
+}
+
+/**
+ * Atualiza os parâmetros de distribuição do App Memorial na tabela `app_config`.
+ */
+export async function updateMemorialAppConfig(
+  updates: Partial<MemorialAppConfig>
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const rowsToUpsert: { key: string; value: unknown }[] = [];
+
+    if (updates.enabled !== undefined) {
+      rowsToUpsert.push({ key: 'memorial_app_enabled', value: updates.enabled });
+    }
+    if (updates.apkUrl !== undefined) {
+      rowsToUpsert.push({ key: 'memorial_app_apk_url', value: updates.apkUrl });
+    }
+    if (updates.version !== undefined) {
+      rowsToUpsert.push({ key: 'memorial_app_version', value: updates.version });
+    }
+
+    if (rowsToUpsert.length === 0) return { success: true };
+
+    const { error } = await supabase.from('app_config').upsert(rowsToUpsert);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    if (cachedMemorialAppConfig) {
+      cachedMemorialAppConfig = { ...cachedMemorialAppConfig, ...updates };
+    }
+    lastMemorialAppFetchedAt = Date.now();
+
+    return { success: true };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Erro ao salvar configuração do App Memorial';
+    return { success: false, error: message };
+  }
+}

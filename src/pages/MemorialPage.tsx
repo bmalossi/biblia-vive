@@ -33,6 +33,8 @@ import MemorialTimeline from '@/components/memorial/MemorialTimeline';
 import MemorialCard from '@/components/memorial/MemorialCard';
 import MemorialNoteModal from '@/components/memorial/MemorialNoteModal';
 import AnswerPrayerDialog from '@/components/memorial/AnswerPrayerDialog';
+import MemorialAppDownloadModal from '@/components/memorial/MemorialAppDownloadModal';
+import { getMemorialAppConfig, DEFAULT_MEMORIAL_APP_CONFIG, type MemorialAppConfig } from '@/lib/appConfig';
 import Layout from '@/components/Layout';
 
 export default function MemorialPage() {
@@ -55,6 +57,12 @@ export default function MemorialPage() {
     const [sortOrder, setSortOrder] = useState<'recent' | 'oldest'>('recent');
     const [searchQuery, setSearchQuery] = useState('');
     const [authOpen, setAuthOpen] = useState(false);
+    const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+    const [memorialAppConfig, setMemorialAppConfig] = useState<MemorialAppConfig>(DEFAULT_MEMORIAL_APP_CONFIG);
+
+    useEffect(() => {
+        getMemorialAppConfig().then(setMemorialAppConfig);
+    }, []);
 
     // Modal de Visualização Expansiva (Scale In Card)
     const [expandedNote, setExpandedNote] = useState<MemorialEntry | null>(null);
@@ -201,7 +209,23 @@ export default function MemorialPage() {
                                 Já possui uma conta? <span className="underline font-medium">Entrar</span>
                             </button>
                         </div>
+                        <div className="pt-2">
+                            <button
+                                type="button"
+                                onClick={() => setDownloadModalOpen(true)}
+                                className="w-full py-2.5 px-4 rounded-2xl border border-gold/30 bg-gold/5 text-gold text-xs font-medium hover:bg-gold/10 transition-colors"
+                            >
+                                Baixar o Aplicativo Memorial (Android)
+                            </button>
+                        </div>
                     </div>
+
+                    <MemorialAppDownloadModal
+                        isOpen={downloadModalOpen}
+                        onClose={() => setDownloadModalOpen(false)}
+                        version={memorialAppConfig.version}
+                        apkUrl={memorialAppConfig.apkUrl}
+                    />
 
                     <AuthModal
                         isOpen={authOpen}
@@ -346,6 +370,7 @@ export default function MemorialPage() {
                                 setIsEditModalOpen(true);
                             }}
                             onOpenEntry={(entry) => setExpandedNote(entry)}
+                            onOpenDownloadModal={() => setDownloadModalOpen(true)}
                         />
                     </div>
                 </div>
@@ -421,6 +446,14 @@ export default function MemorialPage() {
                     isOpen={authOpen}
                     onClose={() => setAuthOpen(false)}
                     hint="Entre com sua conta da Bíblia Vive para sincronizar suas memórias na nuvem."
+                />
+
+                {/* Modal de Download do App Memorial */}
+                <MemorialAppDownloadModal
+                    isOpen={downloadModalOpen}
+                    onClose={() => setDownloadModalOpen(false)}
+                    version={memorialAppConfig.version}
+                    apkUrl={memorialAppConfig.apkUrl}
                 />
             </div>
         </Layout>

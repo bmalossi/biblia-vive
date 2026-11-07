@@ -25,6 +25,8 @@ import {
     Info,
     Network,
     Lock,
+    Smartphone,
+    Download,
 } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useVoiceSettings } from "@/lib/voiceSettings";
@@ -33,6 +35,10 @@ import {
     updateScriptureThreadConfig,
     type ScriptureThreadConfig,
     DEFAULT_SCRIPTURE_THREAD_CONFIG,
+    getMemorialAppConfig,
+    updateMemorialAppConfig,
+    type MemorialAppConfig,
+    DEFAULT_MEMORIAL_APP_CONFIG,
 } from "@/lib/appConfig";
 import { toast } from "sonner";
 
@@ -64,6 +70,12 @@ export default function AdminConfiguracoesPage() {
     const [threadConfig, setThreadConfig] = useState<ScriptureThreadConfig>(DEFAULT_SCRIPTURE_THREAD_CONFIG);
     const [loadingThreadConfig, setLoadingThreadConfig] = useState(true);
     const [savingThreadKey, setSavingThreadKey] = useState<string | null>(null);
+
+    const [memorialAppConfig, setMemorialAppConfig] = useState<MemorialAppConfig>(DEFAULT_MEMORIAL_APP_CONFIG);
+    const [loadingMemorialAppConfig, setLoadingMemorialAppConfig] = useState(true);
+    const [savingMemorialAppKey, setSavingMemorialAppKey] = useState<string | null>(null);
+    const [apkUrlInput, setApkUrlInput] = useState(DEFAULT_MEMORIAL_APP_CONFIG.apkUrl);
+    const [versionInput, setVersionInput] = useState(DEFAULT_MEMORIAL_APP_CONFIG.version);
 
     useEffect(() => {
         if (authLoading) return;
@@ -99,6 +111,12 @@ export default function AdminConfiguracoesPage() {
             getScriptureThreadConfig(true).then((cfg) => {
                 setThreadConfig(cfg);
                 setLoadingThreadConfig(false);
+            });
+            getMemorialAppConfig(true).then((cfg) => {
+                setMemorialAppConfig(cfg);
+                setApkUrlInput(cfg.apkUrl);
+                setVersionInput(cfg.version);
+                setLoadingMemorialAppConfig(false);
             });
         }
     }, [isAdmin]);
@@ -166,6 +184,40 @@ export default function AdminConfiguracoesPage() {
             toast.warning("Fallback de Web Speech desativado. Modo Estrito (AssemblyAI exclusivo) ativo.");
         } else {
             toast.success("Fallback de Web Speech ativado para segurança.");
+        }
+    };
+
+    const handleToggleMemorialAppEnabled = async () => {
+        const next = !memorialAppConfig.enabled;
+        setMemorialAppConfig((prev) => ({ ...prev, enabled: next }));
+        setSavingMemorialAppKey("enabled");
+        const res = await updateMemorialAppConfig({ enabled: next });
+        setSavingMemorialAppKey(null);
+        if (res.success) {
+            toast.success(next ? "Banners do App Memorial ativados no site!" : "Banners do App Memorial desativados.");
+        } else {
+            setMemorialAppConfig((prev) => ({ ...prev, enabled: !next }));
+            toast.error(`Erro ao salvar: ${res.error}`);
+        }
+    };
+
+    const handleSaveMemorialAppDetails = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setSavingMemorialAppKey("details");
+        const res = await updateMemorialAppConfig({
+            apkUrl: apkUrlInput.trim(),
+            version: versionInput.trim(),
+        });
+        setSavingMemorialAppKey(null);
+        if (res.success) {
+            setMemorialAppConfig((prev) => ({
+                ...prev,
+                apkUrl: apkUrlInput.trim(),
+                version: versionInput.trim(),
+            }));
+            toast.success("Parâmetros do App Memorial atualizados com sucesso!");
+        } else {
+            toast.error(`Erro ao salvar no banco: ${res.error}`);
         }
     };
 
@@ -502,6 +554,120 @@ export default function AdminConfiguracoesPage() {
                                     </p>
                                 </div>
                             </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Card: Distribuição do App Memorial (Mobile) */}
+                <div className="rounded-2xl border border-border bg-app-surface p-6 shadow-sm space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+                        <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                                <Smartphone className="h-5 w-5 text-gold" />
+                                <h2 className="font-serif text-lg font-semibold text-app-text">
+                                    Distribuição do App Memorial (Mobile)
+                                </h2>
+                            </div>
+                            <p className="text-xs text-app-text-muted">
+                                Gerencie a exibição dos banners no site e a URL do APK direto para Android.
+                            </p>
+                        </div>
+
+                        {/* Status Badge */}
+                        <div className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full px-3 py-1 text-xs font-medium border bg-gold/5 border-gold/30 text-gold">
+                            <span className={`h-2 w-2 rounded-full ${memorialAppConfig.enabled ? "bg-emerald-500" : "bg-zinc-600"}`} />
+                            <span>{memorialAppConfig.enabled ? "Banners Ativos" : "Oculto no Site"}</span>
+                        </div>
+                    </div>
+
+                    {loadingMemorialAppConfig ? (
+                        <div className="flex items-center justify-center p-6 text-sm text-app-text-muted">
+                            <Loader2 className="h-4 w-4 animate-spin text-gold mr-2" />
+                            Carregando configurações do Memorial...
+                        </div>
+                    ) : (
+                        <div className="space-y-4">
+                            {/* Toggle 1: Exibição no Site */}
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-border/60 bg-background/50 p-4 transition-colors">
+                                <div className="space-y-1 max-w-xl">
+                                    <label htmlFor="memorial-app-toggle" className="text-sm font-medium text-app-text cursor-pointer select-none">
+                                        Exibir Banners do App no Site
+                                    </label>
+                                    <p className="text-xs leading-relaxed text-app-text-muted">
+                                        Quando desativado, o banner na Home, na barra lateral do Memorial e os links de download ficam ocultos para os leitores.
+                                    </p>
+                                </div>
+                                <div className="flex items-center shrink-0">
+                                    <button
+                                        id="memorial-app-toggle"
+                                        type="button"
+                                        role="switch"
+                                        aria-label="Ativar banners do App Memorial no site"
+                                        aria-checked={memorialAppConfig.enabled}
+                                        onClick={handleToggleMemorialAppEnabled}
+                                        disabled={savingMemorialAppKey === "enabled"}
+                                        className={`relative inline-flex h-7 w-13 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                                            memorialAppConfig.enabled ? "bg-gold" : "bg-zinc-700"
+                                        } ${savingMemorialAppKey === "enabled" ? "opacity-60 cursor-wait" : ""}`}
+                                    >
+                                        <span
+                                            className={`inline-block h-5 w-5 transform rounded-full bg-black shadow-md transition-transform duration-200 ${
+                                                memorialAppConfig.enabled ? "translate-x-7" : "translate-x-1"
+                                            }`}
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Formulário: Versão e URL do APK */}
+                            <form onSubmit={handleSaveMemorialAppDetails} className="rounded-xl border border-border/60 bg-background/50 p-4 space-y-4">
+                                <div className="grid gap-4 sm:grid-cols-3">
+                                    <div>
+                                        <label htmlFor="app-version-input" className="block text-xs font-medium text-app-text mb-1.5">
+                                            Versão Exibida
+                                        </label>
+                                        <input
+                                            id="app-version-input"
+                                            type="text"
+                                            value={versionInput}
+                                            onChange={(e) => setVersionInput(e.target.value)}
+                                            placeholder="1.0.0"
+                                            required
+                                            className="w-full rounded-lg border border-border bg-app-surface px-3 py-2 text-sm font-mono text-app-text focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                                        />
+                                    </div>
+
+                                    <div className="sm:col-span-2">
+                                        <label htmlFor="app-apk-url-input" className="block text-xs font-medium text-app-text mb-1.5">
+                                            URL / Caminho do APK Android
+                                        </label>
+                                        <input
+                                            id="app-apk-url-input"
+                                            type="text"
+                                            value={apkUrlInput}
+                                            onChange={(e) => setApkUrlInput(e.target.value)}
+                                            placeholder="/downloads/memorial.apk ou https://..."
+                                            required
+                                            className="w-full rounded-lg border border-border bg-app-surface px-3 py-2 text-sm font-mono text-app-text focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center justify-between pt-2 border-t border-border/40">
+                                    <span className="text-[11px] text-app-text-muted">
+                                        Padrão: <code className="text-gold font-mono">/downloads/memorial.apk</code> (fallback local)
+                                    </span>
+
+                                    <button
+                                        type="submit"
+                                        disabled={savingMemorialAppKey === "details"}
+                                        className="inline-flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-xs font-semibold text-black hover:bg-gold/90 transition-all active:scale-95 disabled:opacity-50 cursor-pointer shadow-xs"
+                                    >
+                                        {savingMemorialAppKey === "details" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                                        <span>Salvar Parâmetros</span>
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     )}
                 </div>

@@ -4,12 +4,14 @@ import { cn } from "@/lib/utils";
 import type { MemorialEntry, MemorialCategory } from "@/lib/noteStore";
 import { selectBestEcho } from "@/lib/noteStore";
 import { MEMORIAL_CATEGORY_CONFIG, hasBibleReference, formatBibleReference } from "@/lib/memorialUtils";
+import MemorialAppBanner from "@/components/memorial/MemorialAppBanner";
 
 export interface MemorialSidebarProps {
   entries: MemorialEntry[];
   totalEntries: number;
   onNewEntry: () => void;
   onOpenEntry: (entry: MemorialEntry) => void;
+  onOpenDownloadModal?: () => void;
   className?: string;
 }
 
@@ -18,6 +20,7 @@ export default function MemorialSidebar({
   totalEntries,
   onNewEntry,
   onOpenEntry,
+  onOpenDownloadModal,
   className,
 }: MemorialSidebarProps) {
   // Seleciona de forma inteligente uma memória do passado para recordar
@@ -186,6 +189,14 @@ export default function MemorialSidebar({
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
+
+      {/* Widget 5: Card de download do App Memorial */}
+      {onOpenDownloadModal && (
+        <MemorialAppBanner
+          variant="sidebar"
+          onOpenDownloadModal={onOpenDownloadModal}
+        />
+      )}
     </aside>
   );
 }

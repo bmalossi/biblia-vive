@@ -16,6 +16,9 @@ import { useAuth } from "@/hooks/useAuth";
 import PwaInstallCard from "@/components/PwaInstallCard";
 import QuickVoiceMemorial from "@/components/QuickVoiceMemorial";
 import AuthModal from "@/components/AuthModal";
+import MemorialAppBanner from "@/components/memorial/MemorialAppBanner";
+import MemorialAppDownloadModal from "@/components/memorial/MemorialAppDownloadModal";
+import { getMemorialAppConfig, DEFAULT_MEMORIAL_APP_CONFIG, type MemorialAppConfig } from "@/lib/appConfig";
 
 interface LastRead {
   capitulo: number;
@@ -158,6 +161,12 @@ export default function HomePage() {
 
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+  const [memorialAppConfig, setMemorialAppConfig] = useState<MemorialAppConfig>(DEFAULT_MEMORIAL_APP_CONFIG);
+
+  useEffect(() => {
+    getMemorialAppConfig().then(setMemorialAppConfig);
+  }, []);
 
   return (
     <Layout>
@@ -225,6 +234,21 @@ export default function HomePage() {
 
         {/* Divisor após os livros da Bíblia */}
         <div className="my-6 border-t border-border/60" />
+
+        {/* Banner Pastoral do Aplicativo Memorial */}
+        <MemorialAppBanner
+          variant="home"
+          enabled={memorialAppConfig.enabled}
+          onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
+        />
+
+        {/* Modal Contextual de Download do App Memorial */}
+        <MemorialAppDownloadModal
+          isOpen={isDownloadModalOpen}
+          onClose={() => setIsDownloadModalOpen(false)}
+          version={memorialAppConfig.version}
+          apkUrl={memorialAppConfig.apkUrl}
+        />
 
         {/* Artigos em destaque */}
         <ArtigosRecentes />
