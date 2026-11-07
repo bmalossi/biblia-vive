@@ -100,7 +100,7 @@ export default function MemorialAppDownloadModal({
           type="button"
           onClick={onClose}
           aria-label="Fechar modal"
-          className="absolute right-4 top-4 p-2 rounded-full text-app-text-muted hover:text-app-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
+          className="absolute right-4 top-4 p-2 rounded-full text-app-text-muted hover:text-app-text hover:bg-app-raised/80 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
         >
           <X className="h-5 w-5" />
         </button>
@@ -111,6 +111,9 @@ export default function MemorialAppDownloadModal({
             <img
               src="/images/memorial-logo.png"
               alt="Memorial Bíblia Vive"
+              width={32}
+              height={32}
+              decoding="async"
               className="h-8 w-8 object-contain"
               onError={(e) => {
                 // Se a imagem falhar, mostra ícone de fallback elegante
@@ -119,13 +122,13 @@ export default function MemorialAppDownloadModal({
             />
           </div>
 
-          <p className="font-mono text-[10px] sm:text-xs font-medium uppercase tracking-[0.24em] text-gold">
+          <p className="font-mono text-micro sm:text-xs font-medium uppercase tracking-[0.2em] text-gold">
             MEMORIAL · APLICATIVO MÓVEL
           </p>
 
           <h2
             id="modal-title"
-            className="font-serif text-xl sm:text-2xl md:text-[1.65rem] font-normal tracking-tight text-app-text leading-snug max-w-md"
+            className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-app-text leading-snug max-w-md"
           >
             Antigamente, erguiam-se pedras para não esquecer.
             <span className="block text-gold">
@@ -147,7 +150,7 @@ export default function MemorialAppDownloadModal({
             pelas Escrituras. Não deixe que a pressa dos dias apague as marcas da fidelidade de Deus na sua história.
           </p>
 
-          <blockquote className="font-serif italic text-[11.5px] sm:text-xs text-app-text border-l-2 border-gold/60 pl-3 pt-0.5">
+          <blockquote className="font-serif italic text-xs text-app-text border-l-2 border-gold/60 pl-3 pt-0.5">
             “Guarda-te, que não te esqueças do Senhor...” — Deuteronômio 6:12
           </blockquote>
         </div>
@@ -168,7 +171,7 @@ export default function MemorialAppDownloadModal({
               <div className="flex flex-col sm:flex-row gap-2 pt-1">
                 <a
                   href="/memorial"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gold text-black font-semibold text-xs hover:bg-gold/90 transition-colors shadow-xs"
+                  className="btn-puffed w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-primary text-primary-foreground font-semibold text-xs hover:bg-gold/90 transition-colors shadow-xs"
                 >
                   <BookOpen className="h-4 w-4" />
                   <span>Usar o Meu Memorial Web</span>
@@ -178,7 +181,7 @@ export default function MemorialAppDownloadModal({
                   download={!isExternalApk ? "memorial-biblia-vive.apk" : undefined}
                   target={isExternalApk ? "_blank" : undefined}
                   rel={isExternalApk ? "noopener noreferrer" : undefined}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-border bg-app-surface text-app-text-muted hover:text-app-text text-xs transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md border border-border bg-app-surface text-app-text-muted hover:text-app-text text-xs transition-colors"
                 >
                   <Download className="h-4 w-4" />
                   <span>Baixar APK (Android)</span>
@@ -193,16 +196,16 @@ export default function MemorialAppDownloadModal({
                 download={!isExternalApk ? "memorial-biblia-vive.apk" : undefined}
                 target={isExternalApk ? "_blank" : undefined}
                 rel={isExternalApk ? "noopener noreferrer" : undefined}
-                className="group w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl bg-gold text-black font-semibold text-sm hover:bg-gold/90 active:scale-[0.99] transition-all shadow-md cursor-pointer"
+                className="btn-puffed group w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:bg-gold/90 active:scale-[0.99] transition-all cursor-pointer"
               >
                 <Download className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
                 <span>Baixar Aplicativo para Android</span>
-                <span className="rounded-md bg-black/15 px-2 py-0.5 font-mono text-[11px] font-normal tracking-wide">
+                <span className="rounded-md bg-gold-bg/25 px-2 py-0.5 font-mono text-micro font-normal tracking-wide">
                   APK · v{version}
                 </span>
               </a>
 
-              <p className="mt-2 text-center text-[11px] text-app-text-muted">
+              <p className="mt-2 text-center text-xs text-app-text-muted">
                 100% gratuito, sem anúncios e com sincronização direta com a sua conta da Bíblia Vive.
               </p>
             </div>
@@ -214,7 +217,7 @@ export default function MemorialAppDownloadModal({
               <button
                 type="button"
                 onClick={() => setShowInstructions((prev) => !prev)}
-                className="w-full flex items-center justify-between p-3.5 text-left text-xs font-medium text-app-text hover:bg-white/5 transition-colors"
+                className="w-full flex items-center justify-between p-3.5 text-left text-xs font-medium text-app-text hover:bg-app-raised/80 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
@@ -228,9 +231,9 @@ export default function MemorialAppDownloadModal({
               </button>
 
               {showInstructions && (
-                <div className="p-4 pt-1 border-t border-border/50 text-[11.5px] leading-relaxed text-app-text-muted space-y-2 bg-app-raised/30">
+                <div className="p-4 pt-1 border-t border-border/50 text-xs leading-relaxed text-app-text-muted space-y-2 bg-app-raised/30">
                   <p>
-                    <strong className="text-app-text">1. Baixe o arquivo:</strong> Toque no botão acima para transferir o arquivo oficial <code className="text-gold font-mono text-[10.5px]">memorial-biblia-vive.apk</code>.
+                    <strong className="text-app-text">1. Baixe o arquivo:</strong> Toque no botão acima para transferir o arquivo oficial <code className="text-gold font-mono text-micro">memorial-biblia-vive.apk</code>.
                   </p>
                   <p>
                     <strong className="text-app-text">2. Permita a instalação:</strong> Quando o Android avisar sobre fontes desconhecidas, vá em <em>Configurações</em> e autorize o seu navegador (ex.: Chrome) a instalar este aplicativo oficial.
