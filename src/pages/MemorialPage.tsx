@@ -318,8 +318,8 @@ export default function MemorialPage() {
                                     return (
                                         <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-border space-y-3 bg-app-surface max-w-xl mx-auto">
                                             <Scroll className="h-10 w-10 text-app-text-muted/40 mx-auto" />
-                                            <p className="text-[0.95rem] font-serif text-app-text">{info.title}</p>
-                                            <p className="text-[0.8rem] text-app-text-muted max-w-sm mx-auto leading-relaxed">
+                                            <p className="text-sm font-serif text-app-text">{info.title}</p>
+                                            <p className="text-xs text-app-text-muted max-w-sm mx-auto leading-relaxed">
                                                 {info.desc}
                                             </p>
                                         </div>
