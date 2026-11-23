@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 interface WorshipCardProps {
     bookId: string | undefined;
     chapter: number;
+    className?: string;
     /** When true, starts playing as soon as audio is ready (used after auto-advance navigation). */
     autoPlay?: boolean;
     /** Called when audio ends and autoAdvance mode is active. Parent should navigate to next. */
@@ -14,7 +15,7 @@ interface WorshipCardProps {
     onAutoPlayConsumed?: () => void;
 }
 
-export default function WorshipCard({ bookId, chapter, autoPlay, onEnded, onAutoPlayConsumed }: WorshipCardProps) {
+export default function WorshipCard({ bookId, chapter, className, autoPlay, onEnded, onAutoPlayConsumed }: WorshipCardProps) {
     const { audioUrl, isAvailable, checking } = useWorshipAudio(bookId, chapter);
     const [isPlaying, setIsPlaying]   = useState(false);
     const [progress, setProgress]     = useState(0);   // 0-100
@@ -41,6 +42,16 @@ export default function WorshipCard({ bookId, chapter, autoPlay, onEnded, onAuto
     useEffect(() => {
         if (audioRef.current) audioRef.current.loop = loopMode;
     }, [loopMode]);
+
+    // Pause and dispose active audio element on unmount to prevent background playback leaks
+    useEffect(() => {
+        return () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+                audioRef.current = null;
+            }
+        };
+    }, []);
 
     const [prevBookId, setPrevBookId] = useState(bookId);
     const [prevChapter, setPrevChapter] = useState(chapter);
@@ -185,7 +196,8 @@ export default function WorshipCard({ bookId, chapter, autoPlay, onEnded, onAuto
             className={cn(
                 "mb-6 flex flex-col gap-0 overflow-hidden rounded-xl border transition-all duration-500",
                 "border-gold/30 bg-gold-bg/10",
-                isPlaying && "shadow-[0_0_18px_2px_hsl(var(--gold)/0.18)] border-gold/50"
+                isPlaying && "shadow-[0_0_18px_2px_hsl(var(--gold)/0.18)] border-gold/50",
+                className
             )}
             aria-label="Áudio de louvor para este Salmo"
         >
@@ -204,7 +216,7 @@ export default function WorshipCard({ bookId, chapter, autoPlay, onEnded, onAuto
 
                 {/* Labels */}
                 <div className="flex-1 min-w-0">
-                    <p className="text-[0.7rem] font-mono uppercase tracking-[0.1em] text-gold leading-tight">
+                    <p className="text-xs font-mono uppercase tracking-[0.1em] text-gold leading-tight">
                         Louve com o Salmista
                     </p>
                     <p className="text-xs text-app-text-muted leading-tight mt-0.5">
@@ -273,7 +285,7 @@ export default function WorshipCard({ bookId, chapter, autoPlay, onEnded, onAuto
                     className={cn(
                         "h-9 w-9 flex-shrink-0 flex items-center justify-center rounded-full border transition-all duration-200",
                         isPlaying
-                            ? "border-gold bg-gold text-white shadow-sm"
+                            ? "border-gold bg-gold text-primary-foreground shadow-sm"
                             : "border-gold/40 bg-app-surface text-gold hover:bg-gold/10 hover:border-gold/70"
                     )}
                     type="button"

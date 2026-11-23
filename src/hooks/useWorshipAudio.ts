@@ -15,17 +15,30 @@ const WORSHIP_AUDIO_BOOKS: Record<string, (chapter: number) => string> = {
     psa: (chapter) => `salmos-${chapter}.mp3`,
 };
 
+const availabilityCache = new Map<string, boolean>();
+
+export function _resetWorshipAudioCache() {
+    availabilityCache.clear();
+}
+
 export function useWorshipAudio(bookId: string | undefined, chapter: number) {
     const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
     const baseUrl = import.meta.env.VITE_R2_AUDIO_URL;
 
-    const filename = bookId ? WORSHIP_AUDIO_BOOKS[bookId]?.(chapter) : undefined;
+    const normalizedBookId = bookId?.toLowerCase();
+    const filename = normalizedBookId ? WORSHIP_AUDIO_BOOKS[normalizedBookId]?.(chapter) : undefined;
     const audioUrl = filename && baseUrl ? `${baseUrl}/${filename}` : null;
+    const cachedAvailability = audioUrl ? availabilityCache.get(audioUrl) : undefined;
 
     useEffect(() => {
         // Not a supported worship book or missing env var — skip request entirely
         if (!audioUrl) {
             setIsAvailable(false);
+            return;
+        }
+
+        if (availabilityCache.has(audioUrl)) {
+            setIsAvailable(availabilityCache.get(audioUrl)!);
             return;
         }
 
@@ -35,7 +48,11 @@ export function useWorshipAudio(bookId: string | undefined, chapter: number) {
         const checkAvailability = async () => {
             try {
                 const response = await fetch(audioUrl, { method: "HEAD" });
-                if (!cancelled) setIsAvailable(response.ok);
+                const available = response.ok;
+                if (response.ok || response.status === 404) {
+                    availabilityCache.set(audioUrl, available);
+                }
+                if (!cancelled) setIsAvailable(available);
             } catch {
                 if (!cancelled) setIsAvailable(false);
             }
@@ -45,9 +62,11 @@ export function useWorshipAudio(bookId: string | undefined, chapter: number) {
         return () => { cancelled = true; };
     }, [audioUrl]);
 
+    const resolvedAvailability = cachedAvailability !== undefined ? cachedAvailability : isAvailable;
+
     return {
         audioUrl,
-        isAvailable: isAvailable ?? false,
-        checking: isAvailable === null && !!audioUrl,
+        isAvailable: resolvedAvailability ?? false,
+        checking: resolvedAvailability === null && !!audioUrl,
     };
 }

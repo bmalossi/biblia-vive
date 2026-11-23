@@ -2088,7 +2088,7 @@ export default function ReadingPage() {
                 chapterRef={selectedBook ? `${selectedBook.name} ${chapterNumber}` : undefined}
                 onOpenScriptureThreadModal={() => setIsScriptureThreadModalOpen(true)}
                 bookId={selectedBook?.id}
-                isPsalm={selectedBook?.id === "ps"}
+                isPsalm={selectedBook?.id?.toLowerCase() === "psa"}
                 className={isClausuraActive ? "pointer-events-none opacity-0 duration-1000" : "opacity-100 duration-200"}
               />
 

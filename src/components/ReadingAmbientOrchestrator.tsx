@@ -14,12 +14,13 @@
 //   5. P5: Louvor do Salmista (WorshipCard para Salmos)
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { WifiOff, ChevronRight, Music2, Sparkles, BookOpen, Layers } from "lucide-react";
+import { WifiOff, ChevronRight, Music2, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { MemorialEntry, EchoContext } from "@/lib/noteStore";
 import type { ScriptureThreadResult } from "@/lib/scriptureThread";
+import { useWorshipAudio } from "@/hooks/useWorshipAudio";
 import EchoBanner from "@/components/EchoBanner";
 import WorshipCard from "@/components/WorshipCard";
 import ScriptureThreadBanner from "@/components/ScriptureThreadBanner";
@@ -79,15 +80,29 @@ export default function ReadingAmbientOrchestrator({
   isPsalm = false,
   className,
 }: ReadingAmbientOrchestratorProps) {
-  // Estado local para alternar expansão secundária (ex: leitor no plano que deseja abrir o player de Salmo)
+  // Estado local para alternar expansão secundária (ex: leitor no plano/eco/fio que deseja abrir o player de Salmo)
   const [showSecondaryWorship, setShowSecondaryWorship] = useState(false);
+
+  const normalizedBookId = bookId?.toLowerCase();
+  const numericChapter = Number(chapterNumber) || 0;
+  const isPsalmBook = Boolean(isPsalm || normalizedBookId === "psa");
+  const worshipBookId = isPsalmBook ? (normalizedBookId || "psa") : undefined;
+
+  useEffect(() => {
+    setShowSecondaryWorship(false);
+  }, [worshipBookId, numericChapter]);
+
+  const { isAvailable: isWorshipAudioAvailable } = useWorshipAudio(
+    worshipBookId,
+    numericChapter
+  );
 
   // 1. Determinação da Precedência Estrita
   const hasFallback = Boolean(fallbackNotice);
   const hasPlan = Boolean(isPlanReading && activePlan);
   const hasEcho = Boolean(echoEntry && onOpenEchoModal);
   const hasThread = Boolean(scriptureThreadResult && onOpenScriptureThreadModal);
-  const hasPsalmAudio = Boolean(isPsalm && bookId === "ps");
+  const hasPsalmAudio = Boolean(isPsalmBook && isWorshipAudioAvailable);
 
   // Se nenhum sinal estiver presente, não renderiza nada (zero layout impact)
   if (!hasFallback && !hasPlan && !hasEcho && !hasThread && !hasPsalmAudio) {
@@ -211,12 +226,39 @@ export default function ReadingAmbientOrchestrator({
         {/* Expansão sob demanda para o louvor do Salmo dentro do plano */}
         {showSecondaryWorship && hasPsalmAudio && (
           <div className="mt-3 pt-3 border-t border-border/60 animate-in fade-in duration-200">
-            <WorshipCard bookId={bookId} chapter={Number(chapterNumber)} />
+            <WorshipCard bookId={worshipBookId} chapter={numericChapter} className="mb-0" />
           </div>
         )}
       </aside>
     );
   }
+
+  const secondaryWorshipControl = hasPsalmAudio ? (
+    <div className="mt-2.5 flex flex-col gap-2">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => setShowSecondaryWorship((prev) => !prev)}
+          aria-expanded={showSecondaryWorship}
+          aria-label="Alternar áudio de louvor deste Salmo"
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+            showSecondaryWorship
+              ? "bg-gold/15 text-gold border-gold/40"
+              : "bg-app-surface text-app-text-muted border-border hover:text-gold hover:border-gold/30"
+          )}
+        >
+          <Music2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{showSecondaryWorship ? "Ocultar louvor" : "Ouvir louvor deste Salmo"}</span>
+        </button>
+      </div>
+      {showSecondaryWorship && (
+        <div className="animate-in fade-in duration-200">
+          <WorshipCard bookId={worshipBookId} chapter={numericChapter} className="mb-0" />
+        </div>
+      )}
+    </div>
+  ) : null;
 
   // Precedência 3: Eco do Memorial Pessoal
   if (hasEcho && echoEntry) {
@@ -227,6 +269,7 @@ export default function ReadingAmbientOrchestrator({
           echoContext={echoContext}
           onOpenModal={onOpenEchoModal}
         />
+        {secondaryWorshipControl && <div className="-mt-3">{secondaryWorshipControl}</div>}
       </div>
     );
   }
@@ -240,7 +283,9 @@ export default function ReadingAmbientOrchestrator({
           candidateNote={scriptureThreadCandidate ?? null}
           chapterRef={chapterRef}
           onOpenModal={onOpenScriptureThreadModal}
+          className="mb-0"
         />
+        {secondaryWorshipControl}
       </div>
     );
   }
@@ -249,7 +294,7 @@ export default function ReadingAmbientOrchestrator({
   if (hasPsalmAudio) {
     return (
       <div className={cn("mb-5", className)}>
-        <WorshipCard bookId={bookId} chapter={Number(chapterNumber)} />
+        <WorshipCard bookId={worshipBookId} chapter={numericChapter} className="mb-0" />
       </div>
     );
   }
