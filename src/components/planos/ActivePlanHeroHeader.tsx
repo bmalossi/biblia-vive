@@ -31,9 +31,6 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
           }}
         />
 
-        {/* Glow Dourado Ambiente */}
-        <div className="absolute right-1/4 top-1/2 -translate-y-1/2 h-40 w-40 rounded-full bg-gold/10 blur-2xl pointer-events-none" />
-
         {/* Degradê inferior e esquerdo escuro */}
         <div className="absolute inset-0 bg-gradient-to-t from-app-surface via-app-surface/60 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-app-surface via-app-surface/80 to-transparent" />
@@ -46,7 +43,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="group inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-app-text-muted transition-colors hover:text-gold cursor-pointer"
+            className="group inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-app-text-muted transition-colors hover:text-app-text cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
             <span>Voltar à lista de planos</span>
@@ -64,7 +61,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
               {plan.name}
             </h1>
 
-            <p className="mt-0.5 text-xs text-app-text-muted font-sans leading-relaxed line-clamp-1 sm:line-clamp-none max-w-xl">
+            <p className="mt-0.5 text-xs text-app-text-secondary font-sans leading-relaxed line-clamp-1 sm:line-clamp-none max-w-xl">
               {plan.description}
             </p>
 
@@ -72,7 +69,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
             <div className="pt-2.5 flex flex-wrap items-center gap-3 sm:gap-4.5 text-left">
               {/* Métrica 1: Duração */}
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                   <Calendar className="h-3.5 w-3.5" />
                 </div>
                 <div>
@@ -89,7 +86,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
 
               {/* Métrica 2: Leitura Diária */}
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                   <BookOpen className="h-3.5 w-3.5" />
                 </div>
                 <div>
@@ -106,7 +103,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
 
               {/* Métrica 3: Foco do Plano */}
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                   <Heart className="h-3.5 w-3.5" />
                 </div>
                 <div>
@@ -123,7 +120,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
 
           {/* Coluna Direita: Box do Gauge Circular de Progresso Compacto */}
           <div className="flex shrink-0 self-start lg:self-center">
-            <div className="flex items-center gap-3.5 rounded-xl border border-border/90 bg-app-surface/80 backdrop-blur-md px-4 py-2.5 shadow-xl">
+            <div className="flex items-center gap-3.5 rounded-xl border border-border bg-app-raised px-4 py-2.5 shadow-sm">
               <div className="relative flex h-13 w-13 items-center justify-center">
                 <svg className="h-12 w-12 -rotate-90 transform" viewBox="0 0 100 100">
                   {/* Trilha do Gauge */}
@@ -136,9 +133,9 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
                     cx="50"
                     cy="50"
                   />
-                  {/* Preenchimento Dourado */}
+                  {/* Preenchimento Botânico */}
                   <circle
-                    className="text-gold"
+                    className="text-success"
                     strokeWidth="8"
                     strokeDasharray={251.2}
                     strokeDashoffset={251.2 - (251.2 * progressPct) / 100}
@@ -161,7 +158,7 @@ export const ActivePlanHeroHeader: React.FC<ActivePlanHeroHeaderProps> = ({
                 <p className="font-mono text-[0.65rem] uppercase tracking-wider text-app-text-muted">
                   Progresso
                 </p>
-                <p className="font-mono text-xs font-medium text-gold">
+                <p className="font-mono text-xs font-medium text-success">
                   {completedDaysCount} de {totalDays} dias
                 </p>
               </div>

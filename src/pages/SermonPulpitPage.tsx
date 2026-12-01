@@ -81,9 +81,9 @@ export function renderWithDynamicMarkers(text: string | undefined): React.ReactN
         <span
           key={index}
           data-testid="dynamic-chip-ilustracao"
-          className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-lg mx-1 font-bold select-none shadow-xs align-baseline break-words [overflow-wrap:anywhere]"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] bg-app-raised text-app-text border border-border px-2.5 py-0.5 rounded-lg mx-1 font-bold select-none shadow-xs align-baseline break-words [overflow-wrap:anywhere]"
         >
-          <Sparkles className="w-3 h-3 text-amber-500 dark:text-amber-400 shrink-0" />
+          <Sparkles className="w-3 h-3 text-app-text-muted shrink-0" />
           <span>{label}</span>
         </span>
       );
@@ -543,13 +543,7 @@ export default function SermonPulpitPage() {
   const hasPassage = Boolean(sermon.bookName && sermon.chapter);
 
   return (
-    <div className="min-h-screen bg-app-bg text-app-text flex flex-col font-serif selection:bg-gold/30 selection:text-gold antialiased relative transition-colors duration-200">
-      {/* Luz ambiente sagrada e sutil ao fundo */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden select-none z-0">
-        <div className="absolute -top-32 -right-32 w-[620px] h-[620px] bg-[radial-gradient(circle,rgba(229,184,105,0.06)_0%,transparent_70%)] blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 -left-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(229,184,105,0.03)_0%,transparent_70%)] blur-3xl pointer-events-none" />
-      </div>
-
+    <div className="min-h-screen bg-app-bg text-app-text flex flex-col font-serif selection:bg-accent selection:text-accent-foreground antialiased relative transition-colors duration-200">
       {/* ── BARRA FIXA SUPERIOR DO ALTAR (Clean, Despoluída, Padrão Altar) ── */}
       <header
         data-testid="pulpit-header"
@@ -636,7 +630,7 @@ export default function SermonPulpitPage() {
                 )}
                 title="Modo White (Fundo Claro)"
               >
-                <Sun className="w-3 h-3 text-amber-500" />
+                <Sun className="w-3 h-3 text-app-text" />
                 <span className="hidden sm:inline text-[0.68rem]">White</span>
               </button>
 
@@ -881,9 +875,9 @@ export default function SermonPulpitPage() {
           id="sec-intro"
           className="scroll-mt-24 sm:scroll-mt-28 bg-app-surface/90 border border-border/80 dark:border-gold/25 rounded-3xl p-5 sm:p-7 shadow-sm space-y-3.5 overflow-hidden min-w-0"
         >
-          <div className="flex items-center gap-2 pb-2.5 border-b border-border/60 dark:border-gold/20">
-            <Flame className="w-4 h-4 text-amber-500 shrink-0" />
-            <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          <div className="flex items-center gap-2 pb-2.5 border-b border-border/60">
+            <Flame className="w-4 h-4 text-app-text-muted shrink-0" />
+            <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-app-text">
               INTRODUÇÃO
             </h2>
           </div>

@@ -17,56 +17,18 @@ const renderWithRouter = (ui: React.ReactElement) => {
 
 describe("ReadingPage Redesign Components", () => {
   describe("GoldenAmbientMist", () => {
-    it("renderiza o container de fumacinhas douradas com aria-hidden", () => {
+    it("renderiza o plano de fundo editorial limpo sem orbs desfocados (anti-AI-slop)", () => {
       const { container } = render(<GoldenAmbientMist />);
       const mistContainer = container.querySelector('[aria-hidden="true"]');
       expect(mistContainer).toBeInTheDocument();
       expect(mistContainer).toHaveClass("pointer-events-none");
-    });
-
-    it("adapta o gradiente de fundo aos modos dark, sepia e light", () => {
-      setTheme("dark");
-      const { container: darkContainer, unmount: unmountDark } = render(<GoldenAmbientMist />);
-      const darkEl = darkContainer.querySelector('[aria-hidden="true"]');
-      expect(darkEl?.className).toContain("from-[#1c1814]");
-      unmountDark();
-
-      setTheme("sepia");
-      const { container: sepiaContainer, unmount: unmountSepia } = render(<GoldenAmbientMist />);
-      const sepiaEl = sepiaContainer.querySelector('[aria-hidden="true"]');
-      expect(sepiaEl?.className).toContain("from-[#f8f3e8]");
-      unmountSepia();
-
-      setTheme("light");
-      const { container: lightContainer, unmount: unmountLight } = render(<GoldenAmbientMist />);
-      const lightEl = lightContainer.querySelector('[aria-hidden="true"]');
-      expect(lightEl?.className).toContain("from-[#ffffff]");
-      unmountLight();
-    });
-
-    it("renderiza 4 orbs de blush dourado discretos adaptados para sépia e light", () => {
-      setTheme("sepia");
-      const { container: sepiaContainer, unmount: unmountSepia } = render(<GoldenAmbientMist />);
-      const sepiaOrbs = sepiaContainer.querySelectorAll('[aria-hidden="true"] > div');
-      expect(sepiaOrbs.length).toBe(4);
-      sepiaOrbs.forEach((orb) => {
-        expect(orb.className).toContain("rounded-full");
-      });
-      unmountSepia();
-
-      setTheme("light");
-      const { container: lightContainer, unmount: unmountLight } = render(<GoldenAmbientMist />);
-      const lightOrbs = lightContainer.querySelectorAll('[aria-hidden="true"] > div');
-      expect(lightOrbs.length).toBe(4);
-      lightOrbs.forEach((orb) => {
-        expect(orb.className).toContain("rounded-full");
-      });
-      unmountLight();
+      expect(mistContainer).toHaveClass("bg-app-bg");
+      expect(mistContainer?.querySelectorAll("div").length).toBe(0);
     });
   });
 
   describe("ReadingChapterGridCard", () => {
-    it("renderiza cabeçalho, total de capítulos e destaca o capítulo ativo no modo dark", () => {
+    it("renderiza cabeçalho, total de capítulos e destaca o capítulo ativo com tokens semânticos", () => {
       setTheme("dark");
       const onSelect = vi.fn();
       render(
@@ -82,7 +44,7 @@ describe("ReadingPage Redesign Components", () => {
 
       const activeBtn = screen.getByRole("button", { name: "Capítulo 1" });
       expect(activeBtn).toHaveAttribute("aria-current", "page");
-      expect(activeBtn).toHaveClass("bg-[#e5b869]");
+      expect(activeBtn).toHaveClass("bg-primary", "text-primary-foreground");
 
       const ch2Btn = screen.getByRole("button", { name: "Capítulo 2" });
       expect(ch2Btn).not.toHaveAttribute("aria-current", "page");
@@ -91,23 +53,16 @@ describe("ReadingPage Redesign Components", () => {
       expect(onSelect).toHaveBeenCalledWith(2);
     });
 
-    it("adapta o destaque do capítulo ativo no modo sépia e light", () => {
-      setTheme("sepia");
-      const { unmount: unmountSepia } = render(
-        <ReadingChapterGridCard totalChapters={10} currentChapter={1} onSelectChapter={vi.fn()} />
-      );
-      expect(screen.getByRole("button", { name: "Capítulo 1" })).toHaveClass("bg-[#c4973b]");
-      unmountSepia();
-
+    it("mantém o destaque semântico consistente no modo light", () => {
       setTheme("light");
-      const { unmount: unmountLight } = render(
+      const { unmount } = render(
         <ReadingChapterGridCard totalChapters={10} currentChapter={1} onSelectChapter={vi.fn()} />
       );
-      expect(screen.getByRole("button", { name: "Capítulo 1" })).toHaveClass("bg-[#d4a034]");
-      unmountLight();
+      expect(screen.getByRole("button", { name: "Capítulo 1" })).toHaveClass("bg-primary", "text-primary-foreground");
+      unmount();
     });
 
-    it("destaca capítulos lidos com marcador de fita e borda dourada refinada", () => {
+    it("destaca capítulos lidos com marcador de fita e borda editorial", () => {
       render(
         <ReadingChapterGridCard
           totalChapters={10}
@@ -118,11 +73,11 @@ describe("ReadingPage Redesign Components", () => {
       );
 
       const ch2Btn = screen.getByRole("button", { name: /Capítulo 2/i });
-      expect(ch2Btn.className).toMatch(/border-gold/);
+      expect(ch2Btn.className).toMatch(/border-foreground\/50/);
       expect(ch2Btn.querySelector('[data-testid="ribbon-bookmark"]')).toBeInTheDocument();
 
       const ch4Btn = screen.getByRole("button", { name: "Capítulo 4" });
-      expect(ch4Btn.className).not.toMatch(/border-gold/);
+      expect(ch4Btn.className).not.toMatch(/border-foreground\/50/);
       expect(ch4Btn.querySelector('[data-testid="ribbon-bookmark"]')).toBeNull();
     });
   });

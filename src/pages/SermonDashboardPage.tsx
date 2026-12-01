@@ -185,7 +185,6 @@ export default function SermonDashboardPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-l from-transparent via-app-surface/40 via-40% to-app-surface" />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_90%_at_25%_50%,hsl(var(--bg-surface))_15%,hsl(var(--bg-surface)/0.75)_50%,transparent_90%)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_45%,rgba(229,184,105,0.12)_0%,rgba(198,154,80,0.03)_50%,transparent_80%)] mix-blend-screen" />
               <div className="absolute inset-0 bg-gradient-to-b from-app-surface/60 via-transparent to-app-surface/80" />
               <div className="absolute inset-0 bg-gradient-to-r from-app-surface/80 via-transparent to-transparent" />
             </div>
@@ -316,7 +315,6 @@ export default function SermonDashboardPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-app-surface/40 via-40% to-app-surface" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_90%_at_25%_50%,hsl(var(--bg-surface))_15%,hsl(var(--bg-surface)/0.75)_50%,transparent_90%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_45%,rgba(229,184,105,0.12)_0%,rgba(198,154,80,0.03)_50%,transparent_80%)] mix-blend-screen" />
             <div className="absolute inset-0 bg-gradient-to-b from-app-surface/60 via-transparent to-app-surface/80" />
             <div className="absolute inset-0 bg-gradient-to-r from-app-surface/80 via-transparent to-transparent" />
           </div>

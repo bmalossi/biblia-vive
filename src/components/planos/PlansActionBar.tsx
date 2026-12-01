@@ -73,8 +73,8 @@ export default function PlansActionBar({
                 className={cn(
                   "px-4 sm:px-5 py-2 rounded-full text-xs font-medium cursor-pointer transition-all duration-200 shrink-0 select-none",
                   isActive
-                    ? "bg-gold text-primary-foreground font-semibold shadow-md active:scale-95"
-                    : "bg-app-surface border border-border text-app-text-muted hover:text-app-text hover:border-gold/40 hover:bg-app-raised"
+                    ? "bg-primary text-primary-foreground font-semibold shadow-sm active:scale-95"
+                    : "bg-app-surface border border-border text-app-text-secondary hover:text-app-text hover:border-border-interactive hover:bg-app-hover"
                 )}
               >
                 {cat.label}

@@ -12,38 +12,40 @@ interface CommentaryCardProps {
 
 const CommentaryCard: React.FC<CommentaryCardProps> = ({ commentary, onClick }) => {
     return (
-        <div
+        <button
+            type="button"
             onClick={() => onClick(commentary)}
+            aria-label={`Ler comentário de ${commentary.author}${commentary.work ? ` — ${commentary.work}` : ''}`}
             className={cn(
-                "group relative overflow-hidden rounded-xl border border-border bg-app-surface/50 p-4 transition-all hover:bg-app-surface hover:shadow-md cursor-pointer active:scale-[0.98]"
+                "group relative block w-full text-left overflow-hidden rounded-xl border border-border bg-app-surface/50 p-4 transition-all hover:bg-app-surface hover:shadow-md cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             )}
         >
-            <div className="mb-3 flex items-start justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/10 text-gold">
-                        <Quote className="h-4 w-4" />
-                    </div>
-                    <div>
-                        <h4 className="text-[0.85rem] font-bold text-app-text">{commentary.author}</h4>
-                        <p className="font-mono text-[0.6rem] uppercase tracking-wider text-app-text-muted">
+            <span className="mb-3 flex items-start justify-between">
+                <span className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/10 text-gold">
+                        <Quote className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="block">
+                        <span className="block text-[0.85rem] font-bold text-app-text">{commentary.author}</span>
+                        <span className="block font-mono text-micro uppercase tracking-wider text-app-text-muted">
                             {(commentary as any).tradition ?? commentary.era}
-                        </p>
-                    </div>
-                </div>
-            </div>
+                        </span>
+                    </span>
+                </span>
+            </span>
 
-            <p className="line-clamp-3 font-serif text-[0.8rem] leading-relaxed text-app-text-muted transition-colors group-hover:text-app-text">
+            <span className="line-clamp-3 font-serif text-[0.8rem] leading-relaxed text-app-text-muted transition-colors group-hover:text-app-text">
                 {commentary.text}
-            </p>
+            </span>
 
-            <div className="mt-3 flex items-center gap-2 border-t border-border/50 pt-2 opacity-60">
-                <BookOpen className="h-3 w-3" />
-                <span className="text-[0.65rem] truncate font-medium">{commentary.work} {commentary.year && `• ${commentary.year}`}</span>
+            <span className="mt-3 flex items-center gap-2 border-t border-border/50 pt-2 text-app-text-muted">
+                <BookOpen className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="text-micro truncate font-medium">{commentary.work} {commentary.year && `• ${commentary.year}`}</span>
                 {(commentary as any).original_language && (
-                    <span className="ml-auto text-[0.6rem] text-app-text-muted/60">{(commentary as any).original_language}</span>
+                    <span className="ml-auto text-micro text-app-text-muted">{(commentary as any).original_language}</span>
                 )}
-            </div>
-        </div>
+            </span>
+        </button>
     );
 };
 
@@ -59,10 +61,10 @@ export const BiblicalCommentary: React.FC<BiblicalCommentaryProps> = ({ commenta
 
     if (safeCommentaries.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-12 text-center opacity-60">
+            <div className="flex flex-col items-center justify-center py-12 text-center">
                 <Info className="mb-3 h-8 w-8 text-gold" />
-                <p className="text-sm font-medium">Nenhum comentário histórico encontrado para este trecho.</p>
-                <p className="mt-1 text-xs">Tente versículos clássicos como João 3:16, Salmos 23, Romanos 8.</p>
+                <p className="text-sm font-medium text-app-text">Nenhum comentário histórico encontrado para este trecho.</p>
+                <p className="mt-1 text-xs text-app-text-muted">Tente versículos clássicos como João 3:16, Salmos 23, Romanos 8.</p>
             </div>
         );
     }
@@ -87,7 +89,7 @@ export const BiblicalCommentary: React.FC<BiblicalCommentaryProps> = ({ commenta
                                     <DialogTitle className="text-lg font-serif font-bold text-app-text leading-tight">
                                         {selected?.author}
                                     </DialogTitle>
-                                    <p className="font-mono text-[0.7rem] uppercase tracking-widest text-gold/80">
+                                    <p className="font-mono text-xs uppercase tracking-widest text-gold">
                                         {selected?.era}
                                     </p>
                                 </div>
@@ -96,7 +98,7 @@ export const BiblicalCommentary: React.FC<BiblicalCommentaryProps> = ({ commenta
                                 <BookOpen className="h-3.5 w-3.5" />
                                 {selected?.work} {selected?.year && `(${selected.year})`}
                                 {(selected as any)?.original_language && (
-                                    <span className="ml-auto text-[0.65rem] font-mono normal-case not-italic">{(selected as any).original_language}</span>
+                                    <span className="ml-auto text-micro font-mono normal-case not-italic">{(selected as any).original_language}</span>
                                 )}
                             </DialogDescription>
                         </DialogHeader>
@@ -121,7 +123,7 @@ export const BiblicalCommentary: React.FC<BiblicalCommentaryProps> = ({ commenta
                     </div>
 
                     <div className="bg-app-bg px-6 py-4 border-t border-border">
-                        <p className="text-[0.65rem] leading-relaxed text-app-text-muted italic text-center">
+                        <p className="text-micro leading-relaxed text-app-text-muted italic text-center">
                             Estes comentários representam perspectivas históricas individuais de diferentes tradições do pensamento cristão e não refletem necessariamente a posição editorial deste site.
                         </p>
                     </div>

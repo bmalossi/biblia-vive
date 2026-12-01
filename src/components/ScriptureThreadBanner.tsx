@@ -61,63 +61,38 @@ export default function ScriptureThreadBanner({
       aria-label="Fio da Escritura detectado"
       onClick={onOpenModal}
       className={cn(
-        "group relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#382f23]/80 bg-gradient-to-br from-[#1c1814] via-[#151311] to-[#100f0d] p-5 sm:p-6 md:p-7 shadow-xl hover:border-gold/50 hover:shadow-2xl hover:shadow-gold/5 transition-all duration-300 mb-6 cursor-pointer select-none",
+        "group relative overflow-hidden rounded-xl sm:rounded-2xl border border-border bg-app-surface p-5 sm:p-6 md:p-7 shadow-sm hover:border-border-interactive transition-colors duration-200 mb-6 cursor-pointer select-none",
         className
       )}
     >
-      {/* Detalhes modernos: Arcos Concêntricos Dourados no Lado Direito */}
-      <div className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 h-[150%] w-1/2 max-w-[340px] select-none overflow-hidden flex items-center justify-end">
-        <svg
-          className="h-full w-full opacity-35 transition-opacity duration-300 group-hover:opacity-50"
-          viewBox="0 0 360 280"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="scriptureThreadGoldRingGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#d4af37" stopOpacity="0.75" />
-              <stop offset="50%" stopColor="#bfa152" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#695627" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-          <circle cx="340" cy="140" r="90" stroke="url(#scriptureThreadGoldRingGlow)" strokeWidth="1.2" />
-          <circle cx="340" cy="140" r="140" stroke="url(#scriptureThreadGoldRingGlow)" strokeWidth="1.2" />
-          <circle cx="340" cy="140" r="190" stroke="url(#scriptureThreadGoldRingGlow)" strokeWidth="1.2" />
-          <circle cx="340" cy="140" r="240" stroke="url(#scriptureThreadGoldRingGlow)" strokeWidth="1" strokeOpacity="0.5" />
-        </svg>
-      </div>
-
       {/* Conteúdo Principal do Banner */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         {/* Coluna Esquerda: Informações da Conexão */}
         <div className="max-w-xl">
           {/* Overline com categoria e selo */}
           <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <p className="font-mono text-[0.62rem] sm:text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-gold/80">
+            <p className="font-mono text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-gold">
               <span>Fio da Escritura</span> &bull; <span>{categoryMeta.label}</span>
             </p>
-            <span className="hidden sm:inline-flex items-center text-[0.65rem] text-gold/60 bg-gold/5 px-2 py-0.5 rounded-full border border-gold/20 group-hover:border-gold/40 group-hover:text-gold transition-colors">
-              Toque para ver a conexão
-            </span>
           </div>
 
-          {/* Título Principal em Tipografia Clássica */}
-          <h2 className="font-serif text-lg sm:text-xl md:text-2xl font-normal leading-snug tracking-tight text-[#f5f5f0] mb-2.5 text-balance group-hover:text-gold-light transition-colors">
+          {/* Título Principal em Marfim */}
+          <h2 className="font-serif text-lg sm:text-xl md:text-2xl font-normal leading-snug tracking-tight text-app-text mb-2.5 text-balance">
             {candidateNote?.title ? `"${candidateNote.title}"` : categoryMeta.label}
           </h2>
 
           {/* Parágrafo de Contexto e Reflexão */}
-          <p className="font-sans text-xs sm:text-[0.82rem] text-neutral-300/80 leading-relaxed mb-3 font-light max-w-lg line-clamp-2">
+          <p className="font-sans text-xs sm:text-[0.82rem] text-app-text-secondary leading-relaxed mb-3 font-normal max-w-lg line-clamp-2">
             Seu Memorial guarda uma conexão profunda com este capítulo{chapterRef ? ` (${chapterRef})` : ""}. {categoryMeta.description}.
           </p>
 
           {/* Barra inferior de tags e ação */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex items-center rounded-full border border-neutral-700/60 bg-neutral-900/40 px-2.5 py-1 text-[0.7rem] text-neutral-300 backdrop-blur-xs">
+            <div className="inline-flex items-center rounded-full border border-border bg-app-raised px-2.5 py-1 text-[0.7rem] text-app-text-secondary">
               <span className="font-sans font-medium tracking-wide">{chapterRef || "Este capítulo"}</span>
             </div>
 
-            <span className="inline-flex items-center gap-1 text-[0.7rem] text-gold/90 group-hover:text-gold font-medium ml-1 transition-colors">
+            <span className="inline-flex items-center gap-1 text-[0.7rem] text-app-text-secondary group-hover:text-gold font-medium ml-1 transition-colors">
               Revelar reflexão completa &rarr;
             </span>
           </div>
@@ -131,7 +106,7 @@ export default function ScriptureThreadBanner({
               e.stopPropagation();
               onOpenModal();
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gold px-5 py-2 text-xs font-semibold text-[#121110] shadow-sm transition-all duration-200 hover:bg-gold/90 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98] cursor-pointer"
           >
             <span>Revelar o Fio</span>
             <span>&rarr;</span>

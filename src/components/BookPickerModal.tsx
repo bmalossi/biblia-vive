@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/dialog";
 import { Search, BookOpen, Check } from "lucide-react";
 import { ALL_BOOKS, OLD_TESTAMENT, NEW_TESTAMENT, Book } from "@/lib/books";
-import { useReadingTheme } from "@/hooks/useReadingTheme";
 import { cn } from "@/lib/utils";
 
 export interface BookPickerModalProps {
@@ -37,7 +36,6 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
-  const { isDark, isSepia } = useReadingTheme();
 
   const filteredBooks = useMemo(() => {
     let list: Book[] = ALL_BOOKS;
@@ -70,41 +68,12 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({
   };
 
   // Theme styles
-  const dialogContentClass = isDark
-    ? "border-[#382f23]/80 bg-[#161412] text-[#f5f5f0]"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#f6f0e4] text-[#2e241d]"
-      : "border-neutral-200 bg-white text-neutral-900";
-
-  const searchInputClass = isDark
-    ? "border-[#382f23]/70 bg-[#1c1916] text-[#f5f5f0] placeholder-[#a89f91]/60"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#ede4d4] text-[#2e241d] placeholder-[#8a7767]"
-      : "border-neutral-300 bg-neutral-50 text-neutral-900 placeholder-neutral-400";
-
-  const activeTabClass = isDark
-    ? "bg-[#e5b869] text-neutral-950 font-semibold"
-    : isSepia
-      ? "bg-[#c4973b] text-[#1c140e] font-semibold"
-      : "bg-[#d4a034] text-neutral-950 font-semibold";
-
-  const inactiveTabClass = isDark
-    ? "bg-[#221e1a] text-[#a89f91] hover:text-[#f5f5f0] border-[#382f23]/50"
-    : isSepia
-      ? "bg-[#ede4d4] text-[#7d6c5d] hover:text-[#2e241d] border-[#d8c8b0]"
-      : "bg-neutral-100 text-neutral-600 hover:text-neutral-900 border-neutral-200";
-
-  const activeBookClass = isDark
-    ? "bg-[#e5b869]/15 border-[#e5b869] text-[#e5b869] font-bold shadow-xs"
-    : isSepia
-      ? "bg-[#c4973b]/20 border-[#c4973b] text-[#8a5d12] font-bold shadow-xs"
-      : "bg-amber-50 border-amber-500 text-amber-800 font-bold shadow-xs";
-
-  const inactiveBookClass = isDark
-    ? "bg-[#1f1b18]/70 hover:bg-[#28231f] border-[#382f23]/40 text-[#ded9ce] hover:text-white hover:border-[#382f23]"
-    : isSepia
-      ? "bg-[#ede4d4]/60 hover:bg-[#ede4d4] border-[#d8c8b0] text-[#4a3a2d] hover:text-[#1c140e]"
-      : "bg-neutral-50 hover:bg-neutral-100 border-neutral-200 text-neutral-800 hover:text-neutral-950";
+  const dialogContentClass = "border-border bg-app-surface text-app-text";
+  const searchInputClass = "border-border bg-app-bg text-app-text placeholder:text-app-text-muted";
+  const activeTabClass = "bg-primary text-primary-foreground border-primary font-semibold";
+  const inactiveTabClass = "bg-app-raised text-app-text-secondary hover:text-app-text border-border";
+  const activeBookClass = "bg-app-raised border-border-interactive text-app-text font-semibold shadow-xs";
+  const inactiveBookClass = "bg-app-bg hover:bg-app-hover border-border text-app-text hover:border-border-interactive";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

@@ -434,9 +434,9 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                 ref={panelRef}
                 tabIndex={-1}
                 className={cn(
-                    "fixed bottom-0 right-0 z-50 flex flex-col",
+                    "fixed bottom-0 right-0 z-50 flex flex-col focus:outline-none focus-visible:outline-none",
                     "w-full max-w-full rounded-t-2xl border-t border-border bg-app-bg shadow-2xl lg:rounded-t-none",
-                    "lg:top-[60px] lg:bottom-0 lg:border-l lg:border-t-0 lg:w-[320px] lg:max-h-[calc(100vh-60px)]",
+                    "lg:top-[60px] lg:bottom-0 lg:border-l lg:border-t-0 lg:w-[368px] xl:w-[392px] lg:max-h-[calc(100vh-60px)]",
                     "transition-transform duration-300 ease-out",
                     "h-[90vh] lg:h-auto max-h-[90vh] lg:max-h-none",
                     "animate-in slide-in-from-bottom-4 lg:slide-in-from-right-4",
@@ -446,7 +446,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
             >
                 {/* Header */}
                 <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-app-text-muted">
+                    <p className="font-mono text-micro uppercase tracking-[0.14em] text-app-text-muted">
                         {t("study.panelTitle")}
                     </p>
                     <Button
@@ -461,8 +461,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                 </div>
 
                 {/* Selected verse preview */}
-                <div className="shrink-0 border-b border-border bg-gold-bg/20 px-4 py-3">
-                    <p className="mb-1 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-gold">
+                <div className="shrink-0 border-b border-border bg-app-surface px-4 py-3">
+                    <p className="mb-1 font-mono text-micro uppercase tracking-[0.1em] text-gold">
                         {bookId} {chapter}:{verse} · {version.toUpperCase()}
                     </p>
                     <p className={cn(version === "org" && getLanguageLabel(bookId) === "Hebraico" ? "font-hebrew" : "font-serif", "text-[0.88rem] italic leading-relaxed text-app-text line-clamp-3")}>
@@ -471,23 +471,23 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                 </div>
 
                 {/* Tabs */}
-                <div className="grid grid-cols-4 shrink-0 border-b border-border">
+                <div className="grid grid-cols-4 shrink-0 border-b border-border" role="tablist" aria-label={t("study.panelLabel")}>
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
                             type="button"
                             onClick={() => setActiveTab(tab.id)}
                             className={cn(
-                                "flex items-center justify-center gap-1 px-0.5 py-2.5 text-[0.62rem] font-medium transition-colors border-b-2 leading-none",
+                                "flex flex-col items-center justify-center gap-1 px-1.5 py-2 text-[0.6875rem] font-medium transition-colors border-b-2 leading-tight whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                                 activeTab === tab.id
                                     ? "border-gold text-gold"
-                                    : "border-transparent text-app-text-muted hover:text-app-text",
+                                    : "border-transparent text-app-text-secondary hover:text-app-text",
                             )}
                             aria-selected={activeTab === tab.id}
                             role="tab"
                         >
                             {tab.icon}
-                            <span className="hidden sm:inline">{tab.label}</span>
+                            <span>{tab.label}</span>
                         </button>
                     ))}
                 </div>
@@ -500,8 +500,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                             <Loader2 className="w-6 h-6 animate-spin text-gold" />
                         </div>
                     ) : error ? (
-                        <div className="rounded-lg border border-red-900/20 bg-red-500/10 px-3 py-4 text-center">
-                            <p className="text-[0.8rem] text-red-600 dark:text-red-400">{error}</p>
+                        <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-4 text-center">
+                            <p className="text-[0.8rem] text-destructive">{error}</p>
                         </div>
                     ) : (
                         <>
@@ -512,7 +512,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                         <>
                                             {data.chapterHighlight && (
                                                 <div className="rounded-lg border border-border bg-gold-bg/10 px-3 py-2.5 mb-4">
-                                                    <p className="mb-1 flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-widest text-gold">
+                                                    <p className="mb-1 flex items-center gap-1.5 font-mono text-micro uppercase tracking-widest text-gold">
                                                         Destaque do Capítulo
                                                     </p>
                                                     <p className="text-[0.82rem] text-app-text leading-relaxed">{data.chapterHighlight}</p>
@@ -520,14 +520,14 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                             )}
 
                                             <div>
-                                                <p className="mb-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gold">
+                                                <p className="mb-1 font-mono text-micro uppercase tracking-[0.12em] text-gold">
                                                     {t("study.sectionTheme")}
                                                 </p>
                                                 <p className="text-[0.82rem] leading-relaxed text-app-text-muted">{data.bookContext.theme}</p>
                                             </div>
 
                                             <div>
-                                                <p className="mb-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gold">
+                                                <p className="mb-1 font-mono text-micro uppercase tracking-[0.12em] text-gold">
                                                     {t("study.sectionHistory")}
                                                 </p>
                                                 <p className="text-[0.82rem] leading-relaxed text-app-text-muted">{data.bookContext.summary}</p>
@@ -535,12 +535,12 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
 
                                             <div className="rounded-lg border border-border bg-app-raised px-3 py-2.5 space-y-1.5">
                                                 <div className="flex items-baseline justify-between">
-                                                    <span className="font-mono text-[0.58rem] uppercase tracking-widest text-app-text-muted">{t("study.author")}</span>
-                                                    <span className="text-[0.78rem] text-app-text">{data.bookContext.author}</span>
+                                                    <span className="font-mono text-micro uppercase tracking-widest text-app-text-muted">{t("study.author")}</span>
+                                                    <span className="text-xs text-app-text">{data.bookContext.author}</span>
                                                 </div>
                                                 <div className="flex items-baseline justify-between">
-                                                    <span className="font-mono text-[0.58rem] uppercase tracking-widest text-app-text-muted">{t("study.period")}</span>
-                                                    <span className="text-[0.78rem] text-app-text">{data.bookContext.period_written}</span>
+                                                    <span className="font-mono text-micro uppercase tracking-widest text-app-text-muted">{t("study.period")}</span>
+                                                    <span className="text-xs text-app-text">{data.bookContext.period_written}</span>
                                                 </div>
                                             </div>
                                         </>
@@ -553,7 +553,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                             {/* Cross References Tab */}
                             {activeTab === "crossref" && (
                                 <div className="space-y-3">
-                                    <p className="text-[0.75rem] text-app-text-muted">{t("study.refsIntro")}</p>
+                                    <p className="text-xs text-app-text-muted">{t("study.refsIntro")}</p>
                                     {data?.crossReferences && data.crossReferences.length > 0 ? (
                                         data.crossReferences.map((ref) => {
                                             const relevance = ref.strength >= 60 ? { label: "Alta", color: "text-green-600 dark:text-green-400" } :
@@ -568,7 +568,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                     className="w-full text-left rounded-lg border border-border bg-app-surface px-3 py-2.5 hover:border-gold/50 hover:bg-gold-bg/20 transition-colors group"
                                                 >
                                                     <div className="flex items-center justify-between mb-1">
-                                                        <p className="flex items-center gap-1.5 font-mono text-[0.68rem] text-gold group-hover:text-gold uppercase tracking-tight">
+                                                        <p className="flex items-center gap-1.5 font-mono text-micro text-gold group-hover:text-gold uppercase tracking-tight">
                                                             <Link2 className="h-3 w-3 shrink-0" />
                                                             {ref.label}
                                                         </p>
@@ -579,18 +579,18 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                     className="flex items-center gap-1 cursor-help"
                                                                     onClick={(e) => e.stopPropagation()}
                                                                 >
-                                                                    <span className={cn("text-[0.6rem] font-medium", relevance.color)}>
+                                                                    <span className={cn("text-micro font-medium", relevance.color)}>
                                                                         {relevance.label}
                                                                     </span>
                                                                     <HelpCircle className="h-2.5 w-2.5 text-app-text-muted opacity-50" />
                                                                 </div>
                                                             </TooltipTrigger>
-                                                            <TooltipContent side="top" align="end" className="text-[0.7rem] max-w-[200px]">
+                                                            <TooltipContent side="top" align="end" className="text-xs max-w-[200px]">
                                                                 A relevância indica o nível de confirmação desta referência por diferentes fontes e estudos bíblicos históricos.
                                                             </TooltipContent>
                                                         </Tooltip>
                                                     </div>
-                                                    <p className="text-[0.75rem] text-app-text-muted leading-snug mt-0.5">
+                                                    <p className="text-xs text-app-text-muted leading-snug mt-0.5">
                                                         Clique para ver o versículo
                                                     </p>
                                                 </button>
@@ -599,7 +599,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                     ) : (
                                         <div className="rounded-lg border border-border bg-app-raised px-3 py-4 text-center">
                                             <p className="text-[0.8rem] text-app-text-muted">{t("study.noRefs")}</p>
-                                            <p className="mt-1 text-[0.72rem] text-app-text-muted/70">{t("study.noRefsHint")}</p>
+                                            <p className="mt-1 text-xs text-app-text-muted/70">{t("study.noRefsHint")}</p>
                                         </div>
                                     )}
                                 </div>
@@ -612,10 +612,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                     <div className="sticky -top-4 z-10 bg-app-bg pt-2 pb-4 -mx-4 px-4 border-b border-border/40 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.05)]">
                                         <div className="flex items-center gap-2 mb-3">
                                             <span className={cn(
-                                                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-widest",
-                                                getLanguageLabel(bookId) === 'Grego'
-                                                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
-                                                    : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
+                                                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-micro font-mono uppercase tracking-widest",
+                                                "bg-app-raised text-app-text border border-border"
                                             )}>
                                                 <Languages className="h-3 w-3" />
                                                 {t("study.originalLanguage")}: {getLanguageLabel(bookId)}
@@ -640,7 +638,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                     </div>
 
                                     <div className="pt-2">
-                                        <p className="text-[0.75rem] leading-relaxed text-app-text-muted mb-2">
+                                        <p className="text-xs leading-relaxed text-app-text-muted mb-2">
                                             {t("study.languageIntro")}
                                         </p>
                                     </div>
@@ -648,7 +646,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                     {strongsLoading ? (
                                         <div className="flex justify-center items-center py-6 opacity-60">
                                             <Loader2 className="w-5 h-5 animate-spin text-gold" />
-                                            <span className="ml-2 text-[0.75rem] text-app-text-muted">Carregando léxico...</span>
+                                            <span className="ml-2 text-xs text-app-text-muted">Carregando léxico...</span>
                                         </div>
                                     ) : (function () {
                                         const validWords = (data?.verseWords || []).filter(w => {
@@ -665,7 +663,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                 <div className="rounded-lg border border-border bg-app-raised px-3 py-4 text-center">
                                                     <AlignLeft className="h-5 w-5 text-app-text-muted/40 mx-auto mb-2" />
                                                     <p className="text-[0.8rem] text-app-text-muted">{t("study.noStrongs")}</p>
-                                                    <p className="mt-1 text-[0.72rem] text-app-text-muted/70">{t("study.noStrongsHint")}</p>
+                                                    <p className="mt-1 text-xs text-app-text-muted/70">{t("study.noStrongsHint")}</p>
                                                 </div>
                                             );
                                         }
@@ -686,8 +684,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                             className={cn(
                                                                 "rounded-lg border px-3 py-3 space-y-2 transition-all cursor-pointer",
                                                                 isSelected
-                                                                    ? "border-gold bg-gold-bg/10 shadow-[0_0_15px_rgba(212,175,55,0.1)]"
-                                                                    : "border-border bg-app-surface hover:border-gold/40"
+                                                                    ? "border-foreground bg-app-raised"
+                                                                    : "border-border bg-app-surface hover:border-foreground/40"
                                                             )}
                                                             onClick={() => {
                                                                 if (wordOriginalText) {
@@ -703,13 +701,12 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                 <p className={cn(
                                                                     "leading-tight transition-transform",
                                                                     isGreek ? "font-mono tracking-wider" : "font-hebrew",
-                                                                    isSelected ? "text-[1.2rem] text-gold" : "text-[0.95rem]",
-                                                                    !isSelected && (isGreek ? "text-blue-600 dark:text-blue-400" : "text-amber-700 dark:text-amber-400")
+                                                                    isSelected ? "text-[1.2rem] text-app-text font-semibold" : "text-[0.95rem] text-app-text"
                                                                 )}>
                                                                     {wordOriginalText}
                                                                 </p>
                                                                 <span className={cn(
-                                                                    "shrink-0 rounded-full px-2 py-0.5 text-[0.6rem] font-mono",
+                                                                    "shrink-0 rounded-full px-2 py-0.5 text-micro font-mono",
                                                                     isSelected ? "bg-gold text-app-bg font-bold" : "bg-app-raised text-app-text-muted"
                                                                 )}>
                                                                     {word.strongs}
@@ -718,8 +715,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
 
                                                             {/* Transliteration */}
                                                             {entry?.translit && (
-                                                                <p className="text-[0.75rem] font-medium italic text-app-text-muted">
-                                                                    <span className="not-italic font-normal mr-1.5 text-[0.68rem] uppercase tracking-wide opacity-60">{t("study.transliteration")}:</span>
+                                                                <p className="text-xs font-medium italic text-app-text-muted">
+                                                                    <span className="not-italic font-normal mr-1.5 text-micro uppercase tracking-wide opacity-60">{t("study.transliteration")}:</span>
                                                                     {entry.translit}
                                                                 </p>
                                                             )}
@@ -727,8 +724,8 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                             {/* Localized definition */}
                                                             {entry && (entry.definition_pt || entry.definition_es || entry.definition) && (
                                                                 <div className="border-t border-border/50 pt-2 mt-2">
-                                                                    <p className="text-[0.68rem] uppercase tracking-wide text-app-text-muted/60 mb-1">{t("study.meaning")}</p>
-                                                                    <p className="text-[0.79rem] leading-relaxed text-app-text">
+                                                                    <p className="text-micro uppercase tracking-wide text-app-text-muted/60 mb-1">{t("study.meaning")}</p>
+                                                                    <p className="text-xs leading-relaxed text-app-text">
                                                                         {String(locale).startsWith('pt') && entry.definition_pt
                                                                             ? entry.definition_pt
                                                                             : String(locale).startsWith('es') && entry.definition_es
@@ -740,7 +737,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
 
                                                             {/* Occurrences chip */}
                                                             {entry?.occurrences && (
-                                                                <p className="text-[0.65rem] text-app-text-muted/50 mt-1">
+                                                                <p className="text-micro text-app-text-muted/50 mt-1">
                                                                     Aparece {entry.occurrences}x na Bíblia
                                                                 </p>
                                                             )}
@@ -754,26 +751,26 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => setIsLexiconExpanded(!isLexiconExpanded)}
-                                                                        className="flex items-center justify-between w-full py-1 text-[0.72rem] font-medium text-gold hover:text-gold/80 transition-colors"
+                                                                        className="flex items-center justify-between w-full py-1 text-xs font-medium text-gold hover:text-gold/80 transition-colors"
                                                                     >
                                                                         <span>{isLexiconExpanded ? t("study.hideMore") : t("study.showMore")}</span>
                                                                         <span className={cn("transition-transform duration-200 text-[0.8rem] leading-none", isLexiconExpanded ? "rotate-180" : "")}>▾</span>
                                                                     </button>
 
                                                                     {isLexiconExpanded && (
-                                                                        <div className="mt-2.5 space-y-3 pl-1 text-[0.75rem] text-app-text-muted animate-in fade-in slide-in-from-top-1 duration-200">
+                                                                        <div className="mt-2.5 space-y-3 pl-1 text-xs text-app-text-muted animate-in fade-in slide-in-from-top-1 duration-200">
                                                                             {/* Raiz */}
                                                                             {entry.root && (
                                                                                 <div className="flex items-baseline gap-2">
-                                                                                    <span className="font-mono text-[0.65rem] uppercase tracking-wide opacity-60 shrink-0">{t("study.lexicalRoot")}:</span>
-                                                                                    <span className="font-serif text-[0.95rem] text-amber-700 dark:text-amber-400 font-bold" dir="rtl">{entry.root}</span>
+                                                                                    <span className="font-mono text-micro uppercase tracking-wide opacity-60 shrink-0">{t("study.lexicalRoot")}:</span>
+                                                                                    <span className="font-serif text-[0.95rem] text-app-text font-bold" dir="rtl">{entry.root}</span>
                                                                                 </div>
                                                                             )}
 
                                                                             {/* Família Lexical */}
                                                                             {entry.word_group && (
                                                                                 <div className="flex items-baseline gap-2">
-                                                                                    <span className="font-mono text-[0.65rem] uppercase tracking-wide opacity-60 shrink-0">{t("study.lexicalFamily")}:</span>
+                                                                                    <span className="font-mono text-micro uppercase tracking-wide opacity-60 shrink-0">{t("study.lexicalFamily")}:</span>
                                                                                     <span className="font-medium text-app-text capitalize">
                                                                                         {locale.startsWith('pt')
                                                                                             ? (entry.word_group_pt || entry.word_group)
@@ -787,7 +784,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                             {/* Usos */}
                                                                             {entry.usage_tags && entry.usage_tags.length > 0 && (
                                                                                 <div className="space-y-1">
-                                                                                    <span className="font-mono text-[0.65rem] uppercase tracking-wide opacity-60 block">{t("study.usages")}:</span>
+                                                                                    <span className="font-mono text-micro uppercase tracking-wide opacity-60 block">{t("study.usages")}:</span>
                                                                                     <div className="flex flex-wrap gap-1.5 pt-0.5">
                                                                                         {(locale.startsWith('pt')
                                                                                             ? (entry.usage_tags_pt || entry.usage_tags)
@@ -797,7 +794,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                                         ).map((tag, tIdx) => (
                                                                                             <span 
                                                                                                 key={tIdx} 
-                                                                                                className="inline-flex items-center rounded bg-app-raised/80 px-2 py-0.5 text-[0.65rem] font-medium text-app-text border border-border/30 hover:border-gold/30 transition-colors"
+                                                                                                className="inline-flex items-center rounded bg-app-raised/80 px-2 py-0.5 text-micro font-medium text-app-text border border-border/30 hover:border-gold/30 transition-colors"
                                                                                             >
                                                                                                 {tag}
                                                                                             </span>
@@ -822,12 +819,12 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                                 return (
                                                                                     <div className="space-y-1 border-t border-border/20 pt-2.5 mt-2">
                                                                                         <div className="flex items-baseline justify-between">
-                                                                                            <span className="font-mono text-[0.65rem] uppercase tracking-wide opacity-60 block">{t("study.bdbSummary")}:</span>
+                                                                                            <span className="font-mono text-micro uppercase tracking-wide opacity-60 block">{t("study.bdbSummary")}:</span>
                                                                                             {isOriginal && (
-                                                                                                <span className="text-[0.55rem] font-mono opacity-40 uppercase tracking-widest">{locale.startsWith("es") ? "fuente en inglés" : "fonte em inglês"}</span>
+                                                                                                <span className="text-micro font-mono opacity-40 uppercase tracking-widest">{locale.startsWith("es") ? "fuente en inglés" : "fonte em inglês"}</span>
                                                                                             )}
                                                                                         </div>
-                                                                                        <p className="text-[0.74rem] leading-relaxed text-app-text-muted/90 italic font-serif">
+                                                                                        <p className="text-xs leading-relaxed text-app-text-muted/90 italic font-serif">
                                                                                             "{bdbText}"
                                                                                         </p>
                                                                                     </div>
@@ -840,7 +837,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                         </div>
                                                     );
                                                 })}
-                                                <p className="text-[0.68rem] text-app-text-muted/60 mt-2">{t("study.strongsSource")}</p>
+                                                <p className="text-micro text-app-text-muted/60 mt-2">{t("study.strongsSource")}</p>
                                             </div>
                                         );
                                     })()}
@@ -857,7 +854,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                             </div>
                                             <div className="space-y-1.5">
                                                 <h3 className="text-sm font-semibold text-app-text">Limite de Comentários Atingido</h3>
-                                                <p className="text-[0.75rem] text-app-text-muted leading-relaxed">
+                                                <p className="text-xs text-app-text-muted leading-relaxed">
                                                     Você já utilizou seus 3 comentários teológicos gratuitos de hoje. Considere apoiar o projeto para nos ajudar a manter essa ferramenta no ar.
                                                 </p>
                                             </div>
@@ -892,7 +889,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                         <p className="text-sm font-bold text-app-text">
                                                             {t("study.commentaryIntro")}
                                                         </p>
-                                                        <p className="text-[0.75rem] text-app-text-muted leading-relaxed">
+                                                        <p className="text-xs text-app-text-muted leading-relaxed">
                                                             Acesse perspectivas bíblicas de teólogos renomados sobre este versículo específico. {(!isPro && freeCommentaryCount > 0) && <strong className="text-gold block mt-2">Você tem {freeCommentaryCount} {freeCommentaryCount === 1 ? 'comentário gratuito disponível' : 'comentários gratuitos disponíveis'}.</strong>}
                                                         </p>
                                                     </div>
@@ -907,7 +904,7 @@ export default function StudyPanel({ bookId, chapter, verse, verseText, version,
                                                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                                                                     Analisando teologia...
                                                                 </div>
-                                                                <span className="text-[0.65rem] opacity-80 mt-0.5 font-normal tracking-wide">
+                                                                <span className="text-micro opacity-80 mt-0.5 font-normal tracking-wide">
                                                                     Isto pode levar entre 60 e 90 segundos
                                                                 </span>
                                                             </div>

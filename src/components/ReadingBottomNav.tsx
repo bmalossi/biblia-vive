@@ -1,7 +1,6 @@
 import React from "react";
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { BibleVersion, VERSION_CATALOG } from "@/lib/themes";
-import { useReadingTheme } from "@/hooks/useReadingTheme";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -56,43 +55,12 @@ export const ReadingBottomNav: React.FC<ReadingBottomNavProps> = ({
   onOpenVersionModal,
   planNavInfo,
 }) => {
-  const { isDark, isSepia } = useReadingTheme();
-
-  const borderNavClass = isDark
-    ? "border-[#382f23]/60"
-    : isSepia
-      ? "border-[#d8c8b0]"
-      : "border-neutral-200";
-
-  const versionPillClass = isDark
-    ? "border-[#382f23]/80 bg-[#1c1916]/80 hover:bg-[#25211d] text-[#ded9ce] hover:border-gold/60 hover:text-gold"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#ede4d4] hover:bg-[#e4d8c5] text-[#4a3a2d] hover:border-gold hover:text-gold"
-      : "border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 hover:border-neutral-400 hover:text-neutral-950";
-
-  const prevBtnClass = isDark
-    ? "border-[#382f23]/80 bg-[#1c1916]/80 hover:bg-[#25211d] text-[#ded9ce] hover:border-neutral-500 hover:text-white"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#ede4d4] hover:bg-[#e4d8c5] text-[#4a3a2d] hover:border-[#b8a795] hover:text-[#1c140e]"
-      : "border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 hover:border-neutral-400 hover:text-neutral-950";
-
-  const disabledPrevBtnClass = isDark
-    ? "border-[#382f23]/30 bg-[#1c1916]/30 text-[#6b6255]"
-    : isSepia
-      ? "border-[#d8c8b0]/40 bg-[#ede4d4]/40 text-[#a89885]"
-      : "border-neutral-200 bg-neutral-100/50 text-neutral-400";
-
-  const nextBtnClass = isDark
-    ? "bg-[#e5b869] hover:bg-[#d9a855] text-neutral-950 font-bold shadow-md shadow-[#e5b869]/20"
-    : isSepia
-      ? "bg-[#c4973b] hover:bg-[#b5872a] text-[#1c140e] font-bold shadow-md shadow-[#c4973b]/25"
-      : "bg-[#d4a034] hover:bg-[#c29029] text-neutral-950 font-bold shadow-md shadow-[#d4a034]/20";
-
-  const dropdownClass = isDark
-    ? "border-[#382f23] bg-[#161412] text-[#ded9ce]"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#f7f2e8] text-[#3d2e24]"
-      : "border-neutral-200 bg-white text-neutral-800";
+  const borderNavClass = "border-border";
+  const versionPillClass = "border-border bg-app-surface hover:bg-app-hover text-app-text hover:border-border-interactive";
+  const prevBtnClass = "border-border bg-app-surface hover:bg-app-hover text-app-text hover:border-border-interactive";
+  const disabledPrevBtnClass = "border-border/50 bg-app-surface/40 text-app-text-muted";
+  const nextBtnClass = "bg-primary hover:bg-primary-hover text-primary-foreground font-semibold btn-puffed";
+  const dropdownClass = "border-border bg-app-surface text-app-text";
 
   return (
     <nav
@@ -148,16 +116,12 @@ export const ReadingBottomNav: React.FC<ReadingBottomNavProps> = ({
                     "flex items-center justify-between px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors",
                     isSelected
                       ? "bg-gold/15 text-gold font-semibold"
-                      : isDark
-                        ? "text-[#ded9ce] hover:bg-[#241f1b] hover:text-white"
-                        : isSepia
-                          ? "text-[#4a3a2d] hover:bg-[#ede4d4] hover:text-[#1c140e]"
-                          : "text-neutral-800 hover:bg-neutral-100 hover:text-neutral-950"
+                      : "text-app-text hover:bg-app-raised"
                   )}
                 >
                   <div className="flex flex-col">
                     <span className="font-bold tracking-wider">{v.id.toUpperCase()}</span>
-                    <span className="text-[0.7rem] text-muted-foreground font-normal">{v.name}</span>
+                    <span className="text-xs text-muted-foreground font-normal">{v.name}</span>
                   </div>
                   {isSelected && <Check className="h-4 w-4 text-gold shrink-0 ml-2" />}
                 </DropdownMenuItem>

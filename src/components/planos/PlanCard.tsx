@@ -33,21 +33,21 @@ export default function PlanCard({
     }
     if (plan.category === "thematic") {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-gold text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-app-text-muted text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
           TEMÁTICO
         </span>
       );
     }
     if (plan.category === "books") {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-gold text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-app-text-muted text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
           LIVROS
         </span>
       );
     }
     if (plan.category === "seasonal") {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-gold text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-raised border border-border text-app-text-muted text-[0.6rem] font-mono uppercase tracking-wider font-medium shrink-0">
           SAZONAL
         </span>
       );
@@ -69,7 +69,7 @@ export default function PlanCard({
       }}
       aria-label={`Abrir plano ${plan.name}`}
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-border/80 bg-app-surface p-5 shadow-md transition-all duration-300 hover:border-gold/60 hover:bg-app-raised/40 hover:shadow-lg flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/50 select-none min-h-[160px]",
+        "group relative overflow-hidden rounded-xl border border-border bg-app-surface p-5 shadow-sm transition-colors duration-200 hover:border-border-interactive hover:bg-app-hover flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring select-none min-h-[160px]",
         className
       )}
     >
@@ -83,7 +83,7 @@ export default function PlanCard({
       <div className="relative z-10">
         {/* Linha Superior: Nome do Plano (sem ícone, sem truncamento) + Selo de Categoria */}
         <div className="flex items-start justify-between gap-3 mb-2.5">
-          <h2 className="font-serif text-sm sm:text-[0.95rem] text-app-text font-normal tracking-wide group-hover:text-gold transition-colors leading-snug">
+          <h2 className="font-serif text-sm sm:text-[0.95rem] text-app-text font-normal tracking-wide transition-colors leading-snug">
             {plan.name}
           </h2>
 
@@ -91,36 +91,36 @@ export default function PlanCard({
         </div>
 
         {/* Resumo do Plano (delimitado a 2 linhas) */}
-        <p className="font-sans text-xs text-app-text-muted leading-relaxed line-clamp-2 min-h-[34px]">
+        <p className="font-sans text-xs text-app-text-secondary leading-relaxed line-clamp-2 min-h-[34px]">
           {plan.description}
         </p>
       </div>
 
-      {/* Rodapé do Card: Contador de Dias + Confirmação Verde / Progresso + Ação com Seta */}
-      <div className="relative z-10 pt-4 border-t border-border/50 flex items-center justify-between mt-3 text-xs text-gold">
-        <div className="flex items-center gap-2 font-mono text-[0.72rem] text-gold">
+      {/* Rodapé do Card: Contador de Dias + Progresso Botânico + Ação com Seta */}
+      <div className="relative z-10 pt-4 border-t border-border flex items-center justify-between mt-3 text-xs">
+        <div className="flex items-center gap-2 font-mono text-[0.72rem] text-app-text-muted">
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             <span>{plan.totalDays} dias</span>
           </div>
 
-          {/* Símbolo de confirmação quando 100% concluído */}
+          {/* Símbolo de confirmação quando 100% concluído (Verde Botânico) */}
           {progressPct === 100 ? (
             <span
-              className="inline-flex items-center justify-center p-0.5 rounded-full bg-gold/10 border border-gold/40 text-gold"
+              className="inline-flex items-center justify-center p-0.5 rounded-full bg-success/15 border border-success/40 text-success"
               title="100% concluído"
               aria-label="Plano concluído"
             >
               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
             </span>
           ) : progressPct > 0 ? (
-            <span className="px-1.5 py-0.5 rounded-full bg-gold/10 border border-gold/40 text-gold text-[0.62rem] font-medium font-mono">
+            <span className="px-1.5 py-0.5 rounded-full bg-success/15 border border-success/35 text-success text-[0.62rem] font-medium font-mono">
               {progressPct}% lido
             </span>
           ) : null}
         </div>
 
-        <div className="flex items-center gap-1 font-sans text-xs text-gold group-hover:text-gold transition-colors font-medium">
+        <div className="flex items-center gap-1 font-sans text-xs text-gold transition-colors font-medium">
           <span>{hasStarted ? "Continuar" : "Iniciar"}</span>
           <ArrowRight className="w-4 h-4 text-gold transition-transform duration-200 group-hover:translate-x-1" />
         </div>

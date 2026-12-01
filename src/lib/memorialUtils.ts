@@ -12,23 +12,23 @@ export const MEMORIAL_CATEGORY_CONFIG: Record<
 > = {
     reflection: {
         label: "Reflexão",
-        classes: "bg-gold/10 text-gold border-gold/30 font-medium",
+        classes: "bg-memorial-revelation/10 text-memorial-revelation border-memorial-revelation/30 font-medium",
     },
     prayer: {
         label: "Oração",
-        classes: "bg-blue-500/10 text-blue-400 border-blue-500/30 font-medium",
+        classes: "bg-memorial-prayer/10 text-memorial-prayer border-memorial-prayer/30 font-medium",
     },
     testimony: {
         label: "Testemunho",
-        classes: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-medium",
+        classes: "bg-memorial-testimony/10 text-memorial-testimony border-memorial-testimony/30 font-medium",
     },
     fasting: {
         label: "Propósito",
-        classes: "bg-app-raised text-app-text-muted border-border font-medium",
+        classes: "bg-memorial-altar/10 text-memorial-altar border-memorial-altar/30 font-medium",
     },
     inspiration: {
         label: "Inspiração",
-        classes: "bg-amber-500/10 text-amber-500 border-amber-500/30 font-medium",
+        classes: "bg-gold/10 text-gold border-gold/30 font-medium",
     },
 };
 

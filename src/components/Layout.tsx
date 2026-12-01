@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import BrandLogo from "@/components/BrandLogo";
 import NotificationSoftAsk from "@/components/NotificationSoftAsk";
 import HarpaPlayerBar from "@/components/HarpaPlayerBar";
 import { getVersion } from "@/lib/themes";
@@ -82,28 +83,29 @@ export default function Layout({
         >
           <div className={`mx-auto w-full ${maxWidthClassName} px-4 md:px-6 grid gap-8 md:grid-cols-3`}>
             <div>
-              <img
-                src="/logo_icon.png"
-                alt="Logo Bíblia Vive"
-                className="h-10 sm:h-12 w-auto object-contain mb-2 mx-auto md:mx-0"
-              />
-              <h3 className="text-gold font-serif text-xl mb-3">Bíblia Vive</h3>
+              <Link to="/" aria-label="Bíblia Vive - Início" className="inline-block mb-3">
+                <BrandLogo
+                  variant="horizontal"
+                  className="h-9 sm:h-10 w-auto mx-auto md:mx-0"
+                />
+              </Link>
+              <h3 className="sr-only">Bíblia Vive</h3>
               <p className="text-app-text-muted text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
                 Cultivando a permanência diária nas Escrituras por meio de uma experiência de leitura, estudo e reflexão centrada na Palavra.
               </p>
             </div>
             <div>
-              <h4 className="text-app-text font-medium mb-4 uppercase tracking-wider text-xs">Acesso</h4>
-              <ul className="space-y-3">
-                <li><Link to="/artigos" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Artigos</Link></li>
-                <li><Link to="/sobre" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
-                <li><Link to="/apoiar" className="inline-block text-sm leading-normal text-app-text-muted hover:text-gold transition-colors">Apoiar o Projeto 💙</Link></li>
+              <h4 className="text-app-text font-medium mb-3 uppercase tracking-wider text-xs">Acesso</h4>
+              <ul className="space-y-0">
+                <li><Link to="/artigos" className="inline-flex items-center min-h-[44px] py-1 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors">Artigos</Link></li>
+                <li><Link to="/sobre" className="inline-flex items-center min-h-[44px] py-1 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors">Sobre Nós & Missão</Link></li>
+                <li><Link to="/apoiar" className="inline-flex items-center min-h-[44px] py-1 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors">Apoiar o Projeto</Link></li>
                 {memorialAppConfig.enabled && (
                   <li>
                     <button
                       type="button"
                       onClick={() => setIsDownloadModalOpen(true)}
-                      className="inline-block p-0 bg-transparent border-0 text-sm leading-normal text-app-text-muted hover:text-gold transition-colors cursor-pointer"
+                      className="inline-flex items-center min-h-[44px] py-1 p-0 bg-transparent border-0 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors cursor-pointer"
                     >
                       App Memorial (Mobile)
                     </button>
@@ -112,10 +114,10 @@ export default function Layout({
               </ul>
             </div>
             <div>
-              <h4 className="text-app-text font-medium mb-4 uppercase tracking-wider text-xs">Páginas Legais</h4>
-              <ul className="space-y-3">
-                <li><Link to="/sobre" className="text-sm text-app-text-muted hover:text-gold transition-colors">Licenças de Tradução</Link></li>
-                <li><Link to="/termos-de-uso" className="text-sm text-app-text-muted hover:text-gold transition-colors">Termos de Uso</Link></li>
+              <h4 className="text-app-text font-medium mb-3 uppercase tracking-wider text-xs">Páginas Legais</h4>
+              <ul className="space-y-0">
+                <li><Link to="/sobre" className="inline-flex items-center min-h-[44px] py-1 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors">Licenças de Tradução</Link></li>
+                <li><Link to="/termos-de-uso" className="inline-flex items-center min-h-[44px] py-1 text-sm leading-normal text-app-text-secondary hover:text-gold transition-colors">Termos de Uso</Link></li>
               </ul>
             </div>
           </div>

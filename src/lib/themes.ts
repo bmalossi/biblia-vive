@@ -1,4 +1,7 @@
 import type { Locale } from "@/i18n";
+import { THEME_TOKENS } from "./themeTokens";
+
+export * from "./themeTokens";
 
 export type Theme = "sepia" | "light" | "dark";
 
@@ -66,7 +69,7 @@ export function getVersionsByLanguage(): Record<string, VersionInfo[]> {
   return groups;
 }
 
-const THEME_ORDER: Theme[] = ["sepia", "light", "dark"];
+const THEME_ORDER: Theme[] = ["light", "dark"];
 
 export function isBibleVersion(value?: string | null): value is BibleVersion {
   return !!value && VERSION_OPTIONS.includes(value as BibleVersion);
@@ -74,7 +77,7 @@ export function isBibleVersion(value?: string | null): value is BibleVersion {
 
 export function getTheme(): Theme {
   const stored = localStorage.getItem(THEME_KEY);
-  return stored === "light" || stored === "dark" || stored === "sepia" ? stored : "dark";
+  return stored === "light" || stored === "sepia" ? "light" : "dark";
 }
 
 export function setTheme(theme: Theme) {
@@ -84,6 +87,10 @@ export function setTheme(theme: Theme) {
     document.documentElement.classList.add("dark");
   } else {
     document.documentElement.classList.remove("dark");
+  }
+  const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute("content", THEME_TOKENS[theme].themeColor);
   }
   window.dispatchEvent(new CustomEvent("bv-theme-change", { detail: theme }));
 }

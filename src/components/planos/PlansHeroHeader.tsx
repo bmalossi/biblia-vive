@@ -22,7 +22,6 @@ export default function PlansHeroHeader() {
         />
         {/* Camadas graduais de fusão atmosférica para integrar ao container */}
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-app-surface/50 to-app-surface" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(229,184,105,0.14)_0%,transparent_75%)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-app-surface via-transparent to-transparent" />
       </div>
 
@@ -39,7 +38,7 @@ export default function PlansHeroHeader() {
             <h1 className="font-serif text-xl sm:text-2xl md:text-3xl font-normal tracking-tight text-app-text leading-tight">
               Caminhe com Deus todos os dias.
             </h1>
-            <p className="mt-0.5 text-xs text-app-text-muted font-sans leading-relaxed max-w-xl">
+            <p className="mt-0.5 text-xs text-app-text-secondary font-sans leading-relaxed max-w-xl">
               Planos de leitura bíblica para cada momento da sua jornada. Comece hoje e veja como a Palavra transforma o seu dia.
             </p>
           </div>
@@ -48,7 +47,7 @@ export default function PlansHeroHeader() {
           <div className="flex flex-wrap items-center gap-3 sm:gap-4.5 text-left shrink-0 pt-1 lg:pt-0">
             {/* Pilar 1: Mais foco */}
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                 <BookOpen className="h-3.5 w-3.5" />
               </div>
               <div className="text-left">
@@ -61,7 +60,7 @@ export default function PlansHeroHeader() {
 
             {/* Pilar 2: Disciplina */}
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                 <Compass className="h-3.5 w-3.5" />
               </div>
               <div className="text-left">
@@ -74,7 +73,7 @@ export default function PlansHeroHeader() {
 
             {/* Pilar 3: Crescimento */}
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-gold">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-app-raised border border-border text-app-text-secondary">
                 <Heart className="h-3.5 w-3.5" />
               </div>
               <div className="text-left">

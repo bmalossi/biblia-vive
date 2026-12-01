@@ -172,12 +172,12 @@ export default function SermonStudioGuidePage() {
                 className={cn(
                   "px-2.5 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer",
                   currentTheme === "light"
-                    ? "bg-amber-100 text-amber-950 shadow-xs border border-amber-300 font-semibold"
+                    ? "bg-graphite-50 text-graphite-900 shadow-xs border border-graphite-200 font-semibold"
                     : "text-app-text-muted hover:text-app-text"
                 )}
                 title="Modo White"
               >
-                <Sun className="w-3 h-3 text-amber-600" />
+                <Sun className="w-3 h-3 text-app-text" />
                 <span className="text-[0.68rem]">White</span>
               </button>
 

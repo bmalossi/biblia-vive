@@ -74,7 +74,7 @@ export default function NoteModal({
                             {reference}
                         </p>
                         {verseText && (
-                            <p className="text-[0.78rem] text-app-text-muted italic mt-0.5 line-clamp-2">
+                            <p className="text-xs text-app-text-muted italic mt-0.5 line-clamp-2">
                                 "{verseText}"
                             </p>
                         )}
@@ -96,7 +96,7 @@ export default function NoteModal({
                     onChange={e => setContent(e.target.value)}
                     placeholder={t('notes.placeholder')}
                     rows={5}
-                    className="w-full resize-none rounded-lg border border-border bg-app-surface px-3 py-2.5 text-[0.85rem] text-app-text placeholder:text-app-text-muted/50 focus:outline-none focus:ring-1 focus:ring-gold/50"
+                    className="w-full resize-none rounded-lg border border-border bg-app-surface px-3 py-2.5 text-[0.85rem] text-app-text placeholder:text-app-text-muted focus:outline-none focus:ring-1 focus:ring-gold/50"
                 />
 
                 {/* Actions */}
@@ -105,7 +105,7 @@ export default function NoteModal({
                         <button
                             type="button"
                             onClick={handleDelete}
-                            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.78rem] text-destructive hover:bg-destructive/10 transition-colors"
+                            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-destructive hover:bg-destructive/10 transition-colors"
                         >
                             <Trash2 className="h-3.5 w-3.5" />
                             {t('notes.delete')}
@@ -116,7 +116,7 @@ export default function NoteModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="rounded-lg px-3 py-2 text-[0.78rem] text-app-text-muted hover:bg-app-raised transition-colors"
+                            className="rounded-lg px-3 py-2 text-xs text-app-text-muted hover:bg-app-raised transition-colors"
                         >
                             {t('settings.close')}
                         </button>
@@ -124,7 +124,7 @@ export default function NoteModal({
                             type="button"
                             onClick={handleSave}
                             disabled={!content.trim()}
-                            className="flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-[0.78rem] font-medium text-black hover:bg-gold/90 disabled:opacity-40 transition-colors"
+                            className="flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-xs font-medium text-gold-foreground hover:bg-gold/90 disabled:opacity-40 transition-colors"
                         >
                             <Save className="h-3.5 w-3.5" />
                             {t('notes.save')}

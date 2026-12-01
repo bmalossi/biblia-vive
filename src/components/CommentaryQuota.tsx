@@ -73,15 +73,15 @@ export default function CommentaryQuota({ compact = false, className = '' }: Pro
     const isWarning = !isExhausted && effectiveQuota.remaining <= 2;
 
     const barColor = isExhausted
-        ? 'bg-red-500'
+        ? 'bg-destructive'
         : isWarning
-            ? 'bg-yellow-500'
-            : 'bg-gold';
+            ? 'bg-warning'
+            : 'bg-primary';
 
     const textColor = isExhausted
-        ? 'text-red-400'
+        ? 'text-destructive'
         : isWarning
-            ? 'text-yellow-400'
+            ? 'text-warning'
             : 'text-app-text-muted';
 
     if (compact) {
@@ -92,7 +92,7 @@ export default function CommentaryQuota({ compact = false, className = '' }: Pro
                         Consultas: {used} / {limit} por hora
                     </span>
                     {isExhausted && countdown && (
-                        <span className="flex items-center gap-1 text-[0.65rem] text-red-400">
+                        <span className="flex items-center gap-1 text-[0.65rem] text-destructive">
                             <Clock className="h-3 w-3" />
                             {countdown}
                         </span>
@@ -105,7 +105,7 @@ export default function CommentaryQuota({ compact = false, className = '' }: Pro
                     />
                 </div>
                 {isExhausted && countdown && (
-                    <p className="text-[0.65rem] text-red-400">
+                    <p className="text-[0.65rem] text-destructive">
                         Disponível novamente em {countdown}
                     </p>
                 )}
@@ -130,7 +130,7 @@ export default function CommentaryQuota({ compact = false, className = '' }: Pro
             </div>
 
             {isExhausted ? (
-                <p className="flex items-center gap-1.5 text-[0.75rem] text-red-400">
+                <p className="flex items-center gap-1.5 text-[0.75rem] text-destructive">
                     <Clock className="h-3.5 w-3.5 flex-shrink-0" />
                     {countdown
                         ? `Disponível novamente em ${countdown}`

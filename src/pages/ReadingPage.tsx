@@ -1978,7 +1978,7 @@ export default function ReadingPage() {
                       className={cn(
                         "transition-all duration-200 gap-1.5 h-9",
                         isClausuraActive
-                          ? "bg-gold text-black border-gold shadow-gold-glow hover:bg-gold/90 px-3"
+                          ? "bg-gold text-gold-foreground border-gold shadow-gold-glow hover:bg-gold/90 px-3"
                           : "hover:border-gold/40 hover:text-gold px-2.5 sm:px-3"
                       )}
                     >
@@ -2190,8 +2190,7 @@ export default function ReadingPage() {
                                 </span>
                               )}
                               <span
-                                className="shrink-0 w-7 sm:w-8 text-right font-mono text-xs sm:text-sm font-semibold text-gold pt-0.5 select-none transition-opacity duration-100"
-                                style={{ opacity: isHovered ? 1 : 0.75 }}
+                                className="shrink-0 w-7 sm:w-8 text-right font-mono text-xs sm:text-sm font-semibold text-app-text-muted pt-0.5 select-none transition-colors duration-100"
                                 aria-label={`Versículo ${verseNumber}`}
                               >
                                 {verseNumber}
@@ -2323,7 +2322,7 @@ export default function ReadingPage() {
                                 style={{ marginBottom: "var(--verse-spacing)" }}
                               >
                                 <div className="flex items-start gap-3 sm:gap-4">
-                                  <span className="shrink-0 w-7 sm:w-8 text-right font-mono text-xs sm:text-sm font-semibold text-gold pt-0.5 select-none opacity-80" aria-label={`Versículo ${verseNumber}`}>
+                                  <span className="shrink-0 w-7 sm:w-8 text-right font-mono text-xs sm:text-sm font-semibold text-app-text-muted pt-0.5 select-none transition-colors duration-100" aria-label={`Versículo ${verseNumber}`}>
                                     {verseNumber}
                                   </span>
                                   <p
@@ -2445,7 +2444,7 @@ export default function ReadingPage() {
                           "w-full h-auto py-2.5 px-4 text-center rounded-xl transition-all shadow-xs border-0",
                           isChapterCommentaryLoading
                             ? "bg-app-raised border border-border cursor-not-allowed text-app-text-muted"
-                            : "bg-gold text-black font-semibold hover:bg-gold/90"
+                            : "bg-primary text-primary-foreground font-semibold hover:bg-primary-hover"
                         )}
                       >
                         {isChapterCommentaryLoading && (
@@ -2700,7 +2699,7 @@ export default function ReadingPage() {
           <aside
             role="status"
             aria-live="polite"
-            className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 rounded-full border border-gold/40 bg-app-surface/95 px-5 py-2.5 text-xs font-medium text-app-text shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-3 duration-300 pointer-events-none"
+            className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 rounded-full border border-border-interactive bg-app-surface px-5 py-2.5 text-xs font-medium text-app-text shadow-lg animate-in fade-in slide-in-from-top-3 duration-300 pointer-events-none"
           >
             <span className="flex h-2 w-2 rounded-full bg-gold animate-pulse" />
             <span className="font-serif text-gold font-semibold">Modo Clausura</span>

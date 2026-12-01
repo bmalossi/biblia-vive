@@ -2,6 +2,7 @@ import LanguageSelector from "@/components/LanguageSelector";
 import ThemeToggle from "@/components/ThemeToggle";
 import VersionSelector from "@/components/VersionSelector";
 import AuthModal from "@/components/AuthModal";
+import BrandLogo from "@/components/BrandLogo";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Input } from "@/components/ui/input";
@@ -339,13 +340,18 @@ export default function Header() {
           {/* LEFT: Logo + Chapter Title (Permanent) */}
           <div className="flex items-center gap-4 md:gap-6">
             <Link className="flex-shrink-0 flex items-center gap-2 group" onClick={onLogoClick} to="/" aria-label="Bíblia Vive - Início">
-              <img
-                alt="Bíblia Vive"
-                width="160"
-                height="32"
-                className="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
-                src={"/logo-biblia-branco-fundo-transparente.webp"}
-              />
+              {stickyTitle.title ? (
+                <>
+                  <span className="inline-flex items-center sm:hidden">
+                    <BrandLogo variant="symbol-compact" className="h-7 w-auto" />
+                  </span>
+                  <span className="hidden sm:inline-flex items-center">
+                    <BrandLogo variant="horizontal" className="h-8 md:h-9 w-auto" />
+                  </span>
+                </>
+              ) : (
+                <BrandLogo variant="horizontal" className="h-8 md:h-9 w-auto" />
+              )}
             </Link>
             {stickyTitle.title && (
               <span className="inline-flex items-center gap-1.5 text-sm md:text-base font-serif font-semibold text-app-text animate-fade-in max-w-[140px] sm:max-w-none truncate">
@@ -394,13 +400,18 @@ export default function Header() {
             to="/"
             aria-label="Bíblia Vive - Início"
           >
-            <img
-              alt="Bíblia Vive"
-              width="160"
-              height="32"
-              className="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
-              src={"/logo-biblia-branco-fundo-transparente.webp"}
-            />
+            {stickyTitle.visible && stickyTitle.title ? (
+              <>
+                <span className="inline-flex items-center sm:hidden">
+                  <BrandLogo variant="symbol-compact" className="h-7 w-auto" />
+                </span>
+                <span className="hidden sm:inline-flex items-center">
+                  <BrandLogo variant="horizontal" className="h-8 md:h-9 w-auto" />
+                </span>
+              </>
+            ) : (
+              <BrandLogo variant="horizontal" className="h-8 md:h-9 w-auto" />
+            )}
           </Link>
 
           {stickyTitle.visible && stickyTitle.title && (
@@ -416,7 +427,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `flex h-full items-center text-sm font-medium transition-colors hover:text-app-text whitespace-nowrap ${isActive
                     ? "text-app-text border-b-2 border-gold"
-                    : "text-app-text-muted"
+                    : "text-app-text-secondary"
                   }`
                 }
                 key={item.label}
@@ -430,7 +441,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `flex h-full items-center text-sm font-medium transition-colors hover:text-app-text whitespace-nowrap ${isActive
                     ? "text-app-text border-b-2 border-gold"
-                    : "text-app-text-muted"
+                    : "text-app-text-secondary"
                   }`
                 }
                 to="/estudio"
@@ -443,7 +454,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `flex h-full items-center text-sm font-medium transition-colors hover:text-app-text whitespace-nowrap ${isActive
                     ? "text-app-text border-b-2 border-gold"
-                    : "text-app-text-muted"
+                    : "text-app-text-secondary"
                   }`
                 }
                 to="/admin"
@@ -500,9 +511,9 @@ export default function Header() {
         <div className="flex flex-shrink-0 items-center gap-2">
           <Link
             to="/apoiar"
-            className="hidden md:inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-transparent px-2.5 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-primary-foreground hover:border-gold flex-shrink-0"
+            className="hidden md:inline-flex h-7 items-center gap-1 rounded-full border border-border-interactive bg-transparent px-2.5 text-xs font-medium text-app-text-secondary transition-colors hover:bg-app-hover hover:text-app-text hover:border-border-interactive flex-shrink-0"
           >
-            <Heart className="h-3 w-3" />
+            <Heart className="h-3 w-3 text-app-text-muted" />
             Apoiar
           </Link>
 
@@ -511,7 +522,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <button
                 aria-label="Menu da conta"
-                className="hidden md:inline-flex items-center gap-1 rounded-full border border-border/80 hover:border-gold/50 bg-app-surface/40 p-0.5 pr-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="hidden md:inline-flex items-center gap-1 rounded-full border border-border hover:border-border-interactive bg-app-surface p-0.5 pr-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {user ? (
                   <AvatarCircle size="sm" />
@@ -619,14 +630,9 @@ export default function Header() {
                   to="/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center gap-2"
+                  aria-label="Bíblia Vive - Início"
                 >
-                  <img
-                    alt="Bíblia Vive"
-                    width="140"
-                    height="28"
-                    className="h-7 w-auto"
-                    src={"/logo-biblia-branco-fundo-transparente.webp"}
-                  />
+                  <BrandLogo variant="horizontal" className="h-8 w-auto" />
                 </Link>
               </div>
 

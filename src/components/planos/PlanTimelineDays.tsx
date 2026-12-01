@@ -103,16 +103,16 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
             >
               {/* Emblema Circular do Dia na Linha do Tempo */}
               <div
-                className={`relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 flex-col items-center justify-center rounded-full transition-all duration-300 z-10 select-none ${
+                className={`relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 flex-col items-center justify-center rounded-full transition-colors duration-200 z-10 select-none ${
                   isActive
-                    ? "border-2 border-gold bg-app-surface shadow-[0_0_18px_rgba(229,184,105,0.3)] ring-4 ring-gold/10"
+                    ? "border-2 border-gold bg-app-surface ring-2 ring-gold/25"
                     : isCompleted
-                      ? "border border-gold/50 bg-gold/5 text-gold shadow-sm shadow-gold/5"
-                      : "border border-border/80 bg-app-surface text-app-text-muted"
+                      ? "border border-success/50 bg-success/10 text-success"
+                      : "border border-border bg-app-surface text-app-text-muted"
                 }`}
               >
                 {isCompleted && (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-primary-foreground shadow-xs">
+                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-success text-primary-foreground shadow-xs">
                     <Check className="h-2.5 w-2.5 stroke-[3]" />
                   </span>
                 )}
@@ -121,7 +121,7 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                     isActive
                       ? "text-gold font-semibold"
                       : isCompleted
-                        ? "text-gold/80 font-medium"
+                        ? "text-success font-medium"
                         : "text-app-text-muted"
                   }`}
                 >
@@ -132,7 +132,7 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                     isActive
                       ? "text-app-text"
                       : isCompleted
-                        ? "text-gold"
+                        ? "text-success"
                         : "text-app-text-muted"
                   }`}
                 >
@@ -142,12 +142,12 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
 
               {/* Card do Dia */}
               <div
-                className={`flex-1 rounded-2xl border p-5 sm:p-7 transition-all duration-300 ${
+                className={`flex-1 rounded-2xl border p-5 sm:p-7 transition-colors duration-200 ${
                   isActive
-                    ? "border-gold/40 bg-app-surface shadow-xl ring-1 ring-gold/20"
+                    ? "border-border-interactive bg-app-surface shadow-sm ring-1 ring-gold/25"
                     : isCompleted
-                      ? "border-border/60 bg-app-surface/90 hover:border-border"
-                      : "border-border/60 bg-app-surface/60 opacity-75"
+                      ? "border-border bg-app-surface hover:border-border-interactive"
+                      : "border-border bg-app-surface/70 opacity-80"
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
@@ -155,7 +155,11 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                   <div className="space-y-2 max-w-xl">
                     {/* Pílula de Categoria */}
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center rounded-full border border-border bg-app-raised px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-gold">
+                      <span
+                        className={`inline-flex items-center rounded-full border border-border bg-app-raised px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold uppercase tracking-wider ${
+                          isActive ? "text-gold" : "text-app-text-muted"
+                        }`}
+                      >
                         {categoryTag}
                       </span>
                     </div>
@@ -166,19 +170,19 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                     </h3>
 
                     {/* Descrição / Tema Espiritual */}
-                    <p className="font-serif text-xs sm:text-sm text-app-text-muted leading-relaxed">
+                    <p className="font-serif text-xs sm:text-sm text-app-text-secondary leading-relaxed">
                       {subtitle}
                     </p>
 
                     {/* Metadados: Leituras e Tempo Estimado */}
                     <div className="flex items-center gap-2 pt-1 font-mono text-xs text-app-text-muted">
                       <span className="flex items-center gap-1.5">
-                        <BookOpen className="h-3.5 w-3.5 text-gold/70" />
+                        <BookOpen className="h-3.5 w-3.5 text-app-text-muted" />
                         {totalReadings} {totalReadings === 1 ? "leitura" : "leituras"}
                       </span>
                       <span>•</span>
                       <span className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-gold/70" />
+                        <Clock className="h-3.5 w-3.5 text-app-text-muted" />
                         ~ {estimatedMin} min
                       </span>
                     </div>
@@ -190,7 +194,7 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartDayReading(dayItem.day, firstRef)}
-                        className="group/btn inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 font-sans text-xs sm:text-sm font-bold text-primary-foreground shadow-lg hover:bg-gold/90 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                        className="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 font-sans text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary-hover active:scale-[0.98] transition-colors cursor-pointer"
                       >
                         <Play className="h-3.5 w-3.5 fill-current text-primary-foreground" />
                         <span>Ler hoje</span>
@@ -200,9 +204,9 @@ export const PlanTimelineDays: React.FC<PlanTimelineDaysProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartDayReading(dayItem.day, firstRef)}
-                        className="group/btn inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-2 font-mono text-xs font-medium text-gold hover:bg-gold/20 hover:border-gold transition-all cursor-pointer"
+                        className="group/btn inline-flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-5 py-2 font-mono text-xs font-medium text-success hover:bg-success/20 hover:border-success transition-colors cursor-pointer"
                       >
-                        <Check className="h-3.5 w-3.5 text-gold" />
+                        <Check className="h-3.5 w-3.5 text-success" />
                         <span>Concluído</span>
                       </button>
                     ) : (

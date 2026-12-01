@@ -29,16 +29,16 @@
       };
     });
   </script>
-  <meta name="theme-color" content="#9a6e1e" />
+  <meta name="theme-color" content="#1F1E1C" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bíblia Vive" />
   <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script>
     (function () {
       try {
@@ -95,18 +95,14 @@
     /* Critical styles for skip-link and background to prevent FOUC */
     :root,
     [data-theme="dark"] {
-      background-color: #1d1a16;
-      color: #ede8df;
+      background-color: #1F1E1C;
+      color: #F1EEE7;
     }
 
+    [data-theme="light"],
     [data-theme="sepia"] {
-      background-color: #f3f0e8;
-      color: #2c251e;
-    }
-
-    [data-theme="light"] {
-      background-color: #ffffff;
-      color: #1a1a1a;
+      background-color: #F8F7F4;
+      color: #1F1E1C;
     }
 
     body {
@@ -121,9 +117,8 @@
       left: 0.5rem;
       z-index: 999;
       transform: translateY(-150%);
-      background: #73541c;
-      /* Matches gold color */
-      color: #f3f0e8;
+      background: #1F1E1C;
+      color: #F8F7F4;
       border-radius: 0.5rem;
       padding: 0.5rem 0.75rem;
       font-size: 0.875rem;

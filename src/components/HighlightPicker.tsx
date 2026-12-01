@@ -23,7 +23,7 @@ const COLORS: { id: HighlightColor; hex: string; label: string }[] = [
 export default function HighlightPicker({ activeColor, onSelect, onRemove }: Props) {
     return (
         <div
-            className="flex items-center gap-1.5 p-1.5 rounded-xl border border-border bg-app-surface shadow-lg"
+            className="flex items-center gap-0.5 p-1 rounded-xl border border-border bg-app-surface shadow-lg"
             role="toolbar"
             aria-label="Escolher cor de destaque"
         >
@@ -35,14 +35,19 @@ export default function HighlightPicker({ activeColor, onSelect, onRemove }: Pro
                     aria-label={`Destacar em ${c.label}`}
                     aria-pressed={activeColor === c.id}
                     onClick={() => activeColor === c.id ? onRemove() : onSelect(c.id)}
-                    className={cn(
-                        'w-6 h-6 rounded-full transition-all border-2',
-                        activeColor === c.id
-                            ? 'border-app-text scale-110 shadow'
-                            : 'border-transparent hover:scale-110'
-                    )}
-                    style={{ backgroundColor: c.hex }}
-                />
+                    className="min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                    <span
+                        aria-hidden="true"
+                        className={cn(
+                            'w-6 h-6 rounded-full border-2 transition-all',
+                            activeColor === c.id
+                                ? 'border-app-text scale-110 shadow'
+                                : 'border-transparent'
+                        )}
+                        style={{ backgroundColor: c.hex }}
+                    />
+                </button>
             ))}
         </div>
     );

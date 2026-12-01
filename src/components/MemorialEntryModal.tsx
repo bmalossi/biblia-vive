@@ -155,9 +155,9 @@ export default function MemorialEntryModal({
         },
         inspiration: {
             label: "Inspiração",
-            colorClasses: "border-amber-500/40 text-amber-500",
-            badgeClasses: "bg-amber-950/20 text-amber-500 border-amber-500/40 font-semibold",
-            labelColor: "text-amber-500",
+            colorClasses: "border-border text-app-text",
+            badgeClasses: "bg-app-raised text-app-text border-border font-semibold",
+            labelColor: "text-app-text",
         },
     };
 

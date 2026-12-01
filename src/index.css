@@ -8,6 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root,
+  [data-theme="light"],
   [data-theme="sepia"] {
     --font-serif: "Lora", serif;
     --font-sans: "DM Sans", system-ui, sans-serif;
@@ -18,14 +19,52 @@ All colors MUST be HSL.
     --verse-spacing: 0.8rem;
     --column-width: 860px;
 
-    --bg: 42 32% 94%;
-    --bg-surface: 44 30% 91%;
-    --bg-raised: 44 26% 88%;
-    --text: 28 25% 19%;
-    --text-muted: 30 13% 40%;
-    --gold: 38 46% 45%;
-    --gold-bg: 40 57% 87%;
-    --words-of-god: 0 65% 45%;
+    --graphite-50: 45 22% 96%;
+    --graphite-100: 45 10% 92%;
+    --graphite-200: 36 6% 84%;
+    --graphite-300: 43 5% 74%;
+    --graphite-400: 30 2% 63%;
+    --graphite-500: 45 2% 52%;
+    --graphite-600: 45 2% 42%;
+    --graphite-700: 40 2% 32%;
+    --graphite-800: 40 3% 23%;
+    --graphite-900: 40 5% 12%;
+
+    --stone-50: 39 64% 96%;
+    --stone-100: 42 29% 91%;
+    --stone-200: 42 15% 83%;
+    --stone-300: 40 9% 73%;
+    --stone-400: 40 6% 62%;
+    --stone-500: 44 4% 52%;
+    --stone-600: 40 6% 41%;
+    --stone-700: 38 7% 32%;
+    --stone-800: 42 9% 22%;
+    --stone-900: 42 15% 13%;
+
+    --bg: var(--graphite-50);
+    --bg-surface: var(--stone-100);
+    --bg-raised: var(--stone-200);
+    --bg-hover: var(--stone-200);
+    --text: var(--graphite-900);
+    --text-secondary: var(--graphite-800);
+    --text-muted: var(--graphite-700);
+    --border: var(--graphite-200);
+    --border-interactive: var(--graphite-500);
+
+    /* Aged Gold editorial adaptado para fundo claro (WCAG AA) */
+    --primary: 37 46% 34%;
+    --primary-hover: 37 48% 28%;
+    --primary-foreground: var(--graphite-50);
+    --gold: var(--primary);
+    --gold-hover: var(--primary-hover);
+    --gold-ornament: var(--graphite-600);
+    --gold-bg: 39 38% 88%;
+    --gold-foreground: var(--primary-foreground);
+    --words-of-god: 0 68% 40%;
+    --memorial-revelation: var(--primary);
+    --memorial-prayer: var(--info);
+    --memorial-testimony: var(--success);
+    --memorial-altar: var(--text-secondary);
 
     --background: var(--bg);
     --foreground: var(--text);
@@ -36,87 +75,72 @@ All colors MUST be HSL.
     --popover: var(--bg-surface);
     --popover-foreground: var(--text);
 
-    --primary: var(--gold);
-    --primary-foreground: 0 0% 100%;
-
     --secondary: var(--bg-surface);
     --secondary-foreground: var(--text);
 
     --muted: var(--bg-raised);
     --muted-foreground: var(--text-muted);
 
-    --accent: var(--gold-bg);
-    --accent-foreground: var(--text);
+    --accent: var(--stone-200);
+    --accent-foreground: var(--graphite-900);
 
-    --destructive: 2 70% 50%;
-    --destructive-foreground: 0 0% 100%;
+    --success: 98 21% 33%;
+    --warning: 36 58% 34%;
+    --destructive: 8 48% 42%;
+    --destructive-foreground: var(--graphite-50);
+    --info: 208 32% 38%;
 
-    --border: 35 23% 78%;
     --input: var(--bg-raised);
-    --ring: var(--gold);
+    --ring: var(--primary);
 
     --radius: 0.5rem;
 
     --sidebar-background: var(--bg-surface);
     --sidebar-foreground: var(--text);
-    --sidebar-primary: var(--gold);
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: var(--gold-bg);
-    --sidebar-accent-foreground: var(--text);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--stone-200);
+    --sidebar-accent-foreground: var(--graphite-900);
     --sidebar-border: var(--border);
-    --sidebar-ring: var(--gold);
-    --reading-panel-bg: 39 88% 95%;
-    --toast-success: 130 35% 34%;
-    --toast-success-bg: 130 44% 92%;
-    --toast-success-fg: 130 35% 20%;
-    --toast-info: var(--gold);
-    --toast-info-bg: var(--gold-bg);
-    --toast-info-fg: var(--text);
+    --sidebar-ring: var(--ring);
+    --reading-panel-bg: var(--graphite-50);
+    --toast-success: var(--success);
+    --toast-success-bg: 100 28% 91%;
+    --toast-success-fg: 98 24% 20%;
+    --toast-info: var(--info);
+    --toast-info-bg: 208 32% 91%;
+    --toast-info-fg: 208 36% 22%;
     --toast-error: var(--destructive);
-    --toast-error-bg: 2 80% 93%;
-    --toast-error-fg: 2 60% 24%;
-  }
-
-  [data-theme="light"] {
-    --bg: 0 0% 99%;
-    --bg-surface: 42 20% 96%;
-    --bg-raised: 38 16% 93%;
-    --text: 222 18% 14%;
-    --text-muted: 222 8% 34%;
-    --gold: 40 62% 44%;
-    --gold-bg: 42 80% 89%;
-    --border: 210 15% 85%;
-    --reading-panel-bg: 0 0% 100%;
-
-    --background: var(--bg);
-    --foreground: var(--text);
-    --card: var(--bg-raised);
-    --card-foreground: var(--text);
-    --popover: var(--bg-surface);
-    --popover-foreground: var(--text);
-    --primary: var(--gold);
-    --primary-foreground: 0 0% 100%;
-    --secondary: var(--bg-surface);
-    --secondary-foreground: var(--text);
-    --muted: var(--bg-raised);
-    --muted-foreground: var(--text-muted);
-    --accent: var(--gold-bg);
-    --accent-foreground: var(--text);
-    --ring: var(--gold);
-    --input: var(--bg-raised);
+    --toast-error-bg: 8 52% 93%;
+    --toast-error-fg: 8 48% 24%;
   }
 
   [data-theme="dark"],
   .dark {
-    --bg: 30 13% 10%;
-    --bg-surface: 28 12% 14%;
-    --bg-raised: 30 11% 18%;
-    --text: 42 36% 92%;
-    --text-muted: 35 16% 74%;
-    --gold: 41 60% 56%;
-    --gold-bg: 39 35% 25%;
-    --words-of-god: 0 85% 75%;
-    --border: 30 11% 28%;
+    --bg: 40 5% 12%;
+    --bg-surface: 40 8% 15%;
+    --bg-raised: 38 9% 17%;
+    --bg-hover: 38 9% 17%;
+    --border: 38 9% 25%;
+    --border-interactive: 36 9% 44%;
+
+    --text: 42 26% 93%;
+    --text-secondary: 37 11% 71%;
+    --text-muted: 38 9% 60%;
+
+    --primary: 37 44% 61%;
+    --primary-hover: 37 49% 68%;
+    --primary-foreground: 36 19% 11%;
+    --gold: var(--primary);
+    --gold-hover: var(--primary-hover);
+    --gold-ornament: var(--border-interactive);
+    --gold-bg: 37 22% 20%;
+    --gold-foreground: var(--primary-foreground);
+    --words-of-god: 0 88% 80%;
+    --memorial-revelation: var(--primary);
+    --memorial-prayer: var(--info);
+    --memorial-testimony: var(--success);
+    --memorial-altar: var(--text-secondary);
 
     --background: var(--bg);
     --foreground: var(--text);
@@ -124,32 +148,39 @@ All colors MUST be HSL.
     --card-foreground: var(--text);
     --popover: var(--bg-surface);
     --popover-foreground: var(--text);
-    --primary: var(--gold);
-    --primary-foreground: 20 14% 10%;
     --secondary: var(--bg-surface);
     --secondary-foreground: var(--text);
     --muted: var(--bg-raised);
     --muted-foreground: var(--text-muted);
-    --accent: var(--gold-bg);
+    --accent: var(--bg-raised);
     --accent-foreground: var(--text);
-    --destructive: 3 64% 52%;
-    --destructive-foreground: 0 0% 100%;
+
+    --success: 87 15% 60%;
+    --warning: 36 51% 65%;
+    --destructive: 9 42% 69%;
+    --destructive-foreground: 36 19% 11%;
+    --info: 208 20% 68%;
+
     --input: var(--bg-raised);
-    --ring: var(--gold);
+    --ring: var(--primary);
     --sidebar-background: var(--bg-surface);
     --sidebar-foreground: var(--text);
-    --sidebar-primary: var(--gold);
-    --sidebar-primary-foreground: 20 14% 10%;
-    --sidebar-accent: var(--gold-bg);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--bg-raised);
     --sidebar-accent-foreground: var(--text);
     --sidebar-border: var(--border);
-    --sidebar-ring: var(--gold);
-    --reading-panel-bg: 26 14% 9%;
-    --toast-success: 130 48% 64%;
-    --toast-success-bg: 132 22% 20%;
-    --toast-success-fg: 132 40% 89%;
-    --toast-error-bg: 2 34% 24%;
-    --toast-error-fg: 2 64% 88%;
+    --sidebar-ring: var(--ring);
+    --reading-panel-bg: var(--bg);
+    --toast-success: var(--success);
+    --toast-success-bg: 87 14% 20%;
+    --toast-success-fg: 87 22% 88%;
+    --toast-info: var(--info);
+    --toast-info-bg: 208 16% 20%;
+    --toast-info-fg: 208 24% 90%;
+    --toast-error: var(--destructive);
+    --toast-error-bg: 9 28% 22%;
+    --toast-error-fg: 9 46% 88%;
   }
 }
 
@@ -160,6 +191,11 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: hsl(var(--gold-bg));
+    color: hsl(var(--text));
   }
 
   :focus-visible {
@@ -240,13 +276,40 @@ All colors MUST be HSL.
     --tw-prose-invert-td-borders:  hsl(var(--border));
   }
 }
-/* Respect prefers-reduced-motion while preserving loading spinners */
+/* Respect prefers-reduced-motion: remove spatial/vestibular motion and looping pulses
+   while preserving calm non-spatial state feedback (color, opacity, border, static glow). */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.animate-spin):not([data-allow-motion]) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html,
+  body,
+  * {
     scroll-behavior: auto !important;
+  }
+
+  *:not(.animate-spin):not([data-allow-motion]) {
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    transition-duration: 120ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping,
+  .animate-pulse-aura,
+  .animate-shimmer-pulse,
+  .animate-sweep,
+  .animate-sweep-infinite,
+  .animate-notebook-remind,
+  .animate-scale-in {
+    animation: none !important;
+  }
+
+  .shadow-gold-glow {
+    animation: none !important;
+    box-shadow: 0 0 8px hsl(var(--gold) / 0.35);
+  }
+
+  .btn-puffed:hover {
+    transform: none;
   }
 }
 
@@ -418,18 +481,9 @@ All colors MUST be HSL.
   }
 }
 
-/* Gold glow effect for active church mode button */
-@keyframes gold-glow {
-  0%, 100% {
-    box-shadow: 0 0 5px hsl(var(--gold) / 0.3);
-  }
-  50% {
-    box-shadow: 0 0 15px hsl(var(--gold) / 0.6);
-  }
-}
-
+/* Crisp active outline for church mode / active toggle without decorative glow */
 .shadow-gold-glow {
-  animation: gold-glow 2s ease-in-out infinite;
+  box-shadow: 0 0 0 1px hsl(var(--ring) / 0.45);
 }
 
 /* Garante que cliques passem pelo container do Portal Radix para permitir interação com a Bíblia ao fundo */

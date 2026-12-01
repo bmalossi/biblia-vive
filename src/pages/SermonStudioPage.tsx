@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import BrandLogo from "@/components/BrandLogo";
 import {
   ArrowLeft,
   BookOpen,
@@ -1079,28 +1080,13 @@ export default function SermonStudioPage() {
   const sermonVerseRange = parseVerseRange(sermon.verse !== undefined && sermon.verse !== null ? sermon.verse : passageVerseInput);
 
   return (
-    <div className="min-h-screen bg-app-bg text-app-text flex relative selection:bg-gold/30 selection:text-gold antialiased">
-      {/* Luz ambiente sagrada e suave ao fundo */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden select-none z-0">
-        <div className="absolute -top-32 -right-32 w-[620px] h-[620px] bg-[radial-gradient(circle,rgba(229,184,105,0.06)_0%,transparent_70%)] blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 -left-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(229,184,105,0.03)_0%,transparent_70%)] blur-3xl pointer-events-none" />
-      </div>
-
+    <div className="min-h-screen bg-app-bg text-app-text flex relative selection:bg-accent selection:text-accent-foreground antialiased">
       {/* ── BARRA LATERAL ESQUERDA (Navegação & Identidade Homilética) ────── */}
       <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 border-r border-border/80 dark:border-[#221c15] bg-app-bg dark:bg-[#0c0a08] h-screen sticky top-0 z-30 p-4 2xl:p-5 overflow-y-auto space-y-6 select-none">
         <div className="space-y-6">
           {/* Logo Oficial Bíblia Vive */}
           <Link to="/" className="flex items-center group py-0.5" title="Ir para o início" aria-label="Bíblia Vive - Início">
-            <img
-              src="/logo-transparente-lateral.webp"
-              alt="Logo Bíblia Vive"
-              className="h-8 w-auto dark:hidden transition-transform duration-300 group-hover:scale-105 object-contain"
-            />
-            <img
-              src="/logo-biblia-branco-fundo-transparente2.webp"
-              alt="Logo Bíblia Vive"
-              className="h-8 w-auto hidden dark:block transition-transform duration-300 group-hover:scale-105 object-contain"
-            />
+            <BrandLogo variant="horizontal" className="h-8 w-auto" />
           </Link>
 
           {/* Menu de Sermões */}

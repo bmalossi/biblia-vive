@@ -3,20 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Offline · Bíblia Viva</title>
+    <meta name="theme-color" content="#1F1E1C" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Offline · Bíblia Vive</title>
     <style>
-      body { font-family: "DM Sans", sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8f4ed; color: #2a2218; }
-      .card { width: min(680px, 92vw); border: 1px solid #d6c8ad; border-radius: 16px; background: #fffaf0; padding: 24px; }
-      h1 { margin: 0 0 8px; font-family: "Lora", serif; color: #7c5c1e; }
-      p { margin: 0 0 16px; }
-      a { color: #7c5c1e; text-decoration: none; }
-      li { margin: 8px 0; }
+      body { font-family: "DM Sans", system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1F1E1C; color: #F1EEE7; padding: 16px; }
+      .card { width: min(680px, 100%); border: 1px solid #46423B; border-radius: 16px; background: #292723; padding: 28px; box-sizing: border-box; }
+      .brand { display: block; height: 36px; width: auto; margin-bottom: 20px; }
+      h1 { margin: 0 0 8px; font-family: "Lora", Georgia, serif; font-size: 1.35rem; font-weight: 500; color: #F1EEE7; }
+      h2 { margin: 20px 0 10px; font-family: "Lora", Georgia, serif; font-size: 1rem; font-weight: 500; color: #BEB8AE; }
+      p { margin: 0 0 16px; color: #BEB8AE; line-height: 1.6; }
+      a { color: #C7A56F; text-decoration: none; font-weight: 500; }
+      a:hover { color: #D5B785; text-decoration: underline; }
+      ul { margin: 0; padding-left: 18px; }
+      li { margin: 8px 0; color: #A39C90; }
     </style>
   </head>
   <body>
     <main class="card">
-      <h1>✦ Bíblia Viva</h1>
-      <p>Você está offline. Os capítulos que você já leu ainda estão disponíveis.</p>
+      <img class="brand" src="/brand/header-transparente-escuro.svg" alt="Bíblia Vive" width="1600" height="480" />
+      <h1>Você está offline</h1>
+      <p>Os capítulos que você já leu permanecem acessíveis neste dispositivo.</p>
       <h2>Últimos capítulos lidos</h2>
       <ul id="recent-list"></ul>
     </main>

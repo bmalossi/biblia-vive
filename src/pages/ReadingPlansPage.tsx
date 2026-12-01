@@ -248,7 +248,7 @@ export default function ReadingPlansPage() {
                             }
                         }}
                         variant="ghost"
-                        className="text-red-400/80 hover:text-red-400 hover:bg-red-500/10 text-xs transition-colors rounded-full px-6"
+                        className="text-destructive hover:text-destructive hover:bg-destructive/10 text-xs transition-colors rounded-full px-6"
                     >
                         Recomeçar este plano
                     </Button>

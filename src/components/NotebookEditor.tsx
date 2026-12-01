@@ -164,7 +164,7 @@ export default function NotebookEditor({
                 <button
                     type="button"
                     onClick={onBack}
-                    className="text-[0.75rem] text-app-text-muted hover:text-app-text transition-colors underline"
+                    className="text-xs text-app-text-muted hover:text-app-text transition-colors underline"
                 >
                     ← Voltar
                 </button>
@@ -175,7 +175,7 @@ export default function NotebookEditor({
                             type="button"
                             onClick={onNavigateToChapter}
                             title="Ir para o capítulo deste caderno"
-                            className="flex items-center gap-1 text-[0.72rem] text-gold hover:text-gold/80 font-medium transition-colors"
+                            className="flex items-center gap-1 text-xs text-gold hover:text-gold/80 font-medium transition-colors"
                         >
                             Ir ao capítulo
                             <ArrowRight className="h-3 w-3" />
@@ -251,7 +251,7 @@ export default function NotebookEditor({
             <div className="flex flex-col flex-1 min-h-0 px-4 py-3 gap-2">
                 {/* Contexto do capítulo + Botão Gravar por Voz */}
                 <div className="flex items-center justify-between shrink-0">
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-gold">
+                    <p className="font-mono text-micro uppercase tracking-[0.1em] text-gold">
                         {contextLabel}
                     </p>
                     <VoiceRecordButton
@@ -274,7 +274,7 @@ export default function NotebookEditor({
                     onChange={handleTitleChange}
                     placeholder="Título do caderno (opcional)"
                     maxLength={150}
-                    className="w-full bg-transparent text-app-text text-[0.95rem] font-semibold placeholder:text-app-text-muted/50 focus:outline-none border-0 shrink-0"
+                    className="w-full rounded-md bg-transparent px-1 -mx-1 text-app-text text-[0.95rem] font-semibold placeholder:text-app-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background border-0 shrink-0"
                     aria-label="Título do caderno"
                 />
 
@@ -287,7 +287,7 @@ export default function NotebookEditor({
                     value={content}
                     onChange={handleContentChange}
                     placeholder="Escreva suas reflexões e estudos sobre este capítulo..."
-                    className="flex-1 min-h-0 w-full resize-none bg-transparent text-app-text text-[0.88rem] leading-relaxed placeholder:text-app-text-muted/40 focus:outline-none border-0 custom-scrollbar"
+                    className="flex-1 min-h-0 w-full resize-none rounded-md bg-transparent px-1 -mx-1 text-app-text text-[0.88rem] leading-relaxed placeholder:text-app-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background border-0 custom-scrollbar"
                     aria-label="Conteúdo do caderno"
                     aria-multiline="true"
                     style={{ fontFamily: "var(--font-reading, inherit)" }}
@@ -295,14 +295,14 @@ export default function NotebookEditor({
 
                 {/* Erro de sincronização */}
                 {saveStatus === "error" && syncError && (
-                    <p className="text-[0.72rem] text-destructive shrink-0">
+                    <p className="text-xs text-destructive shrink-0">
                         {syncError}. Seu rascunho está seguro localmente.
                     </p>
                 )}
 
                 {/* Metadata de datas */}
                 {notebook?.id && (
-                    <p className="text-[0.68rem] text-app-text-muted/50 shrink-0">
+                    <p className="text-micro text-app-text-muted shrink-0">
                         Atualizado{" "}
                         {new Date(notebook.updatedAt).toLocaleDateString("pt-BR", {
                             day: "2-digit",
@@ -317,7 +317,7 @@ export default function NotebookEditor({
             <div className="flex items-center justify-between px-4 py-3 border-t border-border/40 bg-app-surface/20 shrink-0 gap-3">
                 <div className="flex items-center">
                     {saveStatus && (
-                        <span className={cn("text-[0.72rem] flex items-center gap-1 transition-colors", statusColor)}>
+                        <span className={cn("text-xs flex items-center gap-1 transition-colors", statusColor)}>
                             {saveStatus === "saving" && <Loader2 className="h-3 w-3 animate-spin" />}
                             {SAVE_STATUS_LABELS[saveStatus]}
                         </span>

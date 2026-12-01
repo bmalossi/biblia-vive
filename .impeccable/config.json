@@ -1,3 +1,21 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "opendyslexic",
+        "createdAt": "2026-12-01T13:57:17.159Z",
+        "reason": "pre-existing intentional reading accessibility font in index.html"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "noto serif hebrew",
+        "createdAt": "2026-12-01T13:57:17.441Z",
+        "reason": "pre-existing intentional Hebrew scripture font documented in DESIGN.md"
+      }
+    ]
+  }
 }

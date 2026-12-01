@@ -807,7 +807,7 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
         {/* Efeito de transição degradê "fumaça" impecável                    */}
         {/* ───────────────────────────────────────────────────────────────── */}
         <section aria-label="Capítulo de hoje" className="mb-10 sm:mb-12">
-          <div className="group relative overflow-hidden rounded-2xl md:rounded-3xl border border-border/80 bg-app-surface shadow-xl transition-all duration-300 hover:border-gold/60">
+          <div className="group relative overflow-hidden rounded-2xl md:rounded-3xl border border-border bg-app-surface shadow-sm transition-colors duration-200 hover:border-border-interactive">
             {/* Imagem de Fundo com Máscara e Degradês em Camadas para o Efeito Fumaça */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-full sm:w-[58%] md:w-[48%] lg:w-[44%] overflow-hidden select-none">
               <img
@@ -828,54 +828,36 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
               {/* Camada 2 de Efeito Fumaça: Névoa Radial Difusa / Densidade de Fumaça */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_90%_at_75%_50%,hsl(var(--bg-surface))_15%,transparent_90%)]" />
 
-              {/* Camada 3: Blush/Brilho Dourado Confortável e Suave */}
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_35%_45%,rgba(229,184,105,0.12)_0%,rgba(198,154,80,0.03)_50%,transparent_80%)] mix-blend-screen" />
-
               {/* Camada 4: Vinhetas Suaves de Borda (Top/Bottom/Left) */}
               <div className="absolute inset-0 bg-gradient-to-b from-app-surface/50 via-transparent to-app-surface/70" />
               <div className="absolute inset-0 bg-gradient-to-r from-app-surface/40 via-transparent to-transparent" />
-            </div>
-
-            {/* Arcos Concêntricos Dourados Decorativos (Lado Direito) */}
-            <div className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 h-[150%] w-1/2 max-w-[360px] select-none overflow-hidden flex items-center justify-end">
-              <svg
-                className="h-full w-full opacity-20 transition-opacity duration-300 group-hover:opacity-30"
-                viewBox="0 0 360 280"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="340" cy="140" r="90" stroke="currentColor" className="text-gold" strokeWidth="1" strokeOpacity="0.3" />
-                <circle cx="340" cy="140" r="140" stroke="currentColor" className="text-gold" strokeWidth="1" strokeOpacity="0.25" />
-                <circle cx="340" cy="140" r="190" stroke="currentColor" className="text-gold" strokeWidth="1" strokeOpacity="0.18" />
-                <circle cx="340" cy="140" r="240" stroke="currentColor" className="text-gold" strokeWidth="1" strokeOpacity="0.1" />
-              </svg>
             </div>
 
             {/* Conteúdo do Card Principal */}
             <div className="relative z-10 p-5 sm:p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
               {/* Informações Centrais / Lado Esquerdo */}
               <div className="max-w-xl pl-0 sm:pl-2">
-                {/* Pílula de Categoria */}
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold font-mono text-[0.62rem] sm:text-[0.68rem] tracking-[0.18em] uppercase mb-2.5">
-                  <span>CAPÍTULO DE HOJE &bull; {heroSeriesName}</span>
-                </div>
+                {/* Identificador Editorial Discreto */}
+                <p className="font-mono text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-gold mb-2.5">
+                  CAPÍTULO DE HOJE &bull; {heroSeriesName}
+                </p>
 
-                {/* Título do Capítulo */}
+                {/* Título do Capítulo em Marfim */}
                 <h2
                   onClick={() => setIsHeroModalOpen(true)}
-                  className="font-serif text-xl sm:text-2xl md:text-[1.7rem] text-app-text font-normal leading-tight tracking-normal mb-2 cursor-pointer hover:text-gold transition-colors"
+                  className="font-serif text-xl sm:text-2xl md:text-[1.7rem] text-app-text font-normal leading-tight tracking-normal mb-2 cursor-pointer transition-colors"
                 >
                   {heroTitle}
                 </h2>
 
                 {/* Referência Bíblica */}
-                <div className="flex items-center gap-2 text-xs text-app-text-muted mb-2 font-medium">
-                  <BookOpen className="w-3.5 h-3.5 text-gold" />
+                <div className="flex items-center gap-2 text-xs text-app-text-secondary mb-2 font-medium">
+                  <BookOpen className="w-3.5 h-3.5 text-app-text-muted" />
                   <span>{heroReferenceText}</span>
                 </div>
 
                 {/* Texto Introdutório / Resumo delimitado a no máximo 2 linhas */}
-                <p className="font-sans text-xs sm:text-[0.82rem] text-app-text-muted leading-relaxed max-w-lg line-clamp-2">
+                <p className="font-sans text-xs sm:text-[0.82rem] text-app-text-secondary leading-relaxed max-w-lg line-clamp-2">
                   {heroExcerpt}
                 </p>
 
@@ -883,7 +865,7 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
                 <button
                   type="button"
                   onClick={() => setIsHeroModalOpen(true)}
-                  className="mt-2 inline-flex items-center gap-1 text-[0.7rem] text-gold hover:underline font-medium transition-colors cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-1 text-[0.7rem] text-app-text-secondary hover:text-gold font-medium transition-colors cursor-pointer"
                 >
                   Ler reflexão completa &rarr;
                 </button>
@@ -892,11 +874,11 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
               {/* Lado Direito: Linha Divisória e Botão de Ação */}
               <div className="flex items-center gap-6 sm:gap-8 shrink-0 self-start md:self-center pr-0 lg:pr-8">
                 {/* Hairline Divisória Vertical */}
-                <div className="hidden md:block h-20 w-[1px] bg-border/60" />
+                <div className="hidden md:block h-20 w-[1px] bg-border" />
 
                 <Link
                   to={heroTargetLink}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gold hover:bg-gold/90 text-primary-foreground text-xs sm:text-sm font-semibold transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-semibold transition-colors shadow-sm active:scale-95 cursor-pointer"
                 >
                   <span>Ler capítulo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -938,7 +920,7 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
                   }}
                   aria-label={`Ver capítulos da série ${series.name}`}
                   /* ATENÇÃO: NÃO ADICIONAR BARRAS LATERAIS ESQUERDAS (REQUISITO EXPLÍCITO DO USUÁRIO) */
-                  className="group relative overflow-hidden rounded-xl border border-border/80 bg-app-surface p-5 shadow-md transition-all duration-300 hover:border-gold/60 hover:bg-app-raised/40 hover:shadow-lg flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/50 select-none min-h-[160px]"
+                  className="group relative overflow-hidden rounded-xl border border-border/80 bg-app-surface p-5 shadow-sm transition-colors duration-200 hover:border-border-interactive hover:bg-app-hover flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring select-none min-h-[160px]"
                 >
                   {/* Fundo Atmosférico com Névoa Sutil */}
                   <div
@@ -950,25 +932,25 @@ Permanecer diante do texto é permitir que a esperança seja renovada e que a ve
                   <div className="relative z-10">
                     {/* Linha Superior: Nome da Série */}
                     <div className="mb-3">
-                      <h2 className="font-serif text-base sm:text-lg text-app-text font-normal tracking-wide group-hover:text-gold transition-colors">
+                      <h2 className="font-serif text-base sm:text-lg text-app-text font-normal tracking-wide transition-colors">
                         {series.name}
                       </h2>
                     </div>
 
                     {/* Resumo da Série */}
-                    <p className="font-sans text-xs text-app-text-muted leading-relaxed line-clamp-2 min-h-[34px]">
+                    <p className="font-sans text-xs text-app-text-secondary leading-relaxed line-clamp-2 min-h-[34px]">
                       {series.summary}
                     </p>
                   </div>
 
                   {/* Rodapé do Card: Contador de Capítulos + Seta Indicadora */}
-                  <div className="relative z-10 pt-4 border-t border-border/50 flex items-center justify-between mt-3 text-xs text-gold">
-                    <div className="flex items-center gap-1.5 font-mono text-[0.72rem] text-gold">
-                      <BookOpen className="w-3.5 h-3.5" />
+                  <div className="relative z-10 pt-4 border-t border-border flex items-center justify-between mt-3 text-xs text-app-text-muted">
+                    <div className="flex items-center gap-1.5 font-mono text-[0.72rem] text-app-text-secondary">
+                      <BookOpen className="w-3.5 h-3.5 text-app-text-muted" />
                       <span>{series.chapters.length} capítulos</span>
                     </div>
 
-                    <ArrowRight className="w-4 h-4 text-gold transition-transform duration-200 group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 text-app-text-muted group-hover:text-gold transition-all duration-200 group-hover:translate-x-1" />
                   </div>
                 </div>
               );

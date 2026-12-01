@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/dialog";
 import { BibleVersion, VERSION_CATALOG, VersionInfo } from "@/lib/themes";
 import { BookOpen, Check } from "lucide-react";
-import { useReadingTheme } from "@/hooks/useReadingTheme";
 import { cn } from "@/lib/utils";
 
 export interface VersionPickerModalProps {
@@ -24,36 +23,15 @@ export const VersionPickerModal: React.FC<VersionPickerModalProps> = ({
   currentVersion,
   onSelectVersion,
 }) => {
-  const { isDark, isSepia } = useReadingTheme();
-
   const handleSelect = (v: BibleVersion) => {
     onSelectVersion(v);
     onOpenChange(false);
   };
 
-  const dialogContentClass = isDark
-    ? "border-[#382f23]/80 bg-[#161412] text-[#f5f5f0]"
-    : isSepia
-      ? "border-[#d8c8b0] bg-[#f6f0e4] text-[#2e241d]"
-      : "border-neutral-200 bg-white text-neutral-900";
-
-  const selectedItemClass = isDark
-    ? "bg-[#e5b869]/15 border-[#e5b869] text-[#e5b869] shadow-xs"
-    : isSepia
-      ? "bg-[#c4973b]/20 border-[#c4973b] text-[#8a5d12] shadow-xs"
-      : "bg-amber-50 border-amber-500 text-amber-900 shadow-xs";
-
-  const unselectedItemClass = isDark
-    ? "bg-[#1f1b18]/70 hover:bg-[#28231f] border-[#382f23]/40 text-[#ded9ce] hover:text-white hover:border-[#382f23]"
-    : isSepia
-      ? "bg-[#ede4d4]/60 hover:bg-[#ede4d4] border-[#d8c8b0] text-[#4a3a2d] hover:text-[#1c140e]"
-      : "bg-neutral-50 hover:bg-neutral-100 border-neutral-200 text-neutral-800 hover:text-neutral-950";
-
-  const itemTitleClass = isDark
-    ? "text-[#f5f5f0]"
-    : isSepia
-      ? "text-[#2e241d]"
-      : "text-neutral-900";
+  const dialogContentClass = "border-border bg-app-surface text-app-text";
+  const selectedItemClass = "bg-app-raised border-border-interactive text-app-text shadow-xs";
+  const unselectedItemClass = "bg-app-bg hover:bg-app-hover border-border text-app-text hover:border-border-interactive";
+  const itemTitleClass = "text-app-text";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -85,7 +63,12 @@ export const VersionPickerModal: React.FC<VersionPickerModalProps> = ({
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-gold">
+                    <span
+                      className={cn(
+                        "font-mono text-xs font-bold uppercase tracking-wider",
+                        isSelected ? "text-gold" : "text-app-text-secondary"
+                      )}
+                    >
                       {item.id.toUpperCase()}
                     </span>
                     <span className="text-xs text-muted-foreground font-sans">

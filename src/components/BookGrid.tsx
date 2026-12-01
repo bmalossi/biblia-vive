@@ -44,18 +44,23 @@ export default function BookGrid({
             <Link
               to={`/${version}/${book.slug}`}
               className={cn(
-                "group flex items-center py-1 sm:py-1.5 text-xs sm:text-[0.84rem] transition-all duration-150 truncate cursor-pointer rounded-xs outline-hidden focus-visible:ring-1 focus-visible:ring-gold",
+                "group flex items-center justify-between gap-2 px-2.5 py-1 sm:py-1.5 text-xs sm:text-[0.84rem] transition-colors duration-150 cursor-pointer rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                 isCurrent
-                  ? "text-gold font-semibold"
-                  : "text-app-text/90 hover:text-gold"
+                  ? "bg-app-raised text-app-text font-semibold"
+                  : "text-app-text-secondary hover:text-app-text hover:bg-app-hover"
               )}
             >
-              {isCurrent && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold mr-1.5" />
-              )}
               <span className="truncate group-hover:translate-x-0.5 transition-transform duration-150">
                 {book.name}
               </span>
+              {isCurrent && currentReading && (
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[0.7rem] font-medium text-gold shrink-0 tabular-nums"
+                >
+                  {currentReading.chapter}
+                </span>
+              )}
             </Link>
           </TooltipTrigger>
           <TooltipContent side="top">
@@ -70,9 +75,9 @@ export default function BookGrid({
     return (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
         {/* ── CARD 1: ANTIGO TESTAMENTO ── */}
-        <div className="rounded-2xl border border-border/80 bg-app-surface/60 p-5 sm:p-6 lg:p-7 shadow-xs hover:border-gold/40 transition-all">
-          <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-2 border-b border-border/40">
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-gold">
+        <div className="rounded-2xl border border-border bg-app-surface p-5 sm:p-6 lg:p-7 shadow-xs hover:border-border-interactive transition-colors">
+          <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-2 border-b border-border">
+            <h3 className="font-serif text-lg sm:text-xl font-medium text-app-text">
               {t("home.oldTestament")}
             </h3>
             <span className="font-mono text-[0.68rem] text-app-text-muted uppercase tracking-wider">
@@ -94,9 +99,9 @@ export default function BookGrid({
         </div>
 
         {/* ── CARD 2: NOVO TESTAMENTO ── */}
-        <div className="rounded-2xl border border-border/80 bg-app-surface/60 p-5 sm:p-6 lg:p-7 shadow-xs hover:border-gold/40 transition-all">
-          <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-2 border-b border-border/40">
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-gold">
+        <div className="rounded-2xl border border-border bg-app-surface p-5 sm:p-6 lg:p-7 shadow-xs hover:border-border-interactive transition-colors">
+          <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-2 border-b border-border">
+            <h3 className="font-serif text-lg sm:text-xl font-medium text-app-text">
               {t("home.newTestament")}
             </h3>
             <span className="font-mono text-[0.68rem] text-app-text-muted uppercase tracking-wider">
@@ -130,22 +135,37 @@ export default function BookGrid({
             <TooltipTrigger asChild>
               <Link
                 to={`/${version}/${book.slug}`}
-                className="group relative flex items-center justify-between rounded-xl border border-border/70 bg-app-surface/60 px-3 py-2.5 sm:px-3.5 sm:py-2.5 transition-all duration-150 ease-out hover:border-gold/50 hover:bg-app-raised hover:shadow-xs active:scale-[0.99]"
+                className={cn(
+                  "group relative flex items-center justify-between rounded-xl border px-3 py-2.5 sm:px-3.5 sm:py-2.5 transition-colors duration-150 ease-out active:scale-[0.99]",
+                  isCurrent
+                    ? "border-border-interactive bg-app-raised text-app-text"
+                    : "border-border bg-app-surface hover:border-border-interactive hover:bg-app-hover"
+                )}
               >
                 <div className="min-w-0 flex-1 pr-2">
-                  <div className="flex items-center gap-1.5">
-                    {isCurrent && (
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                    )}
-                    <p className="font-sans text-xs sm:text-[0.78rem] font-semibold text-app-text group-hover:text-gold transition-colors truncate leading-tight">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <p className="font-sans text-xs sm:text-[0.78rem] font-semibold text-app-text transition-colors truncate leading-tight">
                       {book.name}
                     </p>
+                    {isCurrent && currentReading && (
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-[0.68rem] font-medium text-gold shrink-0 tabular-nums"
+                      >
+                        {currentReading.chapter}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-0.5 font-sans text-[0.65rem] text-app-text-muted transition-colors">
                     {t("reading.chaptersCount", { count: book.chapters })}
                   </p>
                 </div>
-                <ChevronRight className="h-3 w-3 shrink-0 text-app-text-muted/50 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-gold" />
+                <ChevronRight
+                  className={cn(
+                    "h-3 w-3 shrink-0 transition-all duration-150 group-hover:translate-x-0.5",
+                    isCurrent ? "text-gold" : "text-app-text-muted group-hover:text-app-text"
+                  )}
+                />
               </Link>
             </TooltipTrigger>
             {isCurrent && (
