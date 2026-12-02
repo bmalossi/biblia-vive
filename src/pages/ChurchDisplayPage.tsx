@@ -89,7 +89,7 @@ export default function ChurchDisplayPage() {
         {settings.churchName ? (
           <h1 className="logo-text">{settings.churchName}</h1>
         ) : (
-          <h1 className="logo-text">Bíblia Viva</h1>
+          <h1 className="logo-text">Bíblia Vive</h1>
         )}
       </div>
     </div>
@@ -102,7 +102,7 @@ export default function ChurchDisplayPage() {
           {settings.churchName ? (
             <h1 className="logo-text">{settings.churchName}</h1>
           ) : (
-            <h1 className="logo-text">Bíblia Viva</h1>
+            <h1 className="logo-text">Bíblia Vive</h1>
           )}
           <p className="waiting-text text-lg">Modo Igreja encerrado</p>
         </div>

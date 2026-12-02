@@ -15,7 +15,12 @@ self.addEventListener("install", () => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    Promise.all([
+      self.clients.claim(),
+      caches.delete("bv-article-images-v1"),
+    ])
+  );
 });
 
 // ─── 1. Firebase Cloud Messaging (Push Notifications) ────────────────────────
@@ -46,7 +51,7 @@ try {
       if (data.title || data.body) {
         self.registration.showNotification(data.title || "Bíblia Vive", {
           body: data.body || "Novo conteúdo disponível.",
-          icon: data.icon || "/icons/icon-192.png",
+          icon: data.icon || "/icons/icon-192.png?v=2",
           data: { ...data, url: data.url || data.link || "" },
         });
       }
@@ -141,13 +146,14 @@ registerRoute(
     request.destination === "image" &&
     (url.pathname.startsWith("/og/") ||
       url.pathname.startsWith("/icons/") ||
+      url.pathname.startsWith("/brand/") ||
       url.hostname.includes("r2") ||
       url.hostname.includes("supabase")),
-  new CacheFirst({
-    cacheName: "bv-article-images-v1",
+  new StaleWhileRevalidate({
+    cacheName: "bv-article-images-v2",
     plugins: [
       new ExpirationPlugin({
-        maxEntries: 20,
+        maxEntries: 30,
         maxAgeSeconds: 7 * 24 * 60 * 60, // 7 dias
         purgeOnQuotaError: true,
       }),

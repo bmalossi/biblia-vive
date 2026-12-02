@@ -134,7 +134,7 @@ const ptBR: TranslationDict = {
   "toolbar.ariaToolbar": "Ações para {ref}",
 
   // Install Prompt
-  "install.title": "Instalar Bíblia Viva",
+  "install.title": "Instalar Bíblia Vive",
   "install.description": "Adicione à tela inicial para acesso rápido e leitura offline.",
   "install.button": "Instalar",
   "install.dismiss": "Agora não",
