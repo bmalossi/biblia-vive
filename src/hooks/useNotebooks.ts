@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "./useAuth";
 import { createNotebookStore, type ChapterNotebook } from "@/lib/notebookStore";
+import { trackEvent } from "@/lib/analytics";
 
 export type SaveStatus = "saved" | "saving" | "local" | "error" | null;
 
@@ -38,6 +39,9 @@ export function useNotebooks(bookId?: string, chapter?: number) {
 
     // Referências para controlar timers de debounce e valores mais recentes para evitar race conditions
     const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+    // GA4 (8A): ids de cadernos cuja criação já foi enviada, para o
+    // autosave com debounce não contar a mesma criação várias vezes.
+    const createdNoteIdsRef = useRef<Set<string>>(new Set());
     const pendingSaveRef = useRef<(() => Promise<void>) | null>(null);
     const store = useMemo(() => createNotebookStore(userId), [userId]);
 
@@ -202,6 +206,28 @@ export function useNotebooks(bookId?: string, chapter?: number) {
                 }
 
                 setSaveStatus("saved");
+
+                // GA4 (8A): só livro, capítulo e versão. O Caderno por
+                // capítulo não tem note_type no modelo atual, então o
+                // parâmetro é omitido, não inventado. Criação dispara uma
+                // vez por caderno; edição só no salvamento imediato, para
+                // o autosave não gerar um evento por pausa na digitação.
+                if (!notebook.id) {
+                    if (!createdNoteIdsRef.current.has(saved.id)) {
+                        createdNoteIdsRef.current.add(saved.id);
+                        trackEvent("notebook_note_create", {
+                            book: notebook.bookId,
+                            chapter: notebook.chapter,
+                            version: notebook.version,
+                        });
+                    }
+                } else if (immediate) {
+                    trackEvent("notebook_note_edit", {
+                        book: notebook.bookId,
+                        chapter: notebook.chapter,
+                        version: notebook.version,
+                    });
+                }
             } catch (err: any) {
                 console.error("[useNotebooks] Error saving to Supabase:", err);
                 setSaveStatus("local"); // Salvo apenas localmente devido a erro
