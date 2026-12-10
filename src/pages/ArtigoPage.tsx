@@ -29,6 +29,7 @@ import {
   Check,
 } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackEvent } from "@/lib/analytics";
 
 interface Author {
   id?: string;
@@ -198,6 +199,9 @@ export default function ArtigoPage() {
           text: article.meta_description || article.title,
           url: window.location.href,
         });
+        // GA4 (8A): só o slug e o método. O artigo não tem categoria no
+        // modelo atual, então article_category é omitido, não inventado.
+        trackEvent("article_share", { article_slug: article.slug, share_method: "system_share" });
         return;
       } catch {
         // Ignora cancelamento do usuário
@@ -207,6 +211,7 @@ export default function ArtigoPage() {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
+        trackEvent("article_share", { article_slug: article.slug, share_method: "copy_link" });
         setCopied(true);
         setTimeout(() => setCopied(false), 3000);
       }

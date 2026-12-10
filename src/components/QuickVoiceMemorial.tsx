@@ -14,6 +14,7 @@ import { isWebSpeechFallbackDisabled } from "@/lib/voiceSettings";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import AuthModal from "@/components/AuthModal";
+import { trackEvent, mapMemorialCategory } from "@/lib/analytics";
 
 const MAX_RECORDING_SECONDS = 120; // 2 minutos máximo
 const SUCCESS_HOLD_MS = 1800;
@@ -121,6 +122,15 @@ export default function QuickVoiceMemorial({ isOpen, onClose }: QuickVoiceMemori
             };
 
             await store.save(entryToSave);
+            // GA4 (8A): só a categoria controlada e a duração em segundos.
+            // Nunca o áudio, a transcrição ou o conteúdo da memória. A
+            // duração é lida aqui porque stopRecording só para o timer, sem
+            // zerar recordingTime antes do salvamento.
+            trackEvent("memorial_create", { memorial_category: mapMemorialCategory(cat) });
+            trackEvent("memorial_voice_record", {
+                memorial_category: mapMemorialCategory(cat),
+                recording_duration_seconds: recordingTime,
+            });
 
             const now2 = new Date();
             const localEntry: MemorialEntry = {

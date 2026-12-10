@@ -34,7 +34,7 @@ export default function HarpaWorshipCard({ hymnNumber, title }: HarpaWorshipCard
 
     const handlePlayPause = () => {
         if (!audioUrl) return;
-        play({ hymnNumber, title, audioUrl });
+        play({ hymnNumber, title, audioUrl, play_source: 'card_louvor' });
     };
 
     const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {

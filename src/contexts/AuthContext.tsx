@@ -20,6 +20,7 @@ import { signInWithEmail, signUpWithEmail, signOut as authSignOut, signInWithGoo
 import { migrateLocalToSupabase } from '@/lib/notesHighlights';
 import { migrateLocalPlanToSupabase } from '@/lib/readingPlanSync';
 import * as Sentry from '@sentry/react';
+import { trackEvent, mapAuthMethod } from '@/lib/analytics';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -98,6 +99,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 // Associate user with Sentry for error context.
                 Sentry.setUser({ id: nextUser.id });
 
+                // GA4 (8A): sign_up ou login. O AuthContext não sabe se este
+                // SIGNED_IN veio de um cadastro ou de um login, então usa a
+                // heurística documentada: conta criada há menos de 5 minutos
+                // é tratada como cadastro. Dispara no máximo uma vez por
+                // sessão, fora do lock do Supabase. Não envia e-mail ou id.
+                queueMicrotask(() => {
+                    try {
+                        const flagKey = `bv_ga4_auth_${nextUser.id}`;
+                        if (sessionStorage.getItem(flagKey)) return;
+                        const createdAt = nextUser.created_at
+                            ? new Date(nextUser.created_at).getTime()
+                            : 0;
+                        const isNewAccount = createdAt > 0 && Date.now() - createdAt < 5 * 60 * 1000;
+                        sessionStorage.setItem(flagKey, isNewAccount ? 'sign_up' : 'login');
+                        trackEvent(isNewAccount ? 'sign_up' : 'login', {
+                            method: mapAuthMethod(nextUser.app_metadata?.provider),
+                        });
+                    } catch {
+                        // Analytics nunca pode quebrar o login.
+                    }
+                });
+
                 // Migrate local data exactly once per user login, deferred outside lock.
                 if (migratedUserIdRef.current !== nextUser.id) {
                     migratedUserIdRef.current = nextUser.id;
@@ -113,6 +136,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (event === 'SIGNED_OUT') {
                 migratedUserIdRef.current = null;
                 Sentry.setUser(null);
+                try {
+                    Object.keys(sessionStorage)
+                        .filter((k) => k.startsWith('bv_ga4_auth_'))
+                        .forEach((k) => sessionStorage.removeItem(k));
+                } catch {
+                    // Ignora falha de sessionStorage no logout.
+                }
             }
         });
 

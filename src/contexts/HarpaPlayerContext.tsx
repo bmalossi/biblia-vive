@@ -15,6 +15,7 @@ import {
     type ReactNode,
 } from 'react';
 import hymnsData from '@/data/harpa-hymns.json';
+import { trackEvent, slugify } from '@/lib/analytics';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -36,6 +37,9 @@ export interface PlayHymnPayload {
     hymnNumber: number;
     title: string;
     audioUrl: string;
+    // Origem do play, preenchida por quem chama play(): 'lista',
+    // 'destaque', 'pagina_hino', 'card_louvor' ou 'auto_avanco'.
+    play_source?: string;
 }
 
 interface HarpaPlayerContextValue {
@@ -96,7 +100,16 @@ export function HarpaPlayerProvider({ children }: { children: ReactNode }) {
             }
         };
         audio.onended = () => {
-            const { autoAdvance, loopMode } = stateRef.current;
+            const { autoAdvance, loopMode, hymnNumber } = stateRef.current;
+            // GA4 (8A): escuta completa. A duração é a do áudio, em
+            // segundos. Dispara antes do avanço automático, para o hino
+            // que terminou ser o registrado.
+            if (hymnNumber !== null) {
+                trackEvent('harpa_play_complete', {
+                    hymn_number: hymnNumber,
+                    listen_duration_seconds: Number.isFinite(audio.duration) ? Math.round(audio.duration) : 0,
+                });
+            }
             // loopMode is handled natively by audio.loop — only handle autoAdvance here
             if (autoAdvance && !loopMode) {
                 // advance() reads stateRef so it always has the latest hymnNumber
@@ -152,6 +165,13 @@ export function HarpaPlayerProvider({ children }: { children: ReactNode }) {
             duration: 0,
             error: false,
         }));
+        // GA4 (8A): o próximo hino do avanço automático também conta
+        // como play. Este mesmo caminho é usado pelo botão "próximo".
+        trackEvent('harpa_play', {
+            hymn_number: nextHymn.numero,
+            hymn_title_slug: slugify(nextHymn.tituloFormatado),
+            play_source: 'auto_avanco',
+        });
     }, [findNextHymnWithAudio]);
 
     // ── Ensure singleton audio exists ─────────────────────────────────────────
@@ -203,6 +223,14 @@ export function HarpaPlayerProvider({ children }: { children: ReactNode }) {
             duration: 0,
             error: false,
         }));
+        // GA4 (8A): play de um hino novo. Pausar e retomar o mesmo hino
+        // não dispara de novo. hymn_title_slug é o título em slug, nunca
+        // o título com acentos ou texto livre.
+        trackEvent('harpa_play', {
+            hymn_number: hymn.hymnNumber,
+            hymn_title_slug: slugify(hymn.title),
+            play_source: hymn.play_source ?? 'unknown',
+        });
     }, [getOrCreateAudio]);
 
     const pause = useCallback(() => {

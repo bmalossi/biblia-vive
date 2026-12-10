@@ -35,7 +35,7 @@ export default function HarpaFeaturedCard({
     } else if (isCurrentHymn) {
       resume();
     } else if (audioUrl) {
-      play({ hymnNumber, title, audioUrl });
+      play({ hymnNumber, title, audioUrl, play_source: 'destaque' });
     }
   };
 
