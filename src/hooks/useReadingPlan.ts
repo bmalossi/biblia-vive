@@ -10,6 +10,7 @@ import {
     type PlanProgress,
 } from "@/lib/readingPlanSync";
 import type { ReadingPlan, ReadingPlanDay } from "@/lib/readingPlanTypes";
+import { trackEvent, slugify } from "@/lib/analytics";
 import {
     calcCurrentDayIndex,
     getDayRefs,
@@ -141,6 +142,13 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
     // ── Actions ────────────────────────────────────────────────────────────────
     const startPlan = useCallback(
         (planId: string) => {
+            // GA4 (8A): início de plano. plan_duration_days vem de totalDays.
+            const plan = plans.find((p) => p.id === planId);
+            trackEvent("plan_start", {
+                plan_id: planId,
+                plan_duration_days: plan?.totalDays ?? 0,
+                plan_name_slug: slugify(plan?.name ?? planId),
+            });
             const newPlan: PlanProgress = {
                 planId,
                 startDate: Date.now(),
@@ -155,7 +163,7 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
             });
             localStorage.setItem(getLastPlanKey(userId), planId);
         },
-        [userId]
+        [userId, plans]
     );
 
     const abandonPlan = useCallback(
@@ -182,6 +190,19 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
         (ref: string) => {
             const targetId = effectivePlanId;
             if (!targetId) return;
+
+            // GA4 (8A): o dia só é dado como concluído quando a leitura
+            // desta referência completa o dia. O cálculo é feito aqui, fora
+            // do atualizador de estado, para o evento disparar uma vez.
+            const planForEvent = plans.find((p) => p.id === targetId);
+            const dayForEvent = planForEvent?.days.find((d) => d.day === todayDayIndex);
+            const completesDay =
+                !!dayForEvent &&
+                dayForEvent.refs.includes(ref) &&
+                dayForEvent.refs.every((r) => r === ref || progress?.readRefs.includes(r)) &&
+                !(progress?.completedDays.includes(todayDayIndex));
+            const refParts = ref.split("/");
+            const completedCountAfter = (progress?.completedDays.length ?? 0) + (completesDay ? 1 : 0);
 
             setProgresses((prevRecord) => {
                 const prev = prevRecord[targetId];
@@ -218,8 +239,24 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
 
                 return nextDict;
             });
+
+            if (completesDay) {
+                trackEvent("plan_day_complete", {
+                    plan_id: targetId,
+                    day_number: todayDayIndex,
+                    book: refParts[0] ?? "",
+                    chapter: Number(refParts[1]) || 0,
+                });
+                if (planForEvent && completedCountAfter >= planForEvent.totalDays) {
+                    trackEvent("plan_complete", {
+                        plan_id: targetId,
+                        plan_duration_days: planForEvent.totalDays,
+                        total_days_completed: completedCountAfter,
+                    });
+                }
+            }
         },
-        [plans, todayDayIndex, effectivePlanId, userId]
+        [plans, todayDayIndex, effectivePlanId, userId, progress]
     );
 
     /**
@@ -261,6 +298,14 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
             const targetId = effectivePlanId;
             if (!targetId) return;
 
+            // GA4 (8A): conclusão explícita do dia. Calculado antes da
+            // atualização, para não disparar duas vezes se o dia já estava
+            // concluído.
+            const planForEvent = plans.find((p) => p.id === targetId);
+            const alreadyCompleted = progress?.completedDays.includes(dayIndex) ?? false;
+            const completedCountAfter = (progress?.completedDays.length ?? 0) + (alreadyCompleted ? 0 : 1);
+            const lastRefParts = (lastRef ?? "").split("/");
+
             setProgresses((prevRecord) => {
                 const prev = prevRecord[targetId];
                 if (!prev) return prevRecord;
@@ -297,8 +342,24 @@ export function useReadingPlan(userId: string | null = null, activePlanId: strin
 
                 return nextDict;
             });
+
+            if (!alreadyCompleted) {
+                trackEvent("plan_day_complete", {
+                    plan_id: targetId,
+                    day_number: dayIndex,
+                    book: lastRefParts[0] ?? "",
+                    chapter: Number(lastRefParts[1]) || 0,
+                });
+                if (planForEvent && completedCountAfter >= planForEvent.totalDays) {
+                    trackEvent("plan_complete", {
+                        plan_id: targetId,
+                        plan_duration_days: planForEvent.totalDays,
+                        total_days_completed: completedCountAfter,
+                    });
+                }
+            }
         },
-        [effectivePlanId, userId]
+        [effectivePlanId, userId, plans, progress]
     );
 
     return {
