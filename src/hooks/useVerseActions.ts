@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "@/hooks/useToast";
+import { trackEvent } from "@/lib/analytics";
 
 interface VersePayload {
   chapter: number;
@@ -68,10 +69,20 @@ export function useVerseActions() {
   const shareVerse = useCallback(async (payload: VersePayload) => {
     const formatted = formatVerseText(payload);
     const url = `${window.location.origin}${payload.pathname}#v${payload.verseNumber}`;
+    // GA4 (8A): livro e capítulo vêm do caminho (/versao/livro/capitulo),
+    // nunca do texto do versículo.
+    const pathParts = payload.pathname.split("/").filter(Boolean);
+    const verseParams = {
+      book: pathParts[1] ?? "",
+      chapter: payload.chapter,
+      verse: Number(payload.verseNumber) || 0,
+      version: payload.version,
+    };
 
     try {
       if (navigator.share) {
         await navigator.share({ title: "Bíblia Vive", text: formatted, url });
+        trackEvent("verse_share", { ...verseParams, share_method: "system_share" });
         setShareState("shared");
         toast({ message: "✓ Link copiado", type: "success" });
         return "shared" as const;
@@ -82,6 +93,7 @@ export function useVerseActions() {
       } else {
         copyWithExecCommand(url);
       }
+      trackEvent("verse_share", { ...verseParams, share_method: "copy_link" });
       setShareState("link-copied");
       toast({ message: "✓ Link copiado", type: "success" });
       return "link-copied" as const;
