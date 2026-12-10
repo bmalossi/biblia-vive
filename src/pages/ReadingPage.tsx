@@ -15,6 +15,7 @@ import VerseToolbar from "@/components/VerseToolbar";
 import { QuickLookSheet } from "@/components/QuickLookSheet";
 import { useVerseCommentCache } from "@/hooks/useVerseCommentCache";
 import { getStudyData, type Commentary } from "@/lib/studyPanel";
+import { trackEvent, mapCommentAuthor } from "@/lib/analytics";
 import NoteModal from "@/components/NoteModal";
 import AuthModal from "@/components/AuthModal";
 import NotePopover from "@/components/NotePopover";
@@ -1410,6 +1411,14 @@ export default function ReadingPage() {
         currentLang
       );
       setQuickLookCommentaries(studyData.commentaries);
+      // GA4 (8A): comentário aberto na leitura. Só livro, capítulo,
+      // versão e o slug controlado do autor. Nunca o texto do comentário.
+      trackEvent("comment_view", {
+        book: selectedBook.id,
+        chapter: chapterNumber,
+        version: selectedVersion,
+        comment_author_slug: mapCommentAuthor(studyData.commentaries?.[0]?.author),
+      });
     } catch (err) {
       console.warn("Failed to load quick look commentary:", err);
       setQuickLookCommentaries([]);
@@ -1426,6 +1435,21 @@ export default function ReadingPage() {
     if (!selectedBook) return;
 
     if (cachedChapterCommentary) {
+      // GA4 (8A): comentário do capítulo aberto a partir do cache. O
+      // autor vem do primeiro comentário em cache, quando existir.
+      let cachedAuthor: string | undefined;
+      try {
+        const parsed = JSON.parse(cachedChapterCommentary);
+        cachedAuthor = Array.isArray(parsed) ? parsed[0]?.author : parsed?.commentaries?.[0]?.author;
+      } catch {
+        cachedAuthor = undefined;
+      }
+      trackEvent("comment_view", {
+        book: selectedBook.id,
+        chapter: chapterNumber,
+        version: selectedVersion,
+        comment_author_slug: mapCommentAuthor(cachedAuthor),
+      });
       document.getElementById('chapter-commentary-section')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
@@ -1441,6 +1465,13 @@ export default function ReadingPage() {
         language: String(locale).startsWith("pt") ? "pt" : "en",
       });
       setCachedChapterCommentary(JSON.stringify(commentaries));
+      // GA4 (8A): comentário do capítulo gerado e aberto.
+      trackEvent("comment_view", {
+        book: selectedBook.id,
+        chapter: chapterNumber,
+        version: selectedVersion,
+        comment_author_slug: mapCommentAuthor(commentaries?.[0]?.author),
+      });
       if (!isPro) {
         if (serverRemaining !== undefined) {
           setRemainingFreeChapterCommentary(serverRemaining);
