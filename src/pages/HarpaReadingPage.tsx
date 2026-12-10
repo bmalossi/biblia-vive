@@ -187,6 +187,7 @@ export default function HarpaReadingPage() {
         hymnNumber: numero,
         title: hymnInfo?.tituloFormatado || `Hino ${numero}`,
         audioUrl,
+        play_source: 'pagina_hino',
       });
     }
   };
