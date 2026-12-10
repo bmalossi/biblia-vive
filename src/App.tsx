@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { PWAProvider } from "@/contexts/PWAContext";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import ScrollToTop from "@/components/ScrollToTop";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { NotebookProvider } from "@/contexts/NotebookContext";
 import { HarpaPlayerProvider } from "@/contexts/HarpaPlayerContext";
 import GlobalNotebookContainer from "@/components/GlobalNotebookContainer";
@@ -86,6 +87,7 @@ const App = () => (
             <NotebookProvider>
               <HarpaPlayerProvider>
                 <ScrollToTop />
+                <AnalyticsTracker />
                 <ToastViewport />
                 <Suspense fallback={<PageFallback />}>
                   <Routes>
