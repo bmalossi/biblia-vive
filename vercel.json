@@ -200,6 +200,26 @@
     ],
     "redirects": [
         {
+            "source": "/artigos/ansiedade-segundo-a-biblia-como-saber-se-e-falta-de-confianca-em-deus",
+            "destination": "/artigos/ansiedade-segundo-a-biblia-como-saber-se-e-falta-de-confianca-ou-uma-batalha-espiritual",
+            "permanent": true
+        },
+        {
+            "source": "/artigos/voce-nao-e-um-acidente-o-que-salmos-13914-revela-sobre-o-seu-proposito",
+            "destination": "/artigos/voce-nao-e-um-acidente-o-que-salmos-13914-revela-sobre-o-seu-valor",
+            "permanent": true
+        },
+        {
+            "source": "/artigos/adivinhacao-deus-conhece-o-futuro-e-sabe-quem-vai-para-o-ceu-e-quem-vai-para-o-inferno",
+            "destination": "/artigos/adivinhacao-vs-profecia-como-identificar-o-verdadeiro-e-o-falso-segundo-a-biblia",
+            "permanent": true
+        },
+        {
+            "source": "/uma-so-carne",
+            "destination": "/artigos/uma-so-carne-verdadeiro-significado-do-casamento-segundo-a-biblia",
+            "permanent": true
+        },
+        {
             "source": "/:path*",
             "has": [
                 {
