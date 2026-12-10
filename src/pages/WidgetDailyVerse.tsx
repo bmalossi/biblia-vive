@@ -4,10 +4,12 @@
 // Shows the curated Daily Verse without navigation or app shell.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { useEffect, useRef } from "react";
 import { useTranslation } from "@/i18n";
 import { useDailyVerse } from "@/hooks/useDailyVerse";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Sparkles, Loader2, Quote } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function WidgetDailyVerse() {
     const { locale, t } = useTranslation();
@@ -15,6 +17,17 @@ export default function WidgetDailyVerse() {
         t("home.verseOfDayText"),
         t("home.verseOfDayRef")
     );
+
+    const verseViewTrackedRef = useRef(false);
+
+    // GA4 (8A): versículo do dia exibido no widget. Só a referência, nunca
+    // o texto do versículo. Não há clique no versículo neste widget, então
+    // só o action "view" é disparado aqui.
+    useEffect(() => {
+        if (loading || !verse?.reference || verseViewTrackedRef.current) return;
+        verseViewTrackedRef.current = true;
+        trackEvent("verse_of_day_view", { verse_reference: verse.reference, action: "view" });
+    }, [loading, verse?.reference]);
 
     usePageMeta({
         title: "Versículo do Dia · Bíblia Vive",
