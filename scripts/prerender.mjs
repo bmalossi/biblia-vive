@@ -258,7 +258,16 @@ async function getAvailableBooks(versionBasePath) {
 function replacePlaceholders(html, metaTags) {
   let result = html;
   for (const [key, value] of Object.entries(metaTags)) {
-    result = result.replaceAll(`<!--${key}-->`, value ?? '');
+    // SEO_CONTENT must be injected only once. The template used to carry
+    // this placeholder twice (bv-seo-shell inside #root and a noscript
+    // fallback), and replaceAll duplicated the whole SEO block, including
+    // its H1, in every prerendered page. Keep replace for SEO_CONTENT so a
+    // second placeholder can never duplicate the block again.
+    if (key === 'SEO_CONTENT') {
+      result = result.replace(`<!--${key}-->`, value ?? '');
+    } else {
+      result = result.replaceAll(`<!--${key}-->`, value ?? '');
+    }
   }
   return result;
 }
@@ -588,6 +597,13 @@ function generateArticleMetaTags(article) {
   if (article.body) {
     try {
       bodyHtml = marked.parse(String(article.body));
+      // Demote H1 headings from the article body to H2, so the article
+      // title stays the only H1 on the page. Body headings such as
+      // Indice and FAQ come from Markdown # headings and must not
+      // compete with the title.
+      bodyHtml = bodyHtml
+        .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
+        .replace(/<\/h1>/gi, '</h2>');
     } catch {
       bodyHtml = `<p>${String(article.body).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`;
     }
