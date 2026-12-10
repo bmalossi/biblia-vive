@@ -35,6 +35,7 @@ export default function HarpaHymnCard({ hymn }: HarpaHymnCardProps) {
         hymnNumber: hymn.numero,
         title: hymn.tituloFormatado,
         audioUrl,
+        play_source: 'lista',
       });
     }
   };
