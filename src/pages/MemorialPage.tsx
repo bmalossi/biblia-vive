@@ -36,6 +36,7 @@ import AnswerPrayerDialog from '@/components/memorial/AnswerPrayerDialog';
 import MemorialAppDownloadModal from '@/components/memorial/MemorialAppDownloadModal';
 import { getMemorialAppConfig, DEFAULT_MEMORIAL_APP_CONFIG, type MemorialAppConfig } from '@/lib/appConfig';
 import Layout from '@/components/Layout';
+import { trackEvent, mapMemorialCategory } from '@/lib/analytics';
 
 export default function MemorialPage() {
     usePageMeta({
@@ -426,7 +427,13 @@ export default function MemorialPage() {
                     version={selectedEntry?.version ?? 'acf'}
                     existingEntry={selectedEntry}
                     onSave={async (entryData) => {
+                        const isCreate = !selectedEntry?.id;
                         await store.save({ ...entryData, id: selectedEntry?.id });
+                        // GA4 (8A): só a categoria controlada. Nunca o
+                        // conteúdo da memória. Edição não dispara o evento.
+                        if (isCreate) {
+                            trackEvent('memorial_create', { memorial_category: mapMemorialCategory(entryData.type) });
+                        }
                         await fetchEntries();
                         setIsEditModalOpen(false);
                         setSelectedEntry(null);
