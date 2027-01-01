@@ -3,7 +3,53 @@
 // Helpers de autenticação Supabase (email/senha)
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { User } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+
+export const AUTH_STORAGE_KEY = 'bv-auth-token';
+
+export interface StoredSession {
+    access_token: string;
+    refresh_token?: string;
+    expires_at?: number;
+    user: User;
+    isExpired: boolean;
+}
+
+export function readStoredSession(): StoredSession | null {
+    if (typeof window === 'undefined') return null;
+
+    try {
+        const localData = window.localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!localData) return null;
+
+        const parsed = JSON.parse(localData);
+        // Supabase v2 format: { currentSession: { access_token, expires_at, user, ... } }
+        // or flat { access_token, refresh_token, expires_at, user }
+        const session = parsed?.currentSession ?? parsed;
+        const accessToken = session?.access_token;
+        const user = session?.user;
+
+        if (typeof accessToken !== 'string' || !accessToken || !user || typeof user !== 'object') {
+            return null;
+        }
+
+        const rawExpiresAt = session?.expires_at ?? parsed?.expiresAt;
+        const expiresAt = typeof rawExpiresAt === 'number' ? rawExpiresAt : undefined;
+        const isExpired = typeof expiresAt === 'number' ? Date.now() >= expiresAt * 1000 : false;
+
+        return {
+            access_token: accessToken,
+            refresh_token: typeof session?.refresh_token === 'string' ? session.refresh_token : undefined,
+            expires_at: expiresAt,
+            user: user as User,
+            isExpired,
+        };
+    } catch (err) {
+        console.warn('Silent local session parse error', err);
+        return null;
+    }
+}
 
 export async function signInWithEmail(email: string, password: string) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
@@ -30,7 +76,7 @@ export async function signOut() {
     } finally {
         // ALWAYS clear local storage to ensure the user is logged out visually/locally
         if (typeof window !== 'undefined') {
-            localStorage.removeItem('bv-auth-token');
+            localStorage.removeItem(AUTH_STORAGE_KEY);
         }
     }
 }
@@ -38,27 +84,10 @@ export async function signOut() {
 export async function getSession() {
     try {
         // FAST FALLBACK: Supabase v2 lock bugs can cause getSession() to hang eternally.
-        // Try reading synchronously from localStorage first (storageKey: 'bv-auth-token').
-        // NOTE: Supabase v2 stores the session object inside a "currentSession" key,
-        // NOT directly at the root. We handle both formats for compatibility.
-        const localData = typeof window !== 'undefined' ? localStorage.getItem('bv-auth-token') : null;
-        if (localData) {
-            try {
-                const parsed = JSON.parse(localData);
-                // Supabase v2 format: { currentSession: { access_token, expires_at, user, ... } }
-                // Supabase v1 / some builds: access_token at root
-                const session = parsed?.currentSession ?? parsed;
-                const token = session?.access_token;
-                const expiresAt = session?.expires_at ?? parsed?.expiresAt;
-                if (token && expiresAt) {
-                    if (Date.now() < expiresAt * 1000) {
-                        return { access_token: token, user: session.user };
-                    }
-                    // Token expired — fall through to SDK refresh
-                }
-            } catch (err) {
-                console.warn('Silent local session parse error', err);
-            }
+        // Try reading synchronously from localStorage first (storageKey: AUTH_STORAGE_KEY).
+        const stored = readStoredSession();
+        if (stored && !stored.isExpired) {
+            return { access_token: stored.access_token, user: stored.user };
         }
 
         // If not found or expired, fallback to the official async method with a strict 5s safety net
@@ -73,7 +102,7 @@ export async function getSession() {
 }
 
 export async function signInWithGoogle() {
-    const redirectTo = import.meta.env.VITE_APP_URL || window.location.origin;
+    const redirectTo = typeof window !== 'undefined' ? window.location.origin : (import.meta.env.VITE_APP_URL || '');
     const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {

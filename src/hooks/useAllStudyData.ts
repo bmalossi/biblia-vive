@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from './useAuth';
+import { readStoredSession } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { getAllNotes, getAllHighlights, type VerseNote, type VerseHighlightFull } from '@/lib/notesHighlights';
 
@@ -43,10 +44,7 @@ export function useAllStudyData() {
                     const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
 
                     if (sessionError || !sessionData.session) {
-                        // Token expirado — tenta renovar via refresh_token
-                        const { error: refreshError } = await supabase.auth.refreshSession();
-                        if (refreshError) {
-                            // Refresh também falhou: sessão totalmente inválida
+                        if (!readStoredSession()) {
                             if (!cancelled) {
                                 setSessionExpired(true);
                                 setLoading(false);

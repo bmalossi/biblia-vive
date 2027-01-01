@@ -18,5 +18,6 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
         autoRefreshToken: true,
         detectSessionInUrl: true,
         storageKey: 'bv-auth-token',
+        storage: typeof window !== 'undefined' ? window.localStorage : undefined,
     },
 });

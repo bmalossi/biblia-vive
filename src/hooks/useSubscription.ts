@@ -104,10 +104,7 @@ export function useSubscription() {
                 try {
                     const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
                     if (sessionError || !sessionData.session) {
-                        const { error: refreshError } = await supabase.auth.refreshSession();
-                        if (refreshError) {
-                            return null;
-                        }
+                        return null;
                     }
 
                     const { data, error } = await Promise.race([
